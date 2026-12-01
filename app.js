@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.2.1';
+const APP_VERSION='4.2.2';
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +15,7 @@ ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet
 <div class="stats">${[['book','Course questions',s.total],['target','Course accuracy',s.attempts?Math.round(100*s.correct/s.attempts)+'%':'—'],['check','Covered',s.answered+'/'+s.total]].map(([i,a,b])=>`<div class="stat"><div class="stat-icon">${icon(i)}</div><strong>${b}</strong><small>${a}</small></div>`).join('')}</div>
 <div class="panel">
 <h2>New Questions</h2>
-<p class="muted">Find recently added and unanswered questions.</p>
+<p class="muted">Find recently added questions and unanswered course questions.</p>
 <button onclick="go('New')">Open New Questions ${icon('arrow')}</button>
 </div>
 <div class="sectionhead"><h2>Learn from mistakes</h2><small>${s.wrong} to fix</small></div><div class="modegrid">
@@ -55,7 +55,7 @@ function newQuestionList() {
 
 function unansweredQuestions() {
   const answered = new Set(db.history.map(attempt => attempt.id));
-  return db.questions.filter(q => !answered.has(q.id));
+  return courseQuestions().filter(q => !answered.has(q.id));
 }
 
 function newQuestions() {
@@ -70,9 +70,9 @@ function newQuestions() {
     <h3>Unanswered · ${unanswered.length}</h3>
     <button onclick="studyUnanswered()" ${unanswered.length ? '' : 'disabled'}>Study Unanswered</button>
     <details>
-      <summary>View unanswered questions</summary>
+      <summary>View unanswered course questions</summary>
       ${unanswered.length ? unanswered.map(q => questionCard(q)).join('') :
-        '<p class="muted">You have answered every question in your library.</p>'}
+        '<p class="muted">No unanswered course questions.</p>'}
     </details>
     <h3>Recently Added</h3>
     ${recent.length ? recent.map(q => questionCard(q, true)).join('') :

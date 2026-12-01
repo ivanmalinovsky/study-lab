@@ -28,7 +28,7 @@ function app(data) {
   return code => vm.runInContext(code, context);
 }
 
-test('recent questions use server dates, and any previous attempt counts as answered', () => {
+test('recent questions use server dates, and Unanswered counts only course questions without attempts', () => {
   const questions = [
     question('old', 'Original', 15), question('practice', 'Practice', 1),
     question('undated', 'Original', null), question('new', 'Original', 0),
@@ -37,14 +37,14 @@ test('recent questions use server dates, and any previous attempt counts as answ
   run('go("New")');
   assert.match(run('elements.view.innerHTML'), /Recently Added/);
   const screen = run('elements.view.innerHTML');
-  assert.match(screen, /Unanswered · 3/);
+  assert.match(screen, /Unanswered · 2/);
   assert.ok(screen.indexOf('Study Unanswered') < screen.indexOf('Recently Added'));
   assert.match(screen, /Study Unanswered<\/button>\s*<details>/);
   assert.equal(run('recentQuestions().map(q => q.id).join()'), 'new,practice,old');
   run('studyNewQuestions()');
   assert.equal(run('session.items.map(it => it.q.id).join()'), 'new,practice');
   run('studyUnanswered()');
-  assert.equal(run('session.items.map(it => it.q.id).join()'), 'old,practice,undated');
+  assert.equal(run('session.items.map(it => it.q.id).join()'), 'old,undated');
   assert.equal(run('db.review.new.stage'), 0);
 });
 
