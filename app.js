@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.2.0';
+const APP_VERSION='4.2.1';
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,15 +67,16 @@ function newQuestions() {
     <h2>New Questions</h2>
     <p class="muted">${fresh.length} questions added in the past 14 days</p>
     <button class="primary" onclick="studyNewQuestions()" ${fresh.length ? '' : 'disabled'}>Study New Questions</button>
-    <h3>Recently Added</h3>
-    ${recent.length ? recent.map(q => questionCard(q, true)).join('') :
-      '<p class="muted">Sign in and sync to see questions with cloud creation dates.</p>'}
+    <h3>Unanswered · ${unanswered.length}</h3>
+    <button onclick="studyUnanswered()" ${unanswered.length ? '' : 'disabled'}>Study Unanswered</button>
     <details>
-      <summary>Unanswered · ${unanswered.length}</summary>
-      <button onclick="studyUnanswered()" ${unanswered.length ? '' : 'disabled'}>Study Unanswered</button>
+      <summary>View unanswered questions</summary>
       ${unanswered.length ? unanswered.map(q => questionCard(q)).join('') :
         '<p class="muted">You have answered every question in your library.</p>'}
     </details>
+    <h3>Recently Added</h3>
+    ${recent.length ? recent.map(q => questionCard(q, true)).join('') :
+      '<p class="muted">Sign in and sync to see questions with cloud creation dates.</p>'}
   </div>`;
 }
 

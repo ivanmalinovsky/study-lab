@@ -36,7 +36,10 @@ test('recent questions use server dates, and any previous attempt counts as answ
   const run = app({ questions, history: [{ id: 'new', ok: false }], review: { new: { stage: 0 } } });
   run('go("New")');
   assert.match(run('elements.view.innerHTML'), /Recently Added/);
-  assert.match(run('elements.view.innerHTML'), /Unanswered · 3/);
+  const screen = run('elements.view.innerHTML');
+  assert.match(screen, /Unanswered · 3/);
+  assert.ok(screen.indexOf('Study Unanswered') < screen.indexOf('Recently Added'));
+  assert.match(screen, /Study Unanswered<\/button>\s*<details>/);
   assert.equal(run('recentQuestions().map(q => q.id).join()'), 'new,practice,old');
   run('studyNewQuestions()');
   assert.equal(run('session.items.map(it => it.q.id).join()'), 'new,practice');
