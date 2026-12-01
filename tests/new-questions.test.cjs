@@ -40,24 +40,24 @@ test('recent questions use server dates, and Unanswered counts only course quest
   assert.match(screen, /Unanswered · 2/);
   assert.ok(screen.indexOf('Study Unanswered') < screen.indexOf('Recently Added'));
   assert.match(screen, /Study Unanswered<\/button>\s*<details>/);
-  assert.equal(run('recentQuestions().map(q => q.id).join()'), 'new,practice,old');
+  assert.equal(run('recentQuestions().map(q => q.id).join()'), 'new,old');
   run('studyNewQuestions()');
-  assert.equal(run('session.items.map(it => it.q.id).join()'), 'new,practice');
+  assert.equal(run('session.items.map(it => it.q.id).join()'), 'new');
   run('studyUnanswered()');
   assert.equal(run('session.items.map(it => it.q.id).join()'), 'old,undated');
   assert.equal(run('db.review.new.stage'), 0);
 });
 
-test('topic practice follows existing links and excludes the current question', () => {
+test('topic practice uses other original questions on the same topic', () => {
   const questions = [
     question('original', 'Original', 0), question('linked', 'Practice', 1, 'Another topic'),
-    question('same', 'Practice', 1), question('other', 'Practice', 1),
+    question('same', 'Original', 1), question('other', 'Original', 1, 'Another topic'),
   ];
   const run = app({ questions, history: [], links: [{ original_id: 'original', practice_id: 'linked' }] });
   run('practiceTopic("original")');
-  assert.equal(run('session.items.map(it => it.q.id).join()'), 'linked');
+  assert.equal(run('session.items.map(it => it.q.id).join()'), 'same');
   run('practiceTopic("same")');
-  assert.equal(run('session.items.map(it => it.q.id).join()'), 'other');
+  assert.equal(run('session.items.map(it => it.q.id).join()'), 'original');
 });
 
 test('sync adopts server creation dates for existing and newly uploaded IDs', async () => {
@@ -86,4 +86,21 @@ test('sync adopts server creation dates for existing and newly uploaded IDs', as
   assert.equal(run('Object.hasOwn(uploaded[0], "created_at")'), false);
   assert.equal(run('db.history.length'), 1);
   assert.equal(run('db.review.existing.stage'), 1);
+});
+
+test('a new ChatGPT package imports original questions and keeps legacy progress', () => {
+  const existing = question('legacy', 'Practice', null);
+  const history = [{ id: 'legacy', ok: true }];
+  const run = app({ questions: [existing], history });
+  const pack = {
+    format: 'study-lab-package-v1',
+    questions: ['course', 'extra'].map((id, index) => ({
+      ...question(id, index ? 'Practice' : 'Original', null),
+      example: 'Synthetic example',
+    })),
+    links: [{ original_id: 'course', practice_id: 'extra' }],
+  };
+  const result = run('mergeChatPackage(db, ' + JSON.stringify(pack) + ')');
+  assert.equal(result.data.questions.map(q => q.id).join(), 'legacy,course');
+  assert.equal(result.data.history[0].id, 'legacy');
 });
