@@ -1,0 +1,1317 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5fb"><title>Study Lab 4.3.3 — Synthetic Preview</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+:root{--bg:#f6f5fb;--white:#fff;--ink:#201c35;--muted:#77748a;--line:#e8e5f0;--purple:#6846e9;--purple-dark:#4e32bf;--lav:#eeebff;--mint:#dff8ed;--green:#177d57;--pink:#ffebe9;--red:#ad3a48;--radius:24px;--shadow:0 8px 30px #25204a08}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--white);border-radius:15px;padding:12px 17px;font-weight:650;transition:background .15s,transform .15s,border .15s}button:hover:not(:disabled){border-color:#b6a8fa;background:#f5f2ff}button:active:not(:disabled){transform:scale(.98)}button:disabled{cursor:default;opacity:.5}button.primary{background:var(--purple);color:white;border-color:var(--purple);box-shadow:0 4px 0 var(--purple-dark)}button.primary:hover:not(:disabled){background:#5938d4}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9f8bff;outline-offset:3px}main{max-width:1060px;margin:0 auto;padding:0 28px 48px}header{display:flex;align-items:center;justify-content:space-between;padding:25px 0 18px;gap:16px}.brand{display:flex;align-items:center;gap:11px}.brandmark{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--purple);color:white;box-shadow:0 5px 0 #d8ceff}.brandmark svg{width:26px;height:26px}.brand strong{display:block;font-size:20px;letter-spacing:-.7px;line-height:1.15}.brand small{font-size:11px;letter-spacing:.07em;color:var(--muted)}.offline{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}.offline:before{content:'';width:8px;height:8px;background:#38b98b;border-radius:50%}nav{display:flex;gap:8px;padding:7px;background:#eeedf5;border-radius:18px;margin:0 0 28px}nav button{flex:1;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 8px;color:var(--muted);font-size:14px}nav button svg{width:19px;height:19px}nav button.active{background:white;color:var(--purple-dark);box-shadow:0 2px 8px #2820460b}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.5px}h2{font-size:25px;line-height:1.2;letter-spacing:-.75px;margin-bottom:10px}h3{font-size:18px;letter-spacing:-.3px;margin:15px 0 8px}p{margin:10px 0;line-height:1.65}small,.muted{color:var(--muted)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--purple);margin-bottom:8px}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;margin-bottom:18px;box-shadow:var(--shadow)}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 13px;gap:10px}.sectionhead h2{margin:0;font-size:21px}.sectionhead small{font-size:13px}.hero{border-radius:30px;background:#272045;color:white;padding:32px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .7fr;gap:20px;align-items:center}.hero:before{content:'';position:absolute;width:300px;height:300px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-100px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}.hero .eyebrow{color:#c9bdff}.hero p{color:#d8d2ec;font-size:15px;max-width:390px}.hero .primary{background:#bca9ff;color:#271949;border-color:#bca9ff;box-shadow:0 4px 0 #8e77d6;margin-top:10px;min-width:155px}.hero .primary:hover{background:#d1c4ff}.hero-art{position:relative;display:grid;place-items:center;min-height:140px}.hero-art svg{width:100%;max-width:210px;filter:drop-shadow(0 12px 10px #160e3540)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{background:var(--white);padding:16px 18px;border-radius:20px;border:1px solid var(--line);min-width:0}.stat small{display:block;font-size:12px}.stat strong{display:block;font-size:29px;letter-spacing:-1px;line-height:1.3}.stat .stat-icon{color:var(--purple);margin-bottom:6px}.stat svg{width:20px;height:20px}.modegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mode{display:flex;align-items:center;text-align:left;gap:14px;padding:17px;border-radius:22px;min-height:100px;box-shadow:var(--shadow)}.mode .tileicon{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--lav);color:var(--purple)}.mode:nth-child(2) .tileicon{background:#ffeadf;color:#ac572c}.mode:nth-child(3) .tileicon{background:var(--mint);color:var(--green)}.mode:nth-child(4) .tileicon{background:#ffe7f1;color:#a83e75}.mode svg{width:25px;height:25px}.mode .arrow{margin-left:auto;color:var(--muted);width:17px}.mode strong{display:block;font-size:16px}.mode small{display:block;font-size:12px;font-weight:400;margin-top:3px}.filters{padding:16px 20px;margin:15px 0}.filters summary{display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none;cursor:pointer}.filters summary::-webkit-details-marker{display:none}.filters[open] summary{margin-bottom:12px}.filters .row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}.filters label{font-size:13px;color:var(--muted);margin-bottom:0}.filters input{accent-color:var(--purple)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,input:not([type=checkbox]),textarea{border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);background:#faf9fd;max-width:100%}select{min-width:0;width:100%}textarea{width:100%;min-height:100px;resize:vertical}label{display:block;margin:15px 0;font-size:14px;font-weight:650}label textarea,label input,label select{display:block;margin-top:6px;width:100%}.filters label input{display:inline;width:auto;margin:0 6px 0 0}.topicrow{display:grid;grid-template-columns:1fr 90px 46px;gap:12px;align-items:center;margin:14px 0;font-size:14px}.topicrow b{text-align:right}.topicrow .track{height:8px;border-radius:8px;background:var(--lav);overflow:hidden}.topicrow .track i{display:block;height:100%;border-radius:8px;background:var(--purple)}.topicrow .sub{display:block;font-size:11px;color:var(--muted)}.quiz{max-width:760px;margin:0 auto}.quiztop{display:flex;align-items:center;gap:12px;margin-bottom:18px}.quiztop button{padding:9px 11px}.quiztop progress{flex:1;min-width:0}progress{appearance:none;border:0;height:11px;border-radius:20px;background:#e6e1f7;overflow:hidden;width:100%}progress::-webkit-progress-bar{background:#e6e1f7;border-radius:20px}progress::-webkit-progress-value{background:var(--purple);border-radius:20px}progress::-moz-progress-bar{background:var(--purple);border-radius:20px}.quiztop small{white-space:nowrap;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chip{background:var(--lav);color:var(--purple-dark);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:750;letter-spacing:.02em}.chip.neutral{background:#f2f1f6;color:var(--muted)}.question{font-size:clamp(23px,3.5vw,29px);line-height:1.32;letter-spacing:-.55px;margin:8px 0 24px}.options{display:grid;gap:12px;margin:15px 0 22px}.option{display:flex;align-items:center;gap:13px;text-align:left;width:100%;font-size:16px;font-weight:550;min-height:61px;line-height:1.45;border:1.5px solid var(--line);box-shadow:0 3px 0 #efedf6;padding:12px 15px}.option .letter{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:11px;flex:none;color:var(--muted);font-size:14px;font-weight:750}.option.selected{border-color:var(--purple);background:var(--lav);box-shadow:0 3px 0 #d8cef9}.option.selected .letter{background:var(--purple);color:white;border-color:var(--purple)}.option.good{background:var(--mint);border-color:#7bd6ad;box-shadow:none}.option.good .letter{background:#248860;color:white;border-color:#248860}.option.bad{background:var(--pink);border-color:#f1a7a7;box-shadow:none}.option.bad .letter{background:#c64d58;color:white;border-color:#c64d58}.option:disabled{opacity:1}.wide{width:100%;min-height:52px}.verdict{border-radius:18px;padding:18px;margin:20px 0 12px;display:flex;gap:12px;align-items:center;background:var(--mint);color:var(--green)}.verdict.wrong{background:var(--pink);color:var(--red)}.verdict svg{width:29px;height:29px;flex:none}.verdict b{display:block;font-size:19px}.verdict small{color:inherit}.feedback{background:#f7f6fa;border-radius:14px;padding:13px 15px;margin:8px 0;font-size:14px;line-height:1.55}.feedback.good{background:#eaf9f1}.feedback strong{display:block;margin-bottom:4px}.memory{background:var(--lav);border-radius:17px;padding:16px;margin:18px 0}.memory .eyebrow{margin-bottom:5px}.memory p{margin:0;font-size:15px}.finish{text-align:center}.score-ring{width:136px;height:136px;margin:15px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--purple) calc(var(--score)*1%),var(--lav) 0)}.score-ring div{width:112px;height:112px;border-radius:50%;background:white;display:grid;place-content:center;font-size:33px;font-weight:800;letter-spacing:-1px}.score-ring small{font-size:12px;letter-spacing:0;font-weight:500}.resultlist details,.bankitem{padding:15px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650;line-height:1.5}.bankitem summary{list-style:none;display:flex;gap:12px;align-items:flex-start}.bankitem summary::-webkit-details-marker{display:none}.bankitem summary .qnum{background:var(--lav);color:var(--purple);width:33px;height:33px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:12px}.bankitem summary .summarytext{flex:1}.bankitem summary small{display:block;font-weight:400;margin-top:4px}.bankitem summary svg{width:18px;height:18px;flex:none;margin-top:7px;color:var(--muted)}.bankitem[open] summary svg{transform:rotate(180deg)}.bankitem .inside{padding-top:8px}.empty{text-align:center;color:var(--muted);padding:30px 10px}.searchwrap{display:flex;gap:9px;align-items:center;margin:18px 0 8px}.searchwrap input{flex:1;width:100%;min-width:0}.searchwrap select{width:145px}.icon{width:20px;height:20px;vertical-align:middle}.note{font-size:12px;color:var(--muted);text-align:center;margin:16px 0}pre{overflow-wrap:anywhere} @media(max-width:620px){main{padding:0 15px 96px}header{padding:18px 1px 19px}.brandmark{width:39px;height:39px;border-radius:13px}.brand strong{font-size:18px}.offline{font-size:0}.offline:before{width:9px;height:9px}nav{position:fixed;z-index:10;bottom:0;left:0;right:0;margin:0;border-radius:22px 22px 0 0;background:#ffffffef;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -6px 24px #2920440a}nav button{flex-direction:column;gap:3px;padding:8px 3px;font-size:11px;border-radius:13px}nav button.active{background:var(--lav);box-shadow:none}nav button svg{width:21px;height:21px}.hero{padding:23px 20px;grid-template-columns:1fr 95px;gap:2px;border-radius:24px}.hero h1{font-size:28px}.hero p{font-size:13px;margin:9px 0}.hero-art{min-height:90px}.hero-art svg{width:120px;max-width:none;transform:rotate(-7deg)}.hero .primary{min-width:0;font-size:14px;padding:11px 13px}.stats{gap:7px;margin:12px 0}.stat{padding:12px 10px;border-radius:16px}.stat strong{font-size:25px}.stat small{font-size:11px}.sectionhead{margin:23px 0 11px}.sectionhead h2{font-size:20px}.modegrid{gap:9px}.mode{flex-direction:column;align-items:flex-start;gap:9px;min-height:135px;padding:13px;border-radius:18px;position:relative}.mode .tileicon{width:43px;height:43px;border-radius:13px}.mode .arrow{position:absolute;right:12px;top:23px}.mode strong{font-size:14px}.mode small{font-size:11px}.filters{padding:15px}.filters .row{grid-template-columns:1fr 1fr}.filters .row select:first-child{grid-column:1/-1}.panel{padding:19px;border-radius:22px}.quiz .panel{padding:20px 16px}.question{font-size:23px}.option{padding:12px 11px;font-size:15px}.searchwrap{flex-wrap:wrap}.searchwrap select{width:100%}.topicrow{grid-template-columns:1fr 65px 42px}.sectionhead small{font-size:11px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}} 
+
+/* Focused exam screen. Scope all changes to an active exam only. */
+body:has(.exam-screen){background:#fff}
+main:has(.exam-screen){max-width:820px;padding:0 28px}
+main:has(.exam-screen)>header,main:has(.exam-screen)>nav{display:none}
+.exam-screen{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;color:#202033;max-width:740px;margin:auto}
+.exam-head{padding:20px 0 16px;border-bottom:1px solid #e8e7ef}
+.exam-head-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:26px}
+.exam-heading{font-size:15px;font-weight:750;text-align:center;white-space:nowrap}
+.exam-screen button{box-shadow:none;transform:none}
+.exam-screen .exam-exit,.exam-screen .exam-submit{border:0;background:transparent;border-radius:9px;padding:10px 4px;min-height:44px;font-size:14px;font-weight:650}
+.exam-exit{justify-self:start;color:#69677c}
+.exam-exit .icon{width:17px;height:17px;margin-right:3px}
+.exam-submit{justify-self:end;color:#6846e9}
+.exam-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.exam-counter{font-size:15px;color:#5f5d70}
+.exam-counter b{color:#202033}
+.exam-time{display:flex;align-items:center;gap:6px;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.exam-time .icon{width:18px;height:18px;color:#6846e9}
+.exam-screen progress{display:block;height:5px;background:#eeedf4}
+.exam-screen progress::-webkit-progress-bar{background:#eeedf4}
+.exam-progress-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:#69677c}
+.exam-navigator{max-width:100%;position:relative}
+.exam-navigator summary{min-height:44px;display:flex;align-items:center;gap:4px;list-style:none;color:#6846e9;font-size:13px}
+.exam-navigator summary::-webkit-details-marker{display:none}
+.exam-navigator summary .icon{width:15px;height:15px}
+.exam-number-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-height:35vh;overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #e3e1eb;border-radius:12px;background:#fff;position:absolute;right:0;top:100%;width:min(330px,calc(100vw - 40px));z-index:3;box-shadow:0 8px 24px #20203318}
+.exam-number-grid button{padding:7px 2px;min-height:44px;border-radius:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.exam-number-grid button.answered{background:#eeebff;border-color:#d7ccff;color:#4e32bf}
+.exam-number-grid button[aria-current=step]{outline:2px solid #6846e9;outline-offset:-2px}
+.exam-body{flex:1;padding:28px 0 32px}
+.exam-topic{font-size:12px;font-weight:650;color:#69677c;margin-bottom:10px}
+.exam-question{font-size:clamp(22px,4.6vw,28px);line-height:1.36;font-weight:750;letter-spacing:-.45px;margin:0 0 10px;overflow-wrap:anywhere}
+.exam-instruction{font-size:13px;line-height:1.45;color:#69677c;margin:0 0 22px}
+.exam-options{display:grid;gap:10px}
+.exam-screen .exam-option{display:grid;grid-template-columns:26px minmax(0,1fr) 19px;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;min-height:58px;line-height:1.5;font-size:16px;font-weight:500;border:1px solid #dedce7;border-radius:12px;background:#fff}
+.exam-letter{color:#69677c;font-weight:700;font-size:13px}
+.exam-option-text{overflow-wrap:anywhere}
+.exam-radio{height:18px;width:18px;border-radius:50%;border:1.5px solid #bcb9ca;display:grid;place-items:center}
+.exam-screen .exam-option.selected{border:1.5px solid #6846e9;background:#f6f3ff}
+.exam-option.selected .exam-radio{border:2px solid #6846e9}
+.exam-option.selected .exam-radio:after{content:'';width:8px;height:8px;border-radius:50%;background:#6846e9}
+.exam-option.selected .exam-letter{color:#4e32bf}
+.exam-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #e8e7ef;padding:14px 0 max(14px,env(safe-area-inset-bottom));z-index:2}
+.exam-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.exam-screen .exam-actions button{min-height:50px;padding:10px 8px;font-size:14px;border-radius:11px}
+.exam-screen .exam-actions .exam-previous{background:#fff;border:1px solid #dedce7}
+.exam-previous span{margin-right:4px;font-size:18px;line-height:1}
+.exam-screen .exam-actions .exam-next{display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none}
+.exam-next .icon{width:17px;height:17px}
+.exam-note{font-size:12px;text-align:center;color:#69677c;margin:10px 0 0;line-height:1.45}
+@media(max-width:620px){
+ main:has(.exam-screen){padding:0 20px}
+ .exam-head{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:7px}
+ .exam-head-row{margin-bottom:16px}
+ .exam-body{padding-top:24px;padding-bottom:26px}
+ .exam-footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){
+ main:has(.exam-screen){padding-left:12px;padding-right:12px}
+ .exam-heading{font-size:14px}
+ .exam-screen .exam-option{gap:8px;padding:10px}
+}
+
+/* Recall and confusion analysis */
+.recall-prompt{padding:12px 0 4px}.recall-prompt p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.mixed-card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 12px;overflow-wrap:anywhere}
+.mixed-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:12px}.mixed-card-meta strong{color:var(--red);font-size:12px}
+.mixed-card h3{font-size:19px;line-height:1.4;margin:12px 0 16px}
+.mixed-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.mixed-answer{border:1px solid var(--line);border-left:3px solid;border-radius:10px;padding:13px;min-width:0}
+.mixed-answer small,.mixed-answer strong{display:block}.mixed-answer small{font-size:12px;font-weight:700;margin-bottom:6px}.mixed-answer strong{font-size:15px;line-height:1.4}.mixed-answer p{font-size:14px;line-height:1.55;margin:7px 0 0}
+.mixed-wrong{border-left-color:var(--red)}.mixed-wrong small{color:var(--red)}
+.mixed-right{border-left-color:var(--green)}.mixed-right small{color:var(--green)}
+@media(max-width:620px){.mixed-card{padding:15px}.mixed-comparison{grid-template-columns:1fr;gap:8px}.mixed-card h3{font-size:17px}}
+
+
+/* Visual Learning: automatically expanded after an answer; tap to enlarge. */
+.study-visual-section{margin:20px 0 22px;min-width:0}
+.study-visual-section h3{margin:0 0 10px}
+.study-visual-frame{position:relative;border:1px solid var(--line,#dedce7);border-radius:12px;overflow:hidden;background:#fff}
+.study-visual{margin:0;padding:8px;min-width:0;color:#24354b}
+.study-visual svg{display:block;width:100%;height:auto;max-width:100%}
+.study-visual figcaption{font-size:13px;line-height:1.5;color:#526274;padding:8px 4px 2px;overflow-wrap:anywhere}
+.study-visual-expand{position:absolute;inset:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex;align-items:flex-start;justify-content:flex-end;cursor:zoom-in;border-radius:12px}
+.study-visual-expand span{display:grid;place-items:center;margin:5px;width:44px;height:44px;border-radius:9px;background:#fff;color:#453498;border:1px solid #dcd8ef;font-size:23px;line-height:1}
+.study-visual-expand:focus-visible{outline:3px solid #6846e9;outline-offset:-3px}
+.study-visual-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#24354b;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:1000}
+.study-visual-dialog:not([open]){display:none}
+.study-visual-dialog::backdrop{background:#171727a0}
+.study-visual-dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #dedce7}
+.study-visual-close{min-height:44px;min-width:76px;flex-shrink:0}
+.study-visual-dialog-content{padding:12px max(4px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));max-width:900px;margin:0 auto}
+.study-visual-dialog-content .study-visual{padding:4px}
+.study-visual-dialog-content .study-visual figcaption{font-size:15px}
+
+
+/* Interactive Visual Learning examples */
+.study-calculator{margin:16px 0 0;padding:14px;border:1px solid var(--line,#dedce7);border-radius:12px;background:#fff;min-width:0}
+.study-calculator h4{margin:0 0 8px;font-size:17px}
+.study-calculator .muted{font-size:13px;line-height:1.5}
+.study-calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.study-calc-fields label{display:block;margin:0;font-size:13px;line-height:1.4;min-width:0}
+.study-calc-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;margin-top:5px}
+.study-calc-rows{margin:12px 0;font-size:13px}
+.study-calc-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid #e5e7ec}
+.study-calc-rows dt{min-width:0;overflow-wrap:anywhere}
+.study-calc-rows dd{margin:0;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.study-calc-total{font-size:15px}.study-calc-total div:first-child dd{color:#17664a}
+.study-calc-bar{height:12px;border-radius:8px;background:#e8c6a0;overflow:hidden}
+.study-calc-bar span{display:block;height:100%;background:#41966a}
+.study-calc-error{color:#a13232;font-size:14px}
+.study-calc-note{margin-bottom:0}
+@media(max-width:420px){.study-calc-fields{grid-template-columns:1fr}.study-calculator{padding:12px}}
+
+
+/* Visual Learning library: separate, read-only study surface. */
+.visual-library-home{border-left:4px solid var(--purple);margin-top:18px}
+.visual-library{min-width:0}
+.visual-library-back{min-height:44px;margin-bottom:16px}
+.visual-library-counts{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;color:var(--muted);font-size:14px}
+.visual-library-counts span{padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.visual-library-counts b{color:var(--ink)}
+.visual-library-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:16px 0}
+.visual-library-controls label{margin:0;min-width:0}
+.visual-library-controls label:first-child{grid-column:1/-1}
+.visual-library-controls input,.visual-library-controls select{width:100%;min-height:44px;font-size:16px}
+.visual-library-controls button{justify-self:start;min-height:44px}
+.visual-library-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.visual-library-card{min-width:0;border:1px solid var(--line);border-radius:15px;padding:14px;overflow-wrap:anywhere}
+.visual-library-card h3{margin:4px 0 8px}
+.visual-library-card p{font-size:14px;line-height:1.55}
+.visual-library-card .visual-library-meta{margin:0;font-size:12px;color:var(--muted)}
+.visual-library-card .study-calculator{margin-top:12px}
+.visual-library-card .study-calc-fields{grid-template-columns:1fr}
+.visual-library-empty{grid-column:1/-1;color:var(--muted)}
+@media(max-width:680px){.visual-library-results{grid-template-columns:1fr}}
+@media(max-width:420px){.visual-library-controls{grid-template-columns:1fr}.visual-library-card{padding:12px}}
+
+.preview-banner{padding:12px 15px;background:#fff3d8;border:1px solid #dec697;border-radius:12px;margin-bottom:16px;color:#604519;font-size:13px;line-height:1.4}.brand small{color:#6846e9}</style></head><body><main><header><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5zM6 11v6l6 3 6-3v-6M21 9v7"/></svg></div><div><strong>study lab<span style="color:var(--purple)">.</span></strong><small>DEMO · v4.3.3</small></div></div><button id="cloud-account" type="button" onclick="go('Cloud')" style="font-size:12px;padding:8px 12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Demo only</button></header><nav id="nav" aria-label="Main navigation"></nav><aside class="preview-banner">TEST PREVIEW · Invented questions only · No cloud connection · Progress resets on reload</aside><div id="view"></div></main><script>
+/* Study Lab Visual Learning, stage 3.1. Pure, local, no persistence or network. */
+(function(root,factory){
+  'use strict';
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.StudyLabVisualEngine=api;
+})(typeof globalThis==='object'?globalThis:this,function(){
+  'use strict';
+  const VERSION=1;
+  const norm=x=>typeof x==='string'?x.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' '):'';
+  const policy=['policy documents','policy structure','policy conditions','property and casualty insurance','property insurance'];
+  const property=['property insurance','property and casualty insurance','commercial property','replacement cost'];
+  const rules=[
+    ['conditions','policy',policy,/^conditions?$/,[/\brules of conduct\b|\b(?:duties|responsibilities|cancellation provisions)\b/]],
+    ['insuring-agreement','policy',policy,/^insuring agreements?$/,[/\b(?:describe[sd]? (?:the )?coverage|coverage (?:grant|promise)|promise (?:to pay|of protection)|obligation to (?:pay|repair|replace)|obligates? .*indemnify)\b/]],
+    ['declarations','policy',policy,/^declarations?$/,[/\b(?:location of the risk|address|location of (?:the )?(?:insured )?property|named insured|policy premium|policy limits)\b/]],
+    ['physical-hazard','risk',['risk','risk management','insurable risk'],/^physical hazard$/,[/\b(?:faulty|damaged|defective|exposed|frayed) (?:electrical )?wir(?:ing|es?)\b|\bphysical condition\b|\bclogged\b/]],
+    ['peril','risk',['risk','causes of loss','property insurance'],/^peril$/,[/\bcause of (?:the )?loss\b|\b(?:brush )?fire\b.{0,100}\b(?:spreads?|burns?|damages?|destroys?)\b/]],
+    ['subrogation','subrogation',property,/^subrogation$/,[/\b(?:recover|recovery|recoup|reimbursement|reimburse|suit)\b/,/\b(?:third party|third-party|negligent|responsible party|at.fault)\b/,/\b(?:paid|paying|pays|payment|after)\b/]],
+    ['replacement-cost','valuation',property,/^replacement cost$/,[/\b(?:without (?:deducting )?depreciation|no depreciation|depreciation will not be a factor|new for old|without deduction for (?:age|wear))\b/]],
+    ['actual-cash-value','valuation',property,/^(?:actual cash value|acv)$/,[/\b(?:depreciated value|(?:replacement cost|value) (?:less|minus) depreciation|accounts? for depreciation)\b/]],
+    ['binder','binder',['binders','policy documents','property and casualty insurance'],/^binder$/,[/\b(?:temporary (?:insurance|coverage)|coverage before (?:the )?(?:formal )?policy|pending (?:the )?policy)\b/]],
+    ['deductible','deductible',['deductibles','property insurance','property and casualty insurance'],/^deductible$/,[/\b(?:insured|policyholder)\b/,/\b(?:assume|bear|pays?|pay for|responsible for|share)\b/,/\b(?:amount|portion|part|share)\b/,/\b(?:loss|claim|damage)\b/]],
+    ['proof-of-loss','proof',['policy conditions','proof of loss','property and casualty insurance'],/^proof of loss$/,[/\bsworn\b/,/\b(?:statement|form|document)\b/,/\b(?:loss|claim|damage)\b/]],
+    ['appraisal','appraisal',['appraisal','policy conditions','property insurance'],/^(?:the )?amount of (?:the )?loss[.]?$|^appraisal$/,[/\b(?:appraisal|disagree|dispute)\b/,/\b(?:amount|value|estimate|cost)\b|\bappraisal provision\b/]],
+    ['occurrence-limit','limits',['liability','policy limits and coinsurance'],/^occurrence limit$/,[/\b(?:one|single) (?:event|occurrence|incident|accident)\b/,/\b(?:maximum|limit|cap|all losses|all claims)\b/]],
+    ['insurable-interest','interest',['insurable interest'],/^(?:an )?insurable interest[.]?$/,[/\b(?:lender|bank|creditor|mortgagee)\b/,/\b(?:loan|financ\w*|collateral|security|mortgage)\b/]]
+  ];
+  const review=reason=>({status:'needs-review',reason,version:VERSION});
+  function classify(q){
+    if(!q||typeof q!=='object'||!Array.isArray(q.options)||q.options.length<2||q.options.length>4||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length)return review('invalid-question');
+    const stem=norm(q.question),topic=norm(q.topic),opts=q.options.map(norm),answer=opts[q.correct];
+    if(!stem||!topic||opts.some(x=>!x)||new Set(opts).size!==opts.length)return review('invalid-question');
+    // Do not infer concepts from a stored answer alone; ambiguous or inverse stems
+    // are intentionally left to manual review. One narrow depreciation phrase is positive.
+    if(/\b(?:except|false|incorrect|least|never|isn't|aren't|doesn't|don't|cannot|not)\b/.test(stem.replace(/\bdepreciation will not be a factor\b/g,'depreciation excluded')))return review('inverse-or-ambiguous');
+    const matches=rules.filter(([, ,topics, ,cues])=>topics.includes(topic)&&cues.every(re=>re.test(stem)));
+    if(topic==='policy limits and coinsurance'&&/\bminimum\b/.test(stem)&&/\bcoinsurance\b/.test(stem)){
+      const value=stem.match(/\b(?:value of (?:the )?(?:home|building|property) is|(?:home|building|property) (?:value is|is valued at))\s*\$\s*([\d,]+(?:\.\d{1,2})?)/);
+      const rate=stem.match(/\b(\d{1,3}(?:\.\d+)?)\s*%\s*coinsurance\b/);
+      const money=answer.match(/^\$\s*([\d,]+(?:\.\d{1,2})?)$/);
+      if(!value||!rate||!money||matches.length)return review('coinsurance-inputs');
+      const amount=Number(value[1].replace(/,/g,'')),pct=Number(rate[1]),selected=Number(money[1].replace(/,/g,''));
+      const required=Math.round(amount*pct)/100; // round to cents
+      if(!Number.isFinite(amount)||amount<=0||amount>1e12||pct<=0||pct>100||selected!==required)return review('answer-mismatch');
+      return {status:'ready',concept:'coinsurance',template:'coinsurance',version:VERSION,params:{amount,pct,required}};
+    }
+    if(matches.length!==1)return review(matches.length?'ambiguous-concept':'unknown-concept');
+    const [concept,template,,expected]=matches[0];
+    if(!expected.test(answer))return review('answer-mismatch');
+    return {status:'ready',concept,template,version:VERSION,params:{}};
+  }
+  return Object.freeze({VERSION,classify});
+});
+
+</script><script>
+/* Approved reusable educational illustrations; no user HTML, no external assets. */
+(function(root,factory){
+  'use strict';
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./visual-engine.js'));
+  else root.StudyLabVisualTemplates=factory(root.StudyLabVisualEngine);
+})(typeof globalThis==='object'?globalThis:this,function(engine){
+  'use strict';
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const green='#17664a',ink='#24354b',muted='#526274',blue='#4569a0',paper='#f1f5fa';
+  const rect=(x,y,w,h,highlight=false)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="'+(highlight?'#dcf3e7':paper)+'" stroke="'+(highlight?green:'#b4c4d4')+'"/>';
+  const text=(x,y,s,size=12,bold=false,color=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="'+size+'"'+(bold?' font-weight="700"':'')+'>'+esc(s)+'</text>';
+  const line=(x1,y1,x2,y2,color=muted)=>'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+color+'" stroke-width="2" fill="none"/>';
+  function arrow(x1,y1,x2,y2,color=muted){
+    const angle=Math.atan2(y2-y1,x2-x1),a=angle+Math.PI*0.8,b=angle-Math.PI*0.8;
+    return line(x1,y1,x2,y2,color)+line(x2,y2,Math.round(x2+8*Math.cos(a)),Math.round(y2+8*Math.sin(a)),color)+line(x2,y2,Math.round(x2+8*Math.cos(b)),Math.round(y2+8*Math.sin(b)),color);
+  }
+  function panel(x,y,w,h,label,detail,active=false){
+    return rect(x,y,w,h,active)+text(x+w/2,y+24,label,12,true,active?green:ink)+text(x+w/2,y+43,detail,10,false,muted);
+  }
+  function sequence(cards,active){
+    return cards.map((a,i)=>panel(7+i*111,48,103,58,a[0],a[1],i===active)).join('')+arrow(109,119,125,119)+arrow(220,119,236,119);
+  }
+  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+  const renderers={
+    policy(c){
+      const rows=[['declarations','Declarations','Who / what / where / when'],['insuring-agreement','Insuring agreement','Coverage promise'],['conditions','Conditions','Duties and procedures'],['exclusions','Exclusions','What is not covered']];
+      return {title:'Anatomy of a policy',height:242,body:rows.map((r,i)=>panel(22,7+i*58,296,53,r[1],r[2],c.concept===r[0])).join(''),caption:'The highlighted section answers the question. Exclusions and conditions can modify the coverage grant.'};
+    },
+    risk(c){
+      const wiring='<rect x="37" y="12" width="39" height="31" rx="4" fill="#6b829a"/><path d="M46 18v10h20v10M65 18v6H51v14" stroke="#ffd075" stroke-width="3" fill="none"/>';
+      const brush='<path d="M39 42l7-23 8 18 7-27 8 28 7-16 7 20" stroke="#96703e" stroke-width="3" fill="none"/>';
+      const fire='<path d="M169 8q-17 23-10 25q-13-9-14 5q5 17 25 14q24-5 17-22q-2 8-9 8q4-14-9-30Z" fill="#d76c35"/>';
+      const house='<path d="M245 27l35-21 35 21Z" fill="#526274"/><rect x="252" y="27" width="56" height="24" fill="#929ba2"/><path d="M260 29l8 10-4 10M290 28l-6 11 9 10" stroke="#5d3b2c" fill="none" stroke-width="2"/>';
+      return {title:'Hazard → peril → loss',height:150,body:(c.concept==='physical-hazard'?wiring:brush)+fire+house+sequence([['Hazard',c.concept==='physical-hazard'?'Faulty wiring':'Dry vegetation'],['Peril','Fire'],['Loss','Property damage']],c.concept==='physical-hazard'?0:1)+text(170,143,'Risk = possibility of loss',12,true),caption:'A hazard increases the chance or severity of loss. A peril causes the loss.'};
+    },
+    subrogation(){
+      return {title:'Subrogation: recovery after payment',height:208,body:panel(9,12,120,60,'Insured','Property owner')+panel(211,12,120,60,'Insurer','Pays covered claim',true)+arrow(209,42,131,42,green)+text(170,32,'Payment',10,true)+panel(110,138,120,60,'Third party','Responsible party')+arrow(221,136,272,75,green)+text(279,114,'Recovery',10,true)+arrow(115,136,68,75)+text(63,114,'Damage',10),caption:'After paying a covered claim, an insurer may exercise the insured’s recovery rights against a responsible third party.'};
+    },
+    valuation(c){
+      const active=c.concept==='replacement-cost';
+      return {title:'Replacement cost vs. actual cash value',height:160,body:panel(8,12,154,62,'Replacement cost','Comparable new item',active)+panel(178,12,154,62,'Actual cash value','Accounts for depreciation',!active)+text(85,104,'$4,000',24,true,active?green:ink)+text(255,104,'$2,500',24,true,!active?green:ink)+arrow(141,125,199,125)+text(170,150,'Example: $1,500 depreciation',12),caption:'Illustrative valuation before deductible and limits. ACV methods vary; replacement cost generally does not deduct depreciation, subject to policy terms.'};
+    },
+    binder(){
+      return {title:'Temporary coverage timeline',height:132,body:panel(8,38,158,56,'Binder','Temporary insurance',true)+panel(174,38,158,56,'Policy','Formal policy')+line(12,105,328,105,blue)+text(82,26,'Coverage starts',11,true)+text(254,26,'Policy issued',11,true)+arrow(166,106,182,106),caption:'An authorized binder can provide temporary coverage until the policy is issued or the binder terminates under its terms.'};
+    },
+    deductible(){
+      return {title:'Deductible: share of a covered loss',height:145,body:text(170,23,'Illustrative covered loss: $6,000',13,true)+'<rect x="12" y="40" width="316" height="38" rx="7" fill="#dce7f5"/><rect x="12" y="40" width="79" height="38" rx="7" fill="#f1ce91"/>'+text(51,64,'$1,500',12,true)+text(209,64,'$4,500',14,true)+text(51,100,'Insured',12,true)+text(209,100,'Insurer',12,true,green)+text(170,130,'$6,000 − $1,500 = $4,500',13,true),caption:'A fixed deductible is the portion of a covered loss the insured bears; example assumes no other adjustments.'};
+    },
+    proof(){
+      return {title:'Sworn proof of loss',height:182,body:rect(35,7,270,166,true)+text(170,32,'PROOF OF LOSS',15,true,green)+line(53,44,287,44)+text(170,64,'Date and cause of loss')+text(170,88,'Damaged property and amount')+text(170,112,'Supporting information')+line(69,140,271,140)+text(170,157,'Signed / sworn statement',11,true),caption:'Illustrative document, not an actual form. The policy specifies the required contents and timing.'};
+    },
+    appraisal(){
+      return {title:'Appraisal determines amount of loss',height:170,body:panel(9,10,154,60,'Insured estimate','$22,000')+panel(177,10,154,60,'Insurer estimate','$14,000')+arrow(86,71,143,108)+arrow(254,71,197,108)+panel(81,109,178,54,'Appraisal','Determines amount',true),caption:'An amount-of-loss dispute is distinct from a decision about whether the policy covers the loss.'};
+    },
+    limits(){
+      return {title:'One occurrence vs. aggregate',height:160,body:rect(9,7,322,146)+text(170,27,'Aggregate: $2 million',13,true)+rect(20,38,300,73,true)+text(170,55,'One occurrence: $1 million',12,true,green)+'<rect x="27" y="65" width="143" height="25" fill="#c3dfef"/><rect x="170" y="65" width="86" height="25" fill="#c6bce8"/><rect x="256" y="65" width="57" height="25" fill="#b6dfca"/>'+text(98,82,'$500k',11,true)+text(213,82,'$300k',11,true)+text(284,82,'$200k',10,true)+text(170,102,'Three claims, one event',10)+text(170,135,'Remaining aggregate: $1 million',12,true),caption:'Illustrative limits. The occurrence limit applies to a single event; an applicable aggregate caps total covered losses over the period.'};
+    },
+    interest(){
+      return {title:'Financial stake in collateral',height:170,body:panel(10,10,145,60,'Owner','Owns property')+panel(185,10,145,60,'Lender','Secured loan',true)+arrow(83,72,138,105)+arrow(257,72,202,105)+panel(84,109,172,53,'Collateral','Both have a stake',true),caption:'A lender can have insurable interest because damage to secured collateral can cause financial loss.'};
+    },
+    coinsurance(c){
+      const {amount,pct,required}=c.params;
+      const label=n=>money(n).replace(/\.00$/,'');
+      return {title:'Required insurance for coinsurance',height:150,body:text(170,22,'Property value × requirement',13,true)+text(170,54,label(amount)+' × '+pct+'%',17,true)+line(35,66,305,66)+rect(30,76,280,64,true)+text(170,98,'Minimum required insurance',12,true,green)+text(170,125,label(required),22,true,green),caption:'Meeting the stated insurance-to-value requirement avoids a coinsurance penalty in the simplified example; coverage, limits and deductibles still apply.'};
+    }
+  };
+  // The standalone library uses explicitly approved concepts, not course questions.
+  const libraryConcepts=Object.freeze({
+    'conditions':'policy','insuring-agreement':'policy','declarations':'policy',
+    'physical-hazard':'risk','peril':'risk','subrogation':'subrogation',
+    'replacement-cost':'valuation','actual-cash-value':'valuation','binder':'binder',
+    'deductible':'deductible','proof-of-loss':'proof','appraisal':'appraisal',
+    'occurrence-limit':'limits','insurable-interest':'interest','coinsurance':'coinsurance'
+  });
+  function figureFor(result){
+    if(!Object.hasOwn(renderers,result.template))return null;
+    const view=renderers[result.template](result);
+    return '<figure class="study-visual" data-visual-concept="'+esc(result.concept)+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+view.height+'" width="100%" role="img" aria-label="'+esc(view.title)+'" font-family="system-ui,sans-serif"><title>'+esc(view.title)+'</title><rect width="340" height="'+view.height+'" fill="#fff" rx="10"/>'+view.body+'</svg><figcaption>'+esc(view.caption)+'</figcaption></figure>';
+  }
+  function renderVisual(q){
+    const result=engine.classify(q);
+    return result.status==='ready'?figureFor(result):null;
+  }
+  function renderConcept(concept){
+    if(typeof concept!=='string'||!Object.hasOwn(libraryConcepts,concept))return null;
+    const params=concept==='coinsurance'?{amount:240000,pct:75,required:180000}:{};
+    return figureFor({concept,template:libraryConcepts[concept],params});
+  }
+  return Object.freeze({renderVisual,renderConcept});
+});
+
+</script><script>
+/* Stage 3.3: local teaching calculators; no account data, storage or network. */
+(function(root,factory){
+ 'use strict';
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./visual-engine.js'));
+ else root.StudyLabVisualCalculators=factory(root.StudyLabVisualEngine);
+})(typeof globalThis==='object'?globalThis:this,function(engine){
+ 'use strict';
+ const MAX=1000000000;
+ const field=(key,label,value,unit='</html>)=>Object.freeze({key,label,value,unit});
+ const config={
+  deductible:{title:'Deductible',fields:[field('loss','Covered loss',6000),field('deductible','Fixed deductible',1500)],note:'Illustrative fixed deductible; assumes sufficient policy limit and no other adjustments.'},
+  coinsurance:{title:'Coinsurance',fields:[field('value','Property value at loss',240000),field('percent','Coinsurance requirement',80,'%'),field('carried','Insurance carried / limit',144000),field('loss','Covered loss',40000),field('deductible','Fixed deductible',1000)],note:'Commercial property model: multiply the loss by the insurance-to-value ratio (capped at 100%), subtract deductible, then cap at insurance carried. Homeowners loss settlement can use a different rule.'},
+  'actual-cash-value':{title:'Actual Cash Value (ACV)',fields:[field('replacement','Replacement value',4000),field('depreciation','Depreciation amount',1500),field('deductible','Fixed deductible',500),field('limit','Policy limit',10000)],note:'Simplified replacement cost less depreciation method. ACV definitions and valuation methods vary by policy and state.'},
+  'replacement-cost':{title:'Replacement Cost',fields:[field('replacement','Comparable replacement estimate',4000),field('spent','Actual eligible repair / replacement cost',4000),field('deductible','Fixed deductible',500),field('limit','Policy limit',10000)],note:'Illustrates final settlement after eligible replacement, without depreciation. Uses the lesser of comparable replacement estimate and eligible amount spent. Initial ACV payment, special limits and conditions are not modeled.'},
+  'policy-limits':{title:'Policy Limits',fields:[field('loss','Covered liability claim(s) from one event',850000),field('occurrence','Per-occurrence limit',1000000),field('aggregate','Remaining applicable aggregate',650000)],note:'Assumes a liability policy with both applicable limits, no deductible and no separate defense-cost adjustments. Enter the remaining aggregate, not the original annual limit.'},
+  umbrella:{title:'Umbrella',fields:[field('loss','Covered liability claim',1800000),field('primary','Available underlying limit',1000000),field('umbrella','Available umbrella limit',2000000)],note:'Assumes the same claim is covered by both layers and the required underlying limit is exhausted by payment. No gap, drop-down, self-insured retention or defense-cost adjustment is modeled.'},
+  'split-limits':{title:'Split Limits',fields:[field('person','BI limit per person',50000),field('accident','BI limit per accident',100000),field('property','PD limit per accident',25000),field('injury1','Injury claim — person 1',70000),field('injury2','Injury claim — person 2',45000),field('injury3','Injury claim — person 3',30000),field('damage','Property damage claim',40000)],note:'One covered accident, three injured people. BI = bodily injury; PD = property damage. BI caps and PD cap apply separately; individual allocation when BI aggregate is exhausted is not modeled.'}
+ };
+ for(const c of Object.values(config)){Object.freeze(c.fields);Object.freeze(c)}
+ Object.freeze(config);
+ const keys=Object.freeze(Object.keys(config));
+ function amount(raw,max=MAX){
+  if(typeof raw!=='number'&&typeof raw!=='string')throw Error('Enter a valid number.');
+  const s=String(raw).trim();
+  if(!/^\d+(?:\.\d{1,2})?$/.test(s))throw Error('Use non-negative numbers with at most two decimals.');
+  const n=Number(s);
+  if(!Number.isFinite(n)||n>max)throw Error('Amount is outside the supported range.');
+  const [whole,fraction='']=s.split('.');
+  return Number(whole)*100+Number(fraction.padEnd(2,'0'));
+ }
+ const sub=(a,b)=>Math.max(0,a-b);
+ const min=Math.min;
+ const roundRatio=(num,den)=>Number((num+den/2n)/den);
+ const row=(label,cents)=>({label,cents});
+ function calculate(id,values){
+  if(!Object.hasOwn(config,id))throw Error('Unknown calculator.');
+  const v={};
+  for(const f of config[id].fields)v[f.key]=amount(values?.[f.key],f.unit==='%'?100:MAX);
+  let rows,payment,total;
+  switch(id){
+   case 'deductible':{
+    total=v.loss;payment=sub(total,v.deductible);
+    rows=[row('Deductible applied',min(total,v.deductible))];break;
+   }
+   case 'coinsurance':{
+    if(v.value===0||v.percent===0)throw Error('Property value and coinsurance percentage must be greater than zero.');
+    if(v.loss>v.value)throw Error('For this example, covered property loss cannot exceed property value.');
+    const den=BigInt(v.value)*BigInt(v.percent);
+    const required=roundRatio(den,10000n);
+    if(required===0)throw Error('Required insurance must be at least one cent.');
+    const carried=BigInt(v.carried)*10000n;
+    const adjusted=carried>=den?v.loss:roundRatio(BigInt(v.loss)*carried,den);
+    total=v.loss;payment=min(sub(adjusted,v.deductible),v.carried);
+    rows=[row('Required insurance',required),row('Loss after coinsurance adjustment',adjusted),row('Coinsurance reduction',total-adjusted),row('Deductible applied',min(adjusted,v.deductible))];break;
+   }
+   case 'actual-cash-value':{
+    if(v.depreciation>v.replacement)throw Error('Depreciation cannot exceed replacement value.');
+    total=v.replacement;const acv=sub(total,v.depreciation);payment=min(sub(acv,v.deductible),v.limit);
+    rows=[row('Actual cash value before deductible and limit',acv),row('Depreciation',v.depreciation),row('Deductible applied',min(acv,v.deductible))];break;
+   }
+   case 'replacement-cost':{
+    total=min(v.replacement,v.spent);payment=min(sub(total,v.deductible),v.limit);
+    rows=[row('Eligible replacement amount',total),row('Deductible applied',min(total,v.deductible)),row('Depreciation deduction',0)];break;
+   }
+   case 'policy-limits':{
+    total=v.loss;payment=min(total,v.occurrence,v.aggregate);
+    rows=[row('Available limit for this event',min(v.occurrence,v.aggregate)),row('Aggregate remaining after payment',v.aggregate-payment)];break;
+   }
+   case 'umbrella':{
+    total=v.loss;const primary=min(total,v.primary),excess=min(sub(total,primary),v.umbrella);payment=primary+excess;
+    rows=[row('Underlying insurance pays',primary),row('Umbrella pays',excess)];break;
+   }
+   case 'split-limits':{
+    if(v.person>v.accident)throw Error('BI per-person limit cannot exceed BI per-accident limit.');
+    const injury=[v.injury1,v.injury2,v.injury3],biTotal=injury.reduce((a,b)=>a+b,0);
+    const capped=injury.map(x=>min(x,v.person)),bi=min(capped.reduce((a,b)=>a+b,0),v.accident),pd=min(v.damage,v.property);
+    total=biTotal+v.damage;payment=bi+pd;
+    rows=[...capped.map((x,i)=>row('Person '+(i+1)+' capped before BI accident limit',x)),row('Total BI payment',bi),row('Total PD payment',pd)];break;
+   }
+  }
+  return {rows,payment,total,unpaid:total-payment};
+ }
+ const norm=x=>typeof x==='string'?x.trim().toLowerCase().replace(/\s+/g,' '):'';
+ function select(q){
+  if(!engine||!q||!Array.isArray(q.options)||q.options.length<2||q.options.length>4||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length)return null;
+  const opts=q.options.map(norm),answer=opts[q.correct],stem=norm(q.question),topic=norm(q.topic);
+  if(!stem||!topic||opts.some(x=>!x)||new Set(opts).size!==opts.length)return null;
+  const match=engine.classify(q);
+  const mapped={'deductible':'deductible','coinsurance':'coinsurance','actual-cash-value':'actual-cash-value','replacement-cost':'replacement-cost','occurrence-limit':'policy-limits'};
+  if(match.status==='ready'&&Object.hasOwn(mapped,match.concept))return mapped[match.concept];
+  if(/\b(?:except|false|incorrect|least|never|not|cannot)\b|n['’]t\b/.test(stem))return null;
+  // Conservative independent teaching examples for three additional concepts.
+  if(['policy limits and coinsurance','liability','property insurance'].includes(topic)&&/^(?:the )?(?:policy limit|limit of liability|liability limit)[.]?$/.test(answer)&&/\b(?:maximum|most|cap|restricted)\b/.test(stem)&&/\b(?:pay|recover|collect|liability|exposure)\w*\b/.test(stem))return 'policy-limits';
+  if(['liability','commercial liability','umbrella','umbrella insurance','commercial insurance','property and casualty insurance'].includes(topic)&&/^(?:commercial |personal )?umbrella(?: (?:insurance|policy|coverage))?[.]?$/.test(answer)&&/\b(?:above|excess|over|beyond)\b/.test(stem)&&/\b(?:underlying|primary)\b/.test(stem)&&/\blimits?\b/.test(stem))return 'umbrella';
+  if(['liability','auto insurance','commercial auto','personal auto','policy limits and coinsurance','property and casualty insurance'].includes(topic)&&/^(?:split limits?|split liability limits?)[.]?$/.test(answer)&&/\bper person\b/.test(stem)&&/\bper accident\b/.test(stem)&&/\bproperty damage\b/.test(stem))return 'split-limits';
+  return null;
+ }
+ const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+ const money=cents=>usd.format(cents/100);
+ function resultMarkup(id,values){
+  try{
+   const r=calculate(id,values),pct=r.total===0?0:r.payment/r.total*100;
+   return '<dl class="study-calc-rows">'+r.rows.map(x=>'<div><dt>'+x.label+'</dt><dd>'+money(x.cents)+'</dd></div>').join('')+'</dl><div class="study-calc-bar" aria-hidden="true"><span style="width:'+pct.toFixed(4)+'%"></span></div><dl class="study-calc-rows study-calc-total"><div><dt>Insurance pays</dt><dd>'+money(r.payment)+'</dd></div><div><dt>'+(id==='actual-cash-value'?'Replacement value not paid':'Unpaid amount in this example')+'</dt><dd>'+money(r.unpaid)+'</dd></div></dl>';
+  }catch(e){return '<p class="study-calc-error">Check the inputs. Use non-negative amounts, valid limits and percentages, with no more than two decimal places.</p>'}
+ }
+ function render(id){
+  if(!Object.hasOwn(config,id))return '';
+  const c=config[id],values=Object.fromEntries(c.fields.map(f=>[f.key,f.value]));
+  // All rendered strings come from static trusted config or validated numbers.
+  return '<section class="study-calculator" data-calculator="'+id+'" aria-label="'+c.title+' calculator"><h4>'+c.title+' Calculator</h4><p class="muted">Independent practice example — change any amount.</p><div class="study-calc-fields">'+c.fields.map(f=>'<label>'+f.label+' ('+f.unit+')<input type="number" inputmode="decimal" step="0.01" min="0" max="'+(f.unit==='%'?100:MAX)+'" data-calc-field="'+f.key+'" value="'+f.value+'" oninput="updateStudyCalculator(this)"></label>').join('')+'</div><div class="study-calc-result" aria-live="polite" aria-atomic="true">'+resultMarkup(id,values)+'</div><p class="muted study-calc-note">'+c.note+'</p></section>';
+ }
+ function update(input){
+  const box=input?.closest?.('.study-calculator');
+  if(!box||!Object.hasOwn(config,box.dataset.calculator))return;
+  const values=Object.fromEntries(Array.from(box.querySelectorAll('input[data-calc-field]'),el=>[el.dataset.calcField,el.value]));
+  const result=box.querySelector('.study-calc-result');
+  if(result)result.innerHTML=resultMarkup(box.dataset.calculator,values);
+ }
+ return Object.freeze({keys,calculate,select,render,update});
+});
+
+</script><script>
+/* Stage 3.4: standalone, read-only concept catalog. No user question data. */
+(function(root,factory){
+ 'use strict';
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./visual-templates.js'),require('./visual-calculators.js'));
+ else root.StudyLabVisualLibrary=factory(root.StudyLabVisualTemplates,root.StudyLabVisualCalculators);
+})(typeof globalThis==='object'?globalThis:this,function(templates,calculators){
+ 'use strict';
+ const groups=Object.freeze([
+  ['policy','Policy & documents'],['risk','Risk & hazards'],['property','Property & valuation'],
+  ['claims','Claims & recovery'],['math','Insurance math'],['liability','Liability & limits']
+ ].map(Object.freeze));
+ const labels=Object.freeze(Object.fromEntries(groups));
+ const entry=(type,id,category,title,summary,keywords='')=>Object.freeze({type,id,category,title,summary,keywords});
+ const d=(...a)=>entry('diagram',...a),c=(...a)=>entry('calculator',...a);
+ const catalog=Object.freeze([
+  d('declarations','policy','Declarations','Identify policy-specific details.','dec page insured address location premium'),
+  d('insuring-agreement','policy','Insuring Agreement','The coverage grant and promise to pay.','insuring agreements coverage protection'),
+  d('conditions','policy','Conditions','Duties, rules and procedures.','notice obligations responsibilities'),
+  d('binder','policy','Binder','Temporary insurance before the formal policy.','temporary coverage effective date'),
+  d('physical-hazard','risk','Physical Hazard','A physical condition increases the likelihood or severity of loss.','wiring fire risk'),
+  d('peril','risk','Peril','The cause of a loss, distinct from risk or hazard.','cause of loss fire'),
+  d('replacement-cost','property','Replacement Cost','Value without a deduction for depreciation, subject to policy terms.','rc rcv new for old'),
+  d('actual-cash-value','property','Actual Cash Value (ACV)','A simplified valuation accounting for depreciation.','acv depreciation'),
+  d('insurable-interest','property','Insurable Interest','Financial stake in the preservation of property.','lender collateral owner loan'),
+  d('subrogation','claims','Subrogation','Recovery from a responsible party after a covered claim is paid.','third party insurer recovery'),
+  d('proof-of-loss','claims','Proof of Loss','A sworn statement documenting a claim.','sworn statement form'),
+  d('appraisal','claims','Appraisal','Determines the amount of loss.','valuation dispute estimate'),
+  d('deductible','math','Deductible','The insured’s share of a covered loss.','fixed deductible payment'),
+  d('coinsurance','math','Coinsurance','Insurance-to-value requirement.','co-insurance underinsurance percentage'),
+  d('occurrence-limit','liability','Occurrence Limit','One event versus the applicable aggregate limit.','policy limits aggregate liability'),
+  c('deductible','math','Deductible Calculator','Change the loss and fixed deductible.','insurance pays payment'),
+  c('coinsurance','math','Coinsurance Calculator','Commercial property ratio, deductible and limit.','co-insurance required coverage underinsurance'),
+  c('actual-cash-value','property','Actual Cash Value Calculator','Explore depreciation and the resulting payment.','acv'),
+  c('replacement-cost','property','Replacement Cost Calculator','Explore final eligible replacement settlement.','rc rcv'),
+  c('policy-limits','liability','Policy Limits Calculator','Compare occurrence and remaining aggregate limits.','limit of liability'),
+  c('umbrella','liability','Umbrella Calculator','Distribute a covered loss across primary and umbrella layers.','excess underlying'),
+  c('split-limits','liability','Split Limits Calculator','Separate bodily injury and property damage caps.','bi pd auto per person per accident')
+ ]);
+ const norm=x=>typeof x==='string'?x.trim().toLowerCase().replace(/\s+/g,' '):'';
+ const esc=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function list(filters={}){
+  const {category='all',type='all',search=''}=filters||{};
+  const words=norm(search).split(' ').filter(Boolean);
+  return catalog.filter(x=>(category==='all'||x.category===category)&&(type==='all'||x.type===type)&&words.every(word=>norm([x.id,x.title,x.summary,x.keywords,labels[x.category],x.type].join(' ')).includes(word)));
+ }
+ function results(filters,frame){
+  const cards=list(filters);
+  const html=cards.map(x=>{
+   let body='';
+   try{
+    if(x.type==='diagram'){const figure=templates?.renderConcept(x.id);if(figure)body=frame(figure)}
+    else body=calculators?.render(x.id)||'';
+   }catch(e){}
+   return '<article class="visual-library-card"><p class="visual-library-meta">'+esc(labels[x.category])+' · '+(x.type==='diagram'?'Diagram':'Calculator')+'</p><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p>'+(body||'<p class="muted">This example is currently unavailable.</p>')+'</article>';
+  }).join('');
+  return {count:cards.length,html:html||'<p class="visual-library-empty">No examples match. Try another search or reset the filters.</p>'};
+ }
+ function controls(){
+  return '<div class="visual-library-controls"><label>Search concepts<input id="visual-library-search" type="search" placeholder="e.g. depreciation, umbrella" oninput="filterVisualLibrary()"></label><label>Category<select id="visual-library-category" onchange="filterVisualLibrary()"><option value="all">All categories</option>'+groups.map(([id,label])=>'<option value="'+id+'">'+esc(label)+'</option>').join('')+'</select></label><label>Type<select id="visual-library-type" onchange="filterVisualLibrary()"><option value="all">All examples</option><option value="diagram">Diagrams</option><option value="calculator">Calculators</option></select></label><button type="button" onclick="resetVisualLibrary()">Reset filters</button></div>';
+ }
+ return Object.freeze({catalog,groups,list,results,controls});
+});
+
+</script><script>
+
+const APP_VERSION='4.3.3';
+const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
+const seed=[{"id":"demo-01","kind":"Original","topic":"Policy Documents","question":"Which part of a fictional studio policy lists the duties of the policyholder after a covered loss?","options":["Conditions","Declarations"],"correct":0,"explanations":["Conditions describe duties and procedures.","Declarations identify policy-specific details."],"memory":"Conditions = duties.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-02","kind":"Original","topic":"Policy Structure","question":"Where would the coverage promise for a fictional aquarium appear?","options":["Insuring agreement","Exclusions"],"correct":0,"explanations":["The insuring agreement describes the coverage grant.","Exclusions restrict coverage."],"memory":"Insuring agreement = coverage promise.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-03","kind":"Original","topic":"Policy Documents","question":"Which section lists the address of a fictional pottery shop?","options":["Declarations","Conditions"],"correct":0,"explanations":["Declarations identify the insured location.","Conditions describe duties and procedures."],"memory":"Declarations = who, what, where, when.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-04","kind":"Original","topic":"Risk","question":"A fictional workshop has frayed electrical wiring. What type of hazard is this?","options":["Physical hazard","Moral hazard"],"correct":0,"explanations":["The wiring is a physical condition that increases fire risk.","Moral hazard involves dishonesty or intentional misconduct."],"memory":"Physical = condition.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-05","kind":"Original","topic":"Risk","question":"A fire destroys a fictional kiosk. What is the fire?","options":["Peril","Risk"],"correct":0,"explanations":["Fire is the cause of the loss.","Risk is uncertainty about loss."],"memory":"Peril causes loss.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-06","kind":"Original","topic":"Property Insurance","question":"After paying for a broken skylight, what right lets an insurer recover from a negligent third party?","options":["Subrogation","Insurable interest"],"correct":0,"explanations":["The insurer may pursue recovery rights against the responsible party.","Insurable interest is a financial stake."],"memory":"Payment first, recovery afterward.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-07","kind":"Original","topic":"Property Insurance","question":"Which valuation replaces a fictional refrigerator without deducting depreciation?","options":["Replacement cost","Actual cash value"],"correct":0,"explanations":["Replacement cost generally does not deduct depreciation, subject to policy conditions.","ACV accounts for depreciation under this example."],"memory":"RC = no depreciation deduction.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-08","kind":"Original","topic":"Property Insurance","question":"Which valuation is replacement cost less depreciation for a fictional piano?","options":["Actual cash value","Replacement cost"],"correct":0,"explanations":["This is a common simplified ACV method.","Replacement cost does not deduct depreciation."],"memory":"ACV accounts for depreciation.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-09","kind":"Original","topic":"Binders","question":"An authorized agent arranges temporary insurance for a fictional bookstore. What is issued?","options":["Binder","Peril"],"correct":0,"explanations":["A binder can provide temporary coverage.","A peril is a cause of loss."],"memory":"Binder = temporary insurance.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-10","kind":"Original","topic":"Deductibles","question":"Which amount of a covered loss must a policyholder bear for a fictional cabinet?","options":["Deductible","Policy limit"],"correct":0,"explanations":["The fixed deductible is the insured's portion of the loss.","The limit caps the modeled payment."],"memory":"Deductible = your share.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-11","kind":"Original","topic":"Policy Conditions","question":"What is a sworn statement about damage to a fictional studio?","options":["Proof of loss","Assignment"],"correct":0,"explanations":["A proof of loss documents the claim under the policy requirements.","Assignment transfers a right or interest."],"memory":"Sworn statement = proof of loss.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-12","kind":"Original","topic":"Appraisal","question":"What resolves an estimate dispute about the amount of a fictional loss?","options":["Appraisal","Subrogation"],"correct":0,"explanations":["Appraisal determines the amount of loss.","Subrogation involves recovery rights."],"memory":"Appraisal = how much.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-13","kind":"Original","topic":"Liability","question":"What cap applies to all claims arising from a single incident at a fictional theater?","options":["Occurrence limit","Aggregate limit"],"correct":0,"explanations":["The occurrence limit caps covered losses from one event.","The aggregate limits covered losses across the applicable period."],"memory":"Occurrence = one event.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-14","kind":"Original","topic":"Insurable Interest","question":"A bank has a loan secured by a fictional greenhouse. What financial stake is this?","options":["Insurable interest","Subrogation"],"correct":0,"explanations":["Damage to collateral can cause the lender financial loss.","Subrogation concerns recovery after payment."],"memory":"Financial stake = insurable interest.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-15","kind":"Original","topic":"Policy Limits and Coinsurance","question":"A fictional building is valued at $240,000 and has a 75% coinsurance requirement. What is the minimum insurance?","options":["$180,000","$60,000"],"correct":0,"explanations":["240,000 × 0.75 = 180,000.","60,000 does not meet the stated requirement."],"memory":"Value × coinsurance percentage.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-16","kind":"Original","topic":"Liability","question":"What coverage applies above the underlying liability limits for a fictional business?","options":["Umbrella","Property insurance"],"correct":0,"explanations":["An umbrella can provide additional covered liability limits, subject to its terms.","Property insurance is not the excess liability layer."],"memory":"Umbrella = additional layer.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"},{"id":"demo-17","kind":"Original","topic":"Auto Insurance","question":"Which liability limits specify bodily injury per person, per accident and separate property damage?","options":["Split limits","Combined single limit"],"correct":0,"explanations":["Split limits set separate caps.","A combined single limit uses one combined cap."],"memory":"BI per person / accident, PD separate.","example":"Fictional teaching scenario. Actual coverage depends on policy terms.","created_at":"2026-01-01T00:00:00Z"}];
+const previewStorage=(()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}})();
+
+const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(previewStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',book:'<path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',backup:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chart:'<path d="M4 20V4M4 20h16M8 16l4-6 4 3 4-7"/>'};const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]||''}</svg>`;
+function save(){try{previewStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!(session.mode==='Exam'&&session.finishedAt!=null)&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Answers are saved, but the timer keeps running.':'Leave this session? Completed answers are saved.'))return;stopExamTimer();session=null;({Home:home,Mistakes:mistakes,Bank:bank,Visual:visualLibraryPage,New:newQuestions,Mixed:mixedUpPage,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
+function courseQuestions(){return db.questions.filter(q=>q.kind==='Original')}
+function needsMistakeReview(q){return (db.review[q.id]?.stage??0)<3&&db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))}
+function pendingCourse(){return courseQuestions().filter(needsMistakeReview)}
+function courseStats(){let ids=new Set(courseQuestions().map(q=>q.id)),h=db.history.filter(x=>ids.has(x.id));return {total:ids.size,answered:courseQuestions().filter(q=>latest(q.id)).length,attempts:h.length,correct:h.filter(x=>x.ok).length,wrong:pendingCourse().length}}
+const linksByCourseId={};
+function home(){setPage('Home');let s=courseStats(),saved=savedCourseSession(),examSaved=savedExamSession();let dueCount=courseQuestions().filter(q=>latest(q.id)&&due(q)).length;$('view').innerHTML=`<section class="hero"><div><div class="eyebrow">SYNTHETIC DEMO QUESTIONS</div><h1>Learn it.<br>Own it.</h1><p>Tap an answer to see the result and explanation immediately. Use Exam mode for a test without hints.</p><button class="primary" onclick="${s.total?'start(\'Practice\')':'go(\'Backup\')'}">${s.total?(saved?'Continue course test':'Start course test'):'Import course questions'} ${icon('arrow')}</button>${saved?`<p>Question ${saved.i+1} of ${saved.items.length} · ${firstSessionItems(saved).filter(it=>it.selected!==null).length} / ${firstSessionItems(saved).length} first answers</p><button onclick="restartCourse()">Start new course test</button>`:''}</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none"><rect x="40" y="15" width="130" height="150" rx="22" transform="rotate(9 40 15)" fill="#bca9ff"/><rect x="25" y="20" width="130" height="150" rx="22" fill="#fff"/><path d="M48 52h75M48 69h45" stroke="#b8a9e4" stroke-width="7" stroke-linecap="round"/><rect x="48" y="89" width="85" height="25" rx="9" fill="#e7e0ff"/><path d="m60 101 6 6 11-13" stroke="#6846e9" stroke-width="4" stroke-linecap="round"/><rect x="48" y="124" width="85" height="25" rx="9" fill="#ddf6e9"/></svg></div></section>
+${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet</h3><p>Import your personal course JSON once on this device to unlock the mandatory test. Your original course stays private.</p><button class="primary wide" onclick="go('Backup')">Import original questions</button></div>`:''}
+<div class="stats">${[['book','Course questions',s.total],['target','Course accuracy',s.attempts?Math.round(100*s.correct/s.attempts)+'%':'—'],['check','Covered',s.answered+'/'+s.total]].map(([i,a,b])=>`<div class="stat"><div class="stat-icon">${icon(i)}</div><strong>${b}</strong><small>${a}</small></div>`).join('')}</div>
+<div class="panel">
+<h2>New Questions</h2>
+<p class="muted">Find recently added questions and unanswered course questions.</p>
+<button onclick="go('New')">Open New Questions ${icon('arrow')}</button>
+</div>
+<div class="panel visual-library-home"><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p class="muted">Explore diagrams and interactive calculators without changing your course progress.</p><button onclick="go('Visual')">Open Visual Learning ${icon('arrow')}</button></div>
+<div class="sectionhead"><h2>Learn from mistakes</h2><small>${db.questions.filter(needsMistakeReview).length} to fix</small></div><div class="modegrid">
+<button class="mode" onclick="go('Mistakes')"><span class="tileicon">${icon('retry')}</span><span><strong>My mistakes</strong><small>${db.questions.filter(needsMistakeReview).length} questions to master</small></span><span class="arrow">${icon('arrow')}</span></button>
+<button class="mode" onclick="start('Due')"><span class="tileicon">${icon('clock')}</span><span><strong>Daily review</strong><small>${dueCount} course questions due</small></span><span class="arrow">${icon('arrow')}</span></button>
+<button class="mode" onclick="start('Exam')"><span class="tileicon">${icon('exam')}</span><span><strong>${examSaved?(examSaved.finishedAt||Date.now()>=examSaved.deadline?'View exam results':'Continue exam'):'Exam mode'}</strong><small>${examSaved?`${examSaved.items.filter(it=>it.selected!==null).length}/${examSaved.items.length} answered · ${examSaved.finishedAt||Date.now()>=examSaved.deadline?'Complete':formatExamTime(examSaved.deadline-Date.now())+' remaining'}`:'150 questions max · 195 minutes · 70% to pass'}</small></span><span class="arrow">${icon('arrow')}</span></button></div>
+<div class="sectionhead"><h2>Focused practice</h2></div><div class="modegrid"><button class="mode" onclick="start('Active Recall')"><span class="tileicon">${icon('bolt')}</span><span><strong>Active Recall</strong><small>Recall first, then reveal choices</small></span><span class="arrow">${icon('arrow')}</span></button><button class="mode" onclick="go('Mixed')"><span class="tileicon">${icon('retry')}</span><span><strong>Mixed-up answers</strong><small>${mixedUpEntries().length} repeated wrong choices</small></span><span class="arrow">${icon('arrow')}</span></button></div>
+<details class="panel filters"><summary>Answer settings ${icon('down')}</summary><label><input type="checkbox" id="mix" checked> Shuffle answer choices</label><label><input type="checkbox" id="recall-setting" ${db.activeRecall===true?'checked':''} onchange="setRecallPreference(this.checked)"> Recall before showing choices (new study sessions)</label><p class="muted">Start course test shows explanations after every answer. Exam mode shows them at the end. The course test uses all original questions. Exam mode randomly selects up to 150 originals. Extra questions never count toward your course score.</p></details>
+<div class="panel"><h2>Review settings</h2><label>Optional exam date <input type="date" id="review-exam-date" value="${esc(db.examDate||'')}"></label><div class="row"><button onclick="setExamDate($('review-exam-date').value)">Save exam date</button><button onclick="setExamDate('')">Clear</button></div><p class="muted">Study days start at 4:00 AM. Exam date is stored on this device. Reviews beyond the exam are distributed before it.</p></div><div class="sectionhead"><h2>Course progress</h2><small>By topic</small></div><div class="panel">${[...new Set(courseQuestions().map(q=>q.topic))].sort().map(t=>{let qs=courseQuestions().filter(q=>q.topic===t),done=qs.filter(q=>latest(q.id)?.ok===true).length,pct=Math.round(100*done/qs.length);return `<div class="topicrow"><div>${esc(t)}<span class="sub">${done} / ${qs.length} currently correct</span></div><div class="track"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join('')||'<p class="muted">Import your course to get started.</p>'}</div>
+<div class="note">${offlineOwner?'Offline account cache. Answers stay on this device until online verification and sync.':cloudUser?'Cloud account connected. Sync status: '+esc(cloudStatus):'Demo progress is temporary. Reload to reset.'}</div>`}
+// Course checkpoints belong to the current local account (or guest) only.
+function savedCourseSession(){
+ const s=db.courseSession;
+ if(!s||s.mode!=='Practice'||!Array.isArray(s.items)||!s.items.length||!Number.isInteger(s.i)||s.i<0||s.i>=s.items.length||typeof s.locked!=='boolean')return null;
+ const ids=new Set(courseQuestions().map(q=>q.id)),seen=new Set();
+ for(let i=0;i<s.items.length;i++){
+  const it=s.items[i],q=it?.q;
+  if(!valid(q)||q.kind!=='Original'||!ids.has(q.id)||((it.repeat===true)!==seen.has(q.id))||!Array.isArray(it.order)||it.order.length!==q.options.length||new Set(it.order).size!==q.options.length||it.order.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))return null;
+  seen.add(q.id);
+  const answered=i<s.i||(i===s.i&&s.locked);
+  if(answered?(!Number.isInteger(it.selected)||it.selected<0||it.selected>=q.options.length):it.selected!==null)return null;
+ }
+ return s;
+}
+function rememberCourseSession(){
+ if(session?.mode!=='Practice')return;
+ db.courseSession=session.i<session.items.length?JSON.parse(JSON.stringify(session)):null;
+}
+function saveCourseCheckpoint(){
+ if(session?.mode!=='Practice')return true;
+ rememberCourseSession();
+ try{persistCloudLocal();return true}catch(e){alert('Course position could not be saved. Export a backup before closing.');return false}
+}
+function resumeCourse(){
+ const saved=savedCourseSession();if(!saved)return false;
+ session=JSON.parse(JSON.stringify(saved));setPage('Home');render();window.scrollTo(0,0);return true;
+}
+function restartCourse(){
+ if(savedCourseSession()&&!confirm('Start a new course test from question 1? Your previous answers and review history will remain saved.'))return;
+ runSession(courseQuestions(),'Practice');
+}
+// The active exam and its result are private, account-scoped local checkpoints.
+// Answers are saved on selection; only final submissions enter study history.
+let examTimer=null;
+function savedExamSession(){
+ const s=db.examSession;
+ if(!s||s.mode!=='Exam'||!Array.isArray(s.items)||!s.items.length||s.items.length>EXAM_LIMIT||!Number.isInteger(s.i)||s.i<0||s.i>=s.items.length||!Number.isFinite(s.startedAt)||s.deadline!==s.startedAt+EXAM_DURATION)return null;
+ const seen=new Set(),attempts=new Set();
+ for(const it of s.items){
+  const q=it?.q;
+  if(!valid(q)||q.kind!=='Original'||typeof q.id!=='string'||seen.has(q.id)||typeof it.attemptId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(it.attemptId)||attempts.has(it.attemptId)||!Array.isArray(it.order)||it.order.length!==q.options.length||new Set(it.order).size!==q.options.length||it.order.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))return null;
+  if(it.selected!==null&&(!Number.isInteger(it.selected)||it.selected<0||it.selected>=q.options.length))return null;
+  seen.add(q.id);attempts.add(it.attemptId)
+ }
+ if(s.locked!==false||s.finishedAt!=null&&(!Number.isFinite(s.finishedAt)||s.finishedAt<s.startedAt||s.finishedAt>s.deadline))return null;
+ return s
+}
+function saveExamCheckpoint(){
+ if(session?.mode!=='Exam')return true;
+ db.examSession=JSON.parse(JSON.stringify(session));
+ try{persistCloudLocal();return true}catch(e){alert('Exam progress could not be saved. Export a backup before closing.');return false}
+}
+function formatExamTime(ms){
+ const sec=Math.max(0,Math.ceil(ms/1000)),pad=n=>String(n).padStart(2,'0');
+ return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60)
+}
+function stopExamTimer(){if(examTimer!==null){clearTimeout(examTimer);examTimer=null}}
+function examExpired(s=session,now=Date.now()){return s?.mode==='Exam'&&now>=s.deadline}
+function tickExam(){
+ stopExamTimer();const s=session;
+ if(s?.mode!=='Exam'||s.finishedAt!=null)return;
+ if(examExpired(s)){finishExam(true);return}
+ const clock=$('exam-clock');if(clock)clock.textContent=formatExamTime(s.deadline-Date.now());
+ examTimer=setTimeout(tickExam,Math.min(1000,Math.max(1,s.deadline-Date.now())))
+}
+function resumeExam(){
+ const saved=savedExamSession();if(!saved)return false;
+ stopExamTimer();session=JSON.parse(JSON.stringify(saved));setPage('Home');
+ if(session.finishedAt!=null||examExpired())finishExam(examExpired());else render();
+ window.scrollTo(0,0);return true
+}
+function newExam(){
+ const saved=savedExamSession();
+ if(saved&&saved.finishedAt==null){resumeExam();return}
+ if(saved&&!confirm('Start a new exam? Previous exam answers remain in your history.'))return;
+ runSession(courseQuestions(),'Exam')
+}
+function examMove(index){
+ const s=session;if(s?.mode!=='Exam'||s.finishedAt!=null)return;
+ if(examExpired(s)){finishExam(true);return}
+ if(!Number.isInteger(index)||index<0||index>=s.items.length)return;
+ s.i=index;saveExamCheckpoint();render();window.scrollTo(0,0)
+}
+function requestExamFinish(){
+ const s=session;if(s?.mode!=='Exam'||s.finishedAt!=null)return;
+ if(examExpired(s)){finishExam(true);return}
+ const missing=s.items.filter(it=>it.selected===null).length;
+ if(confirm(missing?'Submit exam with '+missing+' unanswered questions? They count as incorrect.':'Submit exam and see your results?'))finishExam(examExpired(s))
+}
+function finishExam(timedOut=false){
+ const s=session;if(s?.mode!=='Exam')return;
+ stopExamTimer();
+ // Stable per-item attempt IDs make finalization idempotent after a reload.
+ // Unanswered items count against exam score but never become fictional answers.
+ if(s.finishedAt==null){s.finishedAt=Math.max(s.startedAt,Math.min(Date.now(),s.deadline));s.timedOut=timedOut||examExpired(s)}
+ const known=new Set(db.history.map(h=>h.attemptId));
+ for(const it of s.items)if(it.selected!==null&&!known.has(it.attemptId)){
+  db.history.push({id:it.q.id,ok:it.selected===it.q.correct,selected:it.selected,time:s.finishedAt,attemptId:it.attemptId});
+  known.add(it.attemptId)
+ }
+ db.review=rebuildReview(db.history,db.review,db.examDate);
+ s.recorded=true;db.examSession=JSON.parse(JSON.stringify(s));const saved=save();
+ s.feedbackSaveError=!saved;finish()
+}
+function setRecallPreference(enabled){
+ db.activeRecall=enabled===true;
+ try{persistCloudLocal()}catch(e){alert('Could not save your recall preference.')}
+}
+function recallHidden(s){
+ return s?.mode!=='Exam'&&s?.recall===true&&!s.locked&&s.items[s.i]?.revealed!==true
+}
+function showOptions(){
+ const s=session;
+ if(!s||!recallHidden(s)||!s.items[s.i])return;
+ s.items[s.i].revealed=true;
+ saveCourseCheckpoint();render();
+}
+function mixedUpEntries(questions=db.questions,history=db.history){
+ const byId=new Map(questions.map(q=>[q.id,q])),counts=new Map(),seen=new Set();
+ for(const h of history){
+  if(h.ok!==false||!Number.isInteger(h.selected))continue;
+  const q=byId.get(h.id);
+  if(!q||h.selected<0||h.selected>=q.options.length||h.selected===q.correct)continue;
+  if(h.attemptId){if(seen.has(h.attemptId))continue;seen.add(h.attemptId)}
+  if(!counts.has(q.id))counts.set(q.id,new Map());
+  const byOption=counts.get(q.id);byOption.set(h.selected,(byOption.get(h.selected)||0)+1)
+ }
+ const entries=[];
+ for(const [id,byOption] of counts)for(const [selected,count] of byOption)if(count>=2)entries.push({q:byId.get(id),selected,count});
+ return entries.sort((a,b)=>b.count-a.count||String(a.q.id).localeCompare(String(b.q.id))||a.selected-b.selected)
+}
+function firstSessionItems(s){return s.items.filter(it=>it.repeat!==true)}
+function isPracticeCardSession(s){return s?.items.length>0&&s.items.every(it=>it.q.kind==='Practice')}
+function runSession(list,mode){
+ // Only the explicitly selected Library card may be a supplementary question.
+ // Course, Exam, Mistakes and Daily review keep their original-only scope.
+ list=list.filter(q=>q.kind==='Original'||(['Study Question','Practice mistakes'].includes(mode)&&q.kind==='Practice'));
+ if(!list.length){alert('No questions available for this session. Import the course or complete a test first.');return}
+ stopExamTimer();if(mode==='Exam')list=shuffle([...new Map(list.map(q=>[q.id,q])).values()]).slice(0,EXAM_LIMIT);
+ let mix=$('mix')?.checked??true;
+ session={mode,recall:mode!=='Exam'&&(mode==='Active Recall'||db.activeRecall===true),i:0,items:list.map(q=>({q,order:mix?shuffle(q.options.map((_,i)=>i)):q.options.map((_,i)=>i),selected:null})),locked:false,recorded:false};
+ if(mode==='Exam'){session.startedAt=Date.now();session.deadline=session.startedAt+EXAM_DURATION;for(const it of session.items)it.attemptId=newAttemptId();saveExamCheckpoint()}
+ saveCourseCheckpoint();setPage(['Mistakes','Practice mistakes'].includes(mode)?'Mistakes':'Home');render();window.scrollTo(0,0)
+}
+function dailyReviewQuestions(){
+ const date=q=>Number.isFinite(db.review[q.id]?.due)?db.review[q.id].due:Infinity;
+ return courseQuestions().filter(q=>latest(q.id)&&due(q)).sort((a,b)=>date(a)-date(b)||a.id.localeCompare(b.id));
+}
+function start(mode){if(mode==='Practice'&&resumeCourse())return;if(mode==='Exam'&&resumeExam())return;let qs=courseQuestions();if(mode==='Mistakes')qs=pendingCourse();if(mode==='Practice mistakes')qs=db.questions.filter(q=>q.kind==='Practice'&&needsMistakeReview(q));if(mode==='Due')qs=dailyReviewQuestions();if(mode==='Negative')qs=qs.filter(q=>/\b(EXCEPT|NOT|FALSE)\b/i.test(q.question));if(!qs.length&&['Exam','Practice'].includes(mode)){backup();return}runSession(qs,mode)}
+function reviewLevel(q){const stage=db.review[q.id]?.stage??0;return 'Level '+stage+'/3'+(stage===3?' · Learned':'')}
+function reviewDueLabel(q){const time=db.review[q.id]?.due;if(!Number.isFinite(time))return 'Not scheduled';return (time<=Date.now()?'Due · ':'Next review · ')+new Date(time).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}
+function mistakes(){setPage('Mistakes');let qs=db.questions.filter(needsMistakeReview),past=db.questions.filter(q=>db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))&&!needsMistakeReview(q));const original=qs.filter(q=>q.kind==='Original'),practice=qs.filter(q=>q.kind==='Practice');const lastMiss=q=>db.history.filter(h=>h.id===q.id&&(!h.ok||h.guessed===true)).at(-1)?.selected;$('view').innerHTML=`<div class="panel"><div class="eyebrow">PERSONAL ERROR BANK</div><h2>My mistakes</h2><button class="wide" onclick="go('Mixed')">Mixed-up answers · ${mixedUpEntries().length} ${icon('arrow')}</button><p>${qs.length} questions missed or guessed, not yet at level 3. They remain here until learned.</p><div class="row"><button class="primary" ${original.length?'':'disabled'} onclick="start('Mistakes')">Retake course mistakes (${original.length})</button><button ${practice.length?'':'disabled'} onclick="start('Practice mistakes')">Retake practice mistakes (${practice.length})</button></div></div><div class="panel resultlist"><h2>Needs review</h2>${qs.map(q=>reviewItem(q,lastMiss(q))).join('')||'<p class="muted">No unresolved mistakes.</p>'}</div>${past.length?`<div class="panel resultlist"><h2>Learned mistakes · ${past.length}</h2>${past.map(q=>reviewItem(q,lastMiss(q))).join('')}</div>`:''}`;window.scrollTo(0,0)}
+function mixedUpPage(){
+ setPage('Mistakes');const entries=mixedUpEntries();
+ const card=e=>{const q=e.q,id=esc(JSON.stringify(q.id));return `<article class="mixed-card"><div class="mixed-card-meta"><span>${esc(q.topic)} · ${esc(q.kind)}</span><strong>${e.count} wrong selections</strong></div><h3>${esc(q.question)}</h3><div class="mixed-comparison"><div class="mixed-answer mixed-wrong"><small>Frequently confused</small><strong>${esc(q.options[e.selected])}</strong><p>${esc(q.explanations[e.selected])}</p></div><div class="mixed-answer mixed-right"><small>Correct answer</small><strong>${esc(q.options[q.correct])}</strong><p>${esc(q.explanations[q.correct])}</p></div></div><button class="wide" onclick="studyQuestion(${id})">Study Question ${icon('arrow')}</button></article>`};
+ const section=(kind,label)=>{const items=entries.filter(e=>e.q.kind===kind);return items.length?`<div class="sectionhead"><h2>${label}</h2><small>${items.length} pairs</small></div>${items.map(card).join('')}`:''};
+ $('view').innerHTML=`<div class="panel"><div class="eyebrow">TARGETED REVIEW</div><h2>Mixed-up answers</h2><p>Compare choices you selected incorrectly at least twice with the correct answer. Counts use your saved answer history, not shuffled answer letters.</p><p class="muted">Older attempts store option positions. If the original options were edited or reordered, a comparison may not reflect the earlier wording.</p><button onclick="go('Mistakes')">Back to mistakes</button></div>${entries.length?section('Original','Course questions')+section('Practice','Practice cards'):'<div class="panel empty">No repeated wrong choices yet. A choice appears here after two incorrect selections on the same question.</div>'}`;
+ window.scrollTo(0,0)
+}
+function reviewItem(q,selected){return `<details class="review-item"><summary>${esc(q.question)} <span class="muted">· ${esc(q.kind)} · ${esc(reviewLevel(q))}</span></summary><p class="muted">Your answer: ${esc(q.options[selected]??'Not recorded')}</p><p><b>Correct: ${esc(q.options[q.correct])}</b></p>${explanation(q)}</details>`}
+function retryWrong(){let qs=session?firstSessionItems(session).filter(it=>it.selected!==it.q.correct||it.guessed===true).map(it=>it.q):[];runSession(qs,isPracticeCardSession(session)?'Practice mistakes':'Mistakes')}
+function newAttemptId(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();let b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;let s=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return [s.slice(0,8),s.slice(8,12),s.slice(12,16),s.slice(16,20),s.slice(20)].join('-')}
+function record(q,selected,attemptId=newAttemptId()){db.history.push({id:q.id,ok:selected===q.correct,selected,time:Date.now(),attemptId});db.review=rebuildReview(db.history,db.review,db.examDate);rememberCourseSession();return save()}
+function queueRetry(s,it){
+ if(s.mode==='Exam'||it.retryQueued)return;
+ // Six to eight intervening items when available; short sessions retry at the end.
+ // Seven is within the requested 6–8 range; a fixed gap also prevents
+ // a later mistake from pushing an earlier retry beyond its window.
+ const index=Math.min(s.items.length,s.i+8);
+ s.items.splice(index,0,{q:it.q,order:shuffle(it.order),selected:null,repeat:true});it.retryQueued=true;
+}
+function guessCurrent(){
+ const s=session,it=s?.items[s.i];
+ if(!s||s.mode==='Exam'||!s.locked||!it||it.selected!==it.q.correct||it.guessed||!it.attemptId)return;
+ const h=db.history.find(h=>h.attemptId===it.attemptId&&h.id===it.q.id&&h.ok);
+ if(!h){alert('Answer not found. Sync or restore your backup first.');return}
+ h.guessed=true;it.guessed=true;queueRetry(s,it);
+ db.review=rebuildReview(db.history,db.review,db.examDate);rememberCourseSession();
+ if(!save())s.feedbackSaveError=true;
+ render();
+}
+// Visual Learning stage 3.2. Rendering never writes questions or progress.
+function studyVisualAllowed(){
+ // Also suppress visual hints while an unfinished exam is paused.
+ if(session?.mode==='Exam'&&session.finishedAt==null)return false;
+ return !(db.examSession?.mode==='Exam'&&db.examSession.finishedAt==null);
+}
+function studyVisualMarkup(q){
+ if(!studyVisualAllowed())return '';
+ let figure='',calculator='';
+ try{if(typeof StudyLabVisualTemplates!=='undefined')figure=StudyLabVisualTemplates.renderVisual(q)||''}catch(e){}
+ try{if(typeof StudyLabVisualCalculators!=='undefined'){
+  const id=StudyLabVisualCalculators.select(q);
+  if(id)calculator=StudyLabVisualCalculators.render(id)
+ }}catch(e){}
+ if(!figure&&!calculator)return '';
+ const frame=studyVisualFrame(figure);
+ return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3>'+frame+calculator+'</section>';
+}
+function studyVisualFrame(figure){
+ return figure?'<div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div>':'';
+}
+// The standalone library never starts a session or writes to db.
+function visualLibraryPage(){
+ setPage('Visual');
+ // Keep the existing paused-exam rule. A valid, active exam must be completed first.
+ if(!studyVisualAllowed()){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Finish your current exam before opening visual study materials.</p><button type="button" onclick="start(\'Exam\')">Continue exam</button><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ if(typeof StudyLabVisualLibrary==='undefined'){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Visual library unavailable. Your course is unchanged.</p><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ const initial=StudyLabVisualLibrary.results({},studyVisualFrame);
+ const diagrams=StudyLabVisualLibrary.list({type:'diagram'}).length,calculators=StudyLabVisualLibrary.list({type:'calculator'}).length;
+ $('view').innerHTML='<section class="panel visual-library"><button type="button" class="visual-library-back" onclick="go(\'Home\')">‹ Back to study</button><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p>Study insurance concepts at your own pace. These independent examples do not count as answers or change your progress.</p><div class="visual-library-counts"><span><b>'+diagrams+'</b> diagrams</span><span><b>'+calculators+'</b> calculators</span></div>'+StudyLabVisualLibrary.controls()+'<p id="visual-library-count" class="muted" role="status">'+initial.count+' examples</p><div id="visual-library-results" class="visual-library-results">'+initial.html+'</div></section>';
+}
+function filterVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed()||typeof StudyLabVisualLibrary==='undefined')return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type'),count=$('visual-library-count'),results=$('visual-library-results');
+ if(!search||!category||!type||!count||!results)return;
+ const filtered=StudyLabVisualLibrary.results({search:search.value,category:category.value,type:type.value},studyVisualFrame);
+ count.textContent=filtered.count+(filtered.count===1?' example':' examples');
+ results.innerHTML=filtered.html;
+}
+function resetVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed())return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type');
+ if(!search||!category||!type)return;
+ search.value='';category.value='all';type.value='all';filterVisualLibrary();
+}
+function updateStudyCalculator(input){
+ if(!studyVisualAllowed()||!input?.isConnected||typeof StudyLabVisualCalculators==='undefined')return;
+ try{StudyLabVisualCalculators.update(input)}catch(e){}
+}
+function openStudyVisual(trigger){
+ if(!studyVisualAllowed()||!trigger?.isConnected)return;
+ const view=$('view'),figure=trigger.closest('.study-visual-frame')?.querySelector('figure.study-visual');
+ if(!figure||!view||view.querySelector('#study-visual-dialog'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='study-visual-dialog';dialog.className='study-visual-dialog';
+ dialog.setAttribute('aria-label','Visual Explanation');dialog.setAttribute('aria-modal','true');
+ dialog.innerHTML='<div class="study-visual-dialog-head"><strong>Visual Explanation</strong><button type="button" class="study-visual-close" aria-label="Close fullscreen visual">Close ×</button></div><div class="study-visual-dialog-content"></div>';
+ const closeButton=dialog.querySelector('.study-visual-close');
+ const content=dialog.querySelector('.study-visual-dialog-content');
+ content.appendChild(figure.cloneNode(true));
+ const cleanup=()=>{dialog.remove();if(trigger.isConnected)trigger.focus()};
+ const close=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else cleanup()};
+ closeButton.addEventListener('click',close);
+ dialog.addEventListener('close',cleanup,{once:true});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ // Fallback for older browsers without a modal dialog API.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();closeButton.focus()}});
+ view.appendChild(dialog);
+ try{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}catch(e){dialog.setAttribute('open','')}
+ closeButton.focus();
+}
+function explanation(q){return `${studyVisualMarkup(q)}<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
+function renderExam(s){
+ if(s.finishedAt!=null||examExpired(s)){finishExam(examExpired(s));return}
+ const it=s.items[s.i],q=it.q,answered=s.items.filter(x=>x.selected!==null).length;
+ $('view').innerHTML=`<section class="exam-screen" aria-label="Timed exam">
+ <div class="exam-head"><div class="exam-head-row"><button class="exam-exit" onclick="go('Home')" aria-label="Exit exam">${icon('x')} Exit</button><div class="exam-heading">Practice exam</div><button class="exam-submit" onclick="requestExamFinish()">Submit</button></div>
+ <div class="exam-meta"><span class="exam-counter">Question <b>${s.i+1}</b> of ${s.items.length}</span><div class="exam-time">${icon('clock')}<strong id="exam-clock" role="timer" aria-label="Time remaining">${formatExamTime(s.deadline-Date.now())}</strong></div></div>
+ <progress aria-label="Exam answers completed" max="${s.items.length}" value="${answered}"></progress>
+ <div class="exam-progress-label"><span>${answered}/${s.items.length} answered</span><details class="exam-navigator"><summary>Questions ${icon('down')}</summary><div class="exam-number-grid">${s.items.map((item,i)=>`<button class="${item.selected!==null?'answered':''}" aria-label="Question ${i+1}${item.selected!==null?', answered':', unanswered'}" ${i===s.i?'aria-current="step"':''} onclick="examMove(${i})">${i+1}</button>`).join('')}</div></details></div></div>
+ <div class="exam-body"><div class="exam-topic">${esc(q.topic)}</div><h2 class="exam-question">${esc(q.question)}</h2><p class="exam-instruction">Select one answer.</p>
+ <div class="exam-options">${it.order.map((i,j)=>`<button class="exam-option ${it.selected===i?'selected':''}" aria-pressed="${it.selected===i}" onclick="choose(${i})"><span class="exam-letter">${String.fromCharCode(65+j)}</span><span class="exam-option-text">${esc(q.options[i])}</span><span class="exam-radio" aria-hidden="true"></span></button>`).join('')}</div></div>
+ <div class="exam-footer"><div class="exam-actions"><button class="exam-previous" ${s.i===0?'disabled':''} onclick="examMove(${s.i-1})"><span aria-hidden="true">‹</span> Previous</button><button class="exam-next primary" onclick="submit()">${s.i===s.items.length-1?'Finish exam':'Next question'} ${icon('arrow')}</button></div><p class="exam-note">${it.selected===null?'You can skip and return to this question.':'You can change your answer before submitting.'}</p></div></section>`;
+ tickExam()
+}
+function render(){let s=session;if(s.mode==='Exam'){renderExam(s);return}if(s.i>=s.items.length){finish();return}let it=s.items[s.i],q=it.q,exam=s.mode==='Exam',hidden=recallHidden(s);$('view').innerHTML=`<div class="quiz"><div class="quiztop"><button aria-label="Leave session" onclick="go('Home')">×</button><progress max="${s.items.length}" value="${exam?s.items.filter(it=>it.selected!==null).length:s.i+(s.locked?1:0)}"></progress><small>${s.i+1} / ${s.items.length}</small></div>${exam?`<div class="panel"><div class="row"><strong id="exam-clock" role="timer" aria-label="Time remaining">${formatExamTime(s.deadline-Date.now())}</strong><span>${s.items.filter(it=>it.selected!==null).length}/${s.items.length} answered</span></div><p class="muted">Timer continues when you leave. No feedback until submission.</p></div>`:''}<div class="panel"><div class="chips"><span class="chip">${esc(s.mode==='Practice'?'Course test · '+APP_VERSION:s.mode)}</span><span class="chip neutral">${esc(q.topic)}</span><span class="chip neutral">${esc(q.kind)}</span>${!exam?`<span class="chip neutral">${esc(reviewLevel(q))}</span>${it.repeat?'<span class="chip neutral">Retry</span>':''}`:''}</div><h2 class="question">${esc(q.question)}</h2>${hidden?`<div class="recall-prompt"><p>Try to recall the answer before looking at the choices.</p><button class="primary wide" onclick="showOptions()">Show options ${icon('arrow')}</button></div>`:`${!exam&&!s.locked?'<p class="muted">Tap an answer for immediate feedback.</p>':''}<div class="options">${it.order.map((i,j)=>`<button class="option ${it.selected===i?'selected':''} ${s.locked?(i===q.correct?'good':it.selected===i?'bad':''):''}" ${s.locked?'disabled':''} aria-pressed="${it.selected===i}" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+j)}</span><span>${esc(q.options[i])}</span></button>`).join('')}</div>${s.locked?`<div id="answer-feedback" class="verdict ${it.selected===q.correct?'':'wrong'}">${icon(it.selected===q.correct?'check':'x')}<div><b>${it.guessed?'Marked as guessed':it.selected===q.correct?'Nice work!':'Not quite.'}</b><small>${'Correct answer: '+esc(q.options[q.correct])}</small></div></div>${s.feedbackSaveError?'<p role="alert">This answer could not be saved. Export a backup and report this issue.</p>':''}${explanation(q)}<p class="muted">${esc(reviewDueLabel(q))}</p>${it.selected===q.correct&&it.attemptId&&!it.guessed?'<p><button class="wide" onclick="guessCurrent()">I guessed</button></p>':''}${it.guessed?'<p class="muted">Level reset to 0. This question will return for another attempt.</p>':''}<button class="primary wide" onclick="next()">Continue ${icon('arrow')}</button>`:exam?`<div class="row"><button ${s.i===0?'disabled':''} onclick="examMove(${s.i-1})">Previous</button><button class="primary" onclick="submit()">${s.i===s.items.length-1?'Finish exam':'Next question'}</button></div><p><button class="wide" onclick="requestExamFinish()">Submit exam</button></p><details><summary>Question navigator</summary><div class="row" style="flex-wrap:wrap">${s.items.map((item,i)=>`<button aria-label="Question ${i+1}${item.selected!==null?', answered':', unanswered'}" ${i===s.i?'aria-current="step"':''} onclick="examMove(${i})">${i+1}${item.selected!==null?' ✓':''}</button>`).join('')}</div></details>`:`<button class="primary wide" ${it.selected===null?'disabled':''} onclick="submit()">Check answer</button>`}`}</div></div>`;if(exam)tickExam()}function choose(i){let s=session;if(!s||s.locked||s.i>=s.items.length||recallHidden(s))return;let it=s.items[s.i];if(!Number.isInteger(i)||i<0||i>=it.q.options.length)return;if(s.mode==='Exam'){if(s.finishedAt!=null)return;if(examExpired(s)){finishExam(true);return}it.selected=i;saveExamCheckpoint();render()}else{it.selected=i;submit()}}function submit(){let s=session;if(!s)return;let it=s.items[s.i];if(!it)return;if(s.mode==='Exam'){if(s.i===s.items.length-1)requestExamFinish();else examMove(s.i+1);return}if(it.selected===null||s.locked||recallHidden(s))return;s.locked=true;it.attemptId=newAttemptId();if(it.selected!==it.q.correct)queueRetry(s,it);try{if(!record(it.q,it.selected,it.attemptId))s.feedbackSaveError=true}catch(e){s.feedbackSaveError=true;console.error('Answer could not be recorded',e)}render();$('answer-feedback')?.scrollIntoView?.({block:'start',behavior:'auto'})}function next(){if(session.mode==='Exam'){submit();return}session.i++;session.locked=false;session.feedbackSaveError=false;saveCourseCheckpoint();render();window.scrollTo(0,0)}function finish(){let s=session;if(s.mode==='Exam'&&!s.recorded){finishExam(examExpired(s));return}let first=firstSessionItems(s),wrong=first.filter(it=>it.selected!==it.q.correct),guessed=first.filter(it=>it.guessed===true),good=first.length-wrong.length,pct=Math.round(100*good/first.length),exam=s.mode==='Exam',passed=good/first.length>=EXAM_PASS,missing=first.filter(it=>it.selected===null).length;$('view').innerHTML=`<div class="quiz"><div class="panel finish"><div class="eyebrow">${exam?'EXAM RESULTS':isPracticeCardSession(s)?'PRACTICE RESULTS':'COURSE RESULTS'}</div>${isPracticeCardSession(s)?'<p class="muted">Practice only · not counted in your course score.</p>':''}<h2>${exam?(passed?'PASS':'FAIL'):pct>=80?'Session complete.':'Review and try again.'}</h2><div class="score-ring" style="--score:${pct}"><div>${exam?(100*good/first.length).toFixed(1):pct}%<small>accuracy</small></div></div><p>${good} correct · ${exam?wrong.length-missing:wrong.length} incorrect · ${exam?missing+' unanswered · '+first.length+' total':first.length+' first answers'}</p>${exam?`<p>Passing score: 70% · ${Math.ceil(first.length*EXAM_PASS)} correct required</p><p class="muted">${s.timedOut?'Time expired · ':''}Time used: ${formatExamTime(s.finishedAt-s.startedAt)}</p>${s.feedbackSaveError?'<p role="alert">Result could not be saved. Export a backup before closing.</p>':''}`:`<p class="muted">${guessed.length} guessed · ${s.items.length-first.length} retries (not counted in score)</p>`}${wrong.length||guessed.length?`<button class="primary wide" onclick="retryWrong()">Retake ${wrong.length+guessed.length} missed or guessed questions</button>`:''}<p><button class="wide" onclick="${exam?'newExam()':'retry()'}">${exam?'Start new exam':'Repeat full session'}</button></p><p><button class="wide" onclick="session=null;home();window.scrollTo(0,0)">Back to study</button></p></div>${wrong.length?`<div class="panel resultlist"><h2>What went wrong</h2><p class="muted">Open a missed question to see why every answer is right or wrong, an example and a memory rule.</p>${wrong.map(it=>reviewItem(it.q,it.selected)).join('')}</div>`:''}<div class="panel resultlist"><h2>Correct answers · ${good}</h2>${first.filter(it=>it.selected===it.q.correct).map(it=>reviewItem(it.q,it.selected)).join('')||'<p class="muted">None this time.</p>'}</div></div>`;window.scrollTo(0,0)}
+function retry(){let s=session;if(s.mode==='Exam'){newExam();return}session={mode:s.mode,recall:s.recall===true,i:0,locked:false,recorded:false,items:shuffle(firstSessionItems(s)).map(it=>({q:it.q,order:shuffle(it.order),selected:null}))};saveCourseCheckpoint();render();window.scrollTo(0,0)}
+const NEW_QUESTION_WINDOW_MS = 14 * 86400000;
+
+function recentQuestions() {
+  return courseQuestions()
+    .filter(q => Number.isFinite(Date.parse(q.created_at)))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || a.id.localeCompare(b.id));
+}
+
+function newQuestionList() {
+  const now = Date.now();
+  return recentQuestions().filter(q => {
+    const age = now - Date.parse(q.created_at);
+    return age >= 0 && age < NEW_QUESTION_WINDOW_MS;
+  });
+}
+
+function unansweredQuestions() {
+  const answered = new Set(db.history.map(attempt => attempt.id));
+  return courseQuestions().filter(q => !answered.has(q.id));
+}
+
+function newQuestions() {
+  setPage('New');
+  const recent = recentQuestions().slice(0, 10);
+  const fresh = newQuestionList();
+  const unanswered = unansweredQuestions();
+  $('view').innerHTML = `<div class="panel">
+    <h2>New Questions</h2>
+    <p class="muted">${fresh.length} questions added in the past 14 days</p>
+    <button class="primary" onclick="studyNewQuestions()" ${fresh.length ? '' : 'disabled'}>Study New Questions</button>
+    <h3>Unanswered · ${unanswered.length}</h3>
+    <button onclick="studyUnanswered()" ${unanswered.length ? '' : 'disabled'}>Study Unanswered</button>
+    <details>
+      <summary>View unanswered course questions</summary>
+      ${unanswered.length ? unanswered.map(q => questionCard(q)).join('') :
+        '<p class="muted">No unanswered course questions.</p>'}
+    </details>
+    <h3>Recently Added</h3>
+    ${recent.length ? recent.map(q => questionCard(q, true)).join('') :
+      '<p class="muted">Sign in and sync to see questions with cloud creation dates.</p>'}
+  </div>`;
+}
+
+function studyNewQuestions() {
+  runSession(newQuestionList(), 'Study New Questions');
+}
+
+function studyUnanswered() {
+  runSession(unansweredQuestions(), 'Unanswered');
+}
+
+function topicPractice(q) {
+  return courseQuestions().filter(item => item.id !== q.id && item.topic === q.topic);
+}
+
+function studyQuestion(id) {
+  const q = db.questions.find(item => item.id === id);
+  if (q) runSession([q], 'Study Question');
+}
+
+function practiceTopic(id) {
+  const q = db.questions.find(item => item.id === id);
+  if (q) runSession(shuffle(topicPractice(q)), 'Practice This Topic');
+}
+
+function questionCard(q, showDate = false) {
+  const id = esc(JSON.stringify(q.id));
+  const practice = topicPractice(q);
+  const date = showDate ? ' · ' + esc(new Date(q.created_at).toLocaleDateString()) : '';
+  return `<details class="bankitem"><summary><span class="summarytext">${esc(q.question)}
+    <small>${esc(q.topic)} · ${esc(q.kind)} · ${esc(reviewLevel(q))}${date}</small></span>${icon('down')}</summary>
+    <div class="inside"><p class="muted">${esc(reviewDueLabel(q))}</p>${explanation(q)}
+      <button onclick="studyQuestion(${id})">Study Question</button>
+      <button onclick="practiceTopic(${id})" ${practice.length ? '' : 'disabled'}>Practice This Topic</button>
+      ${showDate || page !== 'Bank' || q.kind !== 'Original' ? '' : `<button onclick="edit(${id})">Edit question</button>`}
+    </div></details>`;
+}
+
+function bank(){
+ setPage('Bank');
+ $('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>Question library</h2>
+   <p class="muted">${db.questions.length} total cards</p>
+   <button class="primary" onclick="edit()">${icon('plus')} Add question</button>
+   <label for="bank-kind">Card type</label>
+   <select id="bank-kind" onchange="listBank()">
+     <option value="">All cards</option>
+     <option value="Original">Course questions</option>
+     <option value="Practice">Practice cards</option>
+   </select>
+   <div class="searchwrap"><input id="search" aria-label="Search questions" placeholder="Search questions or topics" oninput="listBank()"></div>
+   <small id="bankcount" aria-live="polite"></small><div id="list"></div></div>`;
+ listBank();
+}
+function listBank(){
+ const kind=$('bank-kind').value, term=$('search').value.trim().toLowerCase();
+ const cards=db.questions.filter(q=>(!kind||q.kind===kind)&&(q.question+' '+q.topic).toLowerCase().includes(term));
+ $('bankcount').textContent=cards.length+(cards.length===1?' card shown':' cards shown');
+ $('list').innerHTML=cards.length?cards.map(q=>questionCard(q)).join(''):'<div class="empty">No questions match your filters.</div>';
+}
+function edit(id){setPage('Add');let q=db.questions.find(q=>q.id===id)||{topic:'Risk',question:'',options:['','','',''],correct:0,explanations:['','','',''],memory:'',example:'',kind:'Original'};$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>${id?'Edit':'Add'} question</h2><p class="muted">Build your personal study library, one question at a time.</p><label>Topic <input id="et" value="${esc(q.topic)}"></label><label>Question<textarea id="eq">${esc(q.question)}</textarea></label><label>Options (one per line)<textarea id="eo">${esc(q.options.join('\n'))}</textarea></label><label>Correct option number (1–4) <input type="number" min="1" max="4" id="ec" value="${q.correct+1}"></label><label>Explanations (one per option, same order)<textarea id="ee">${esc(q.explanations.join('\n'))}</textarea></label><label>Memory rule<textarea id="em">${esc(q.memory)}</textarea></label><label>Example (optional)<textarea id="ex">${esc(q.example||'')}</textarea></label><button class="primary" onclick="storeEdit('${id||''}')">Save question</button></div>`}function valid(q){return q&&typeof q.question==='string'&&q.question.trim()&&typeof q.topic==='string'&&q.topic.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length&&Array.isArray(q.explanations)&&q.explanations.length===q.options.length&&q.explanations.every(x=>typeof x==='string'&&x.trim())&&typeof q.memory==='string'&&['Original','Practice'].includes(q.kind)}function storeEdit(id){let q={id:id||'q'+Date.now(),topic:$('et').value.trim(),kind:db.questions.find(x=>x.id===id)?.kind||'Original',question:$('eq').value.trim(),options:$('eo').value.split('\n').map(x=>x.trim()).filter(Boolean),correct:+$('ec').value-1,explanations:$('ee').value.split('\n').map(x=>x.trim()).filter(Boolean),memory:$('em').value,example:$('ex').value};if(!valid(q)){alert('Enter 2–4 options, matching explanations, and a valid answer number.');return}let i=db.questions.findIndex(x=>x.id===id);if(i<0)db.questions.push(q);else{if((cloudUser||offlineOwner)&&!Object.hasOwn(db.questionSyncBase||{},id)&&!(db.questionConflicts||[]).some(c=>c.id===id))db.questionSyncBase=Object.fromEntries([...Object.entries(db.questionSyncBase||{}),[id,qData(db.questions[i])]]);db.questions[i]={...db.questions[i],...q}}save();bank()}
+function backup(){setPage('Backup');$('view').innerHTML='<div class="panel"><h2>Demo data</h2><p>Import and export are disabled in this public preview. Reload to reset the synthetic test.</p><button onclick="go(\'Home\')">Back to study</button></div>'}
+function download(bankOnly){let blob=new Blob([JSON.stringify(bankOnly?courseQuestions():db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=bankOnly?'insurance_questions.json':'insurance_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importFile(restore){try{let f=$('file').files[0];if(!f)throw Error('Select a JSON file.');let data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:data.questions;if(!Array.isArray(qs)||!qs.every(valid))throw Error('Invalid question format.');if(restore){if(!Array.isArray(data.history)||!data.review||!qs.every(q=>typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id))||new Set(qs.map(q=>q.id)).size!==qs.length)throw Error('Full backup required.');if(!data.history.every(h=>h&&typeof h.id==='string'&&typeof h.ok==='boolean'&&Number.isFinite(h.time)))throw Error('Invalid history.');if(cloudUser||offlineOwner){throw Error('Full replacement is disabled in cloud mode. Sign out first or merge questions instead.')}if(!confirm('Replace current questions and progress?'))return;db=data}else{for(let q of qs.filter(q=>q.kind==='Original')){if(db.questions.some(x=>x.question===q.question&&JSON.stringify(x.options)===JSON.stringify(q.options)))continue;db.questions.push({...q,id:typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id)&&!db.questions.some(x=>x.id===q.id)?q.id:'q'+Date.now()+'_'+db.questions.length})}}save();home()}catch(e){alert(e.message)}}
+
+
+const AUTH_KEY='study-lab-auth-v4';
+const OFFLINE_KEY='study-lab-offline-device-v1',OFFLINE_MAX_AGE=7*86400000;
+let offlineOwner=null;
+let cloudClient=null,cloudUser=null,cloudStatus='Local mode',cloudBusy=false,cloudTimer=null,cloudAgain=false,cloudReady=false,cloudSDK=null;
+// Trusted-device cache access is not cloud authentication.
+function offlineNetwork(){return navigator.onLine===false}
+function storageJSON(k){try{return JSON.parse(previewStorage.getItem(k))}catch(e){return null}}
+function storedSessionOwner(){return storageJSON(AUTH_KEY)?.user?.id??null}
+function offlineConsent(uid){
+ const marker=storageJSON(OFFLINE_KEY),now=Date.now();
+ return typeof uid==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(uid)&&marker?.uid===uid&&storedSessionOwner()===uid&&Number.isFinite(marker.verifiedAt)&&marker.verifiedAt<=now&&now-marker.verifiedAt<=OFFLINE_MAX_AGE;
+}
+function clearOfflineConsent(){previewStorage.removeItem(OFFLINE_KEY)}
+function renewOfflineConsent(uid){
+ if(storageJSON(OFFLINE_KEY)?.uid===uid&&storedSessionOwner()===uid){
+  try{previewStorage.setItem(OFFLINE_KEY,JSON.stringify({uid,verifiedAt:Date.now()}))}catch(e){}
+ }
+}
+async function enableOfflineDevice(){
+ if(!cloudUser||!cloudReady||cloudBusy||offlineNetwork())return;
+ if(!confirm('Allow offline study on this trusted device for up to 7 days after online verification? Cached course data is not encrypted by Study Lab. Anyone with access to this browser profile may be able to read it. Do not enable on a shared device.'))return;
+ const uid=cloudUser.id;cloudBusy=true;
+ try{
+  const verified=await cloudClient.auth.getUser();
+  if(verified.error||verified.data.user?.id!==uid||cloudUser?.id!==uid||storedSessionOwner()!==uid)throw Error('Account verification failed.');
+  persistCloudLocal();previewStorage.setItem(OFFLINE_KEY,JSON.stringify({uid,verifiedAt:Date.now()}));cloudPage();
+ }catch(e){alert('Offline access was not enabled: '+(e.message||'verification failed'))}
+ finally{cloudBusy=false;if(cloudAgain)cloudQueue()}
+}
+function disableOfflineDevice(){
+ try{clearOfflineConsent();cloudPage()}catch(e){alert('Could not disable offline access. Check browser storage.')}
+}
+function restoreOfflineAccount(){
+ if(!offlineNetwork())return false;
+ const uid=storedSessionOwner();
+ if(!offlineConsent(uid))return false;
+ const accountKey=guestKey+'.account.'+uid,account=storageJSON(accountKey);
+ if(!account||!Array.isArray(account.questions)||!Array.isArray(account.history))return false;
+ offlineOwner=uid;cloudUser=null;cloudReady=false;key=accountKey;db=readLocal(accountKey);db.review=rebuildReview(db.history,db.review,db.examDate);session=null;stopExamTimer();
+ cloudSet('Offline · local account cache');return true;
+}
+function leaveOfflineAccount(reason){
+ offlineOwner=null;cloudUser=null;cloudReady=false;cloudAgain=false;clearTimeout(cloudTimer);stopExamTimer();session=null;key=guestKey;db=readLocal(key);db.links??=[];cloudSet(reason||'Local mode');home();
+}
+function lockOfflineDevice(){
+ if(cloudBusy||!offlineOwner)return;
+ try{clearOfflineConsent()}catch(e){alert('Could not lock offline access. Check browser storage.');return}
+ leaveOfflineAccount('Offline cache locked. Sign in online to reopen.');
+}
+async function reconnectOfflineAccount(){
+ if(!offlineOwner||offlineNetwork()||cloudBusy)return;
+ const uid=offlineOwner,accountKey=key;cloudBusy=true;let verified=false;
+ try{
+  if(!offlineConsent(uid)){leaveOfflineAccount('Offline access expired or account changed. Sign in online.');return}
+  const client=await cloudGetClient(),auth=await client.auth.getUser();
+  if(offlineOwner!==uid||key!==accountKey)return;
+  if(auth.error){
+   if([401,403].includes(auth.error.status)||auth.error.name==='AuthSessionMissingError'){clearOfflineConsent();leaveOfflineAccount('Sign in again to sync this account.')}
+   else cloudSet('Offline cache · verification pending');
+   return
+  }
+  if(auth.data.user?.id!==uid||storedSessionOwner()!==uid){clearOfflineConsent();leaveOfflineAccount('Account changed. Cached answers retained separately.');return}
+  cloudUser=auth.data.user;offlineOwner=null;cloudReady=true;renewOfflineConsent(uid);verified=true;cloudSet('Sync pending');
+ }catch(e){if(offlineOwner===uid)cloudSet('Offline cache · verification pending')}
+ finally{cloudBusy=false}
+ if(verified){await cloudSyncClick(false);if(!session&&page==='Cloud')cloudPage()}
+}
+function cloudHeader(){let v=document.querySelector?.('.brand small');if(v)v.textContent='WASHINGTON P&C · v'+APP_VERSION;let b=$('cloud-account');if(b)b.textContent='Demo only';}
+function cloudSet(s){cloudStatus=s;cloudHeader();let el=$('cloud-status');if(el)el.textContent=s}
+function readLocal(k){try{let d=JSON.parse(previewStorage.getItem(k));if(d&&Array.isArray(d.questions)&&Array.isArray(d.history)){d.review??={};d.links??=[];return d}}catch(e){}return {questions:[],history:[],review:{}}}
+function cloudPage(){setPage('Cloud');$('view').innerHTML='<div class="panel"><h2>Demo only</h2><p>Cloud sign-in and sync are disabled. This preview uses invented questions and temporary memory only. No real account data is used.</p><button onclick="go(\'Home\')">Back to study</button></div>'}
+async function cloudGetClient(){throw Error('Cloud disabled in preview')}
+function qData(q){return {id:String(q.id),kind:q.kind,topic:q.topic,question:q.question,options:q.options,correct:q.correct,explanations:q.explanations,memory:q.memory||'',example:q.example||''}}
+function qEqual(a,b){return JSON.stringify(qData(a))===JSON.stringify(qData(b))}
+function qTextKey(q){return JSON.stringify([q.question.trim().toLowerCase(),q.options.map(x=>x.trim().toLowerCase())])}
+function mergeQuestions(a,b){
+ const out=[...a],byId=new Map(a.map((q,i)=>[q.id,i])),textKeys=new Set(a.map(qTextKey));
+ for(const q of b){
+  if(!valid(q)||typeof q.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(q.id))throw Error('Invalid question data');
+  const index=byId.get(q.id);
+  if(index!==undefined){
+   const old=out[index];
+   const example=old.example?.trim()?old.example:q.example;
+   const merged={...old,example};
+   // Either copy can fill an empty example. Keep the conflict for competing edits.
+   if(!qEqual(merged,{...q,example:q.example?.trim()?q.example:example}))throw Error('Question '+q.id+' differs between copies. Back up both copies before resolving the conflict.');
+   if(Number.isFinite(Date.parse(q.created_at)))merged.created_at=q.created_at;
+   out[index]=merged;
+   continue;
+  }
+  const textKey=qTextKey(q);
+  if(textKeys.has(textKey))throw Error('Duplicate question has different IDs. Back up both copies; no data was overwritten.');
+  byId.set(q.id,out.length);
+  textKeys.add(textKey);
+  out.push(q);
+ }
+ return out;
+}
+
+/* Three-way question sync. Baselines and unresolved copies live only in the
+   signed-in account cache, never in the public repository or attempt rows. */
+function planQuestionSync(local,remote,previous={}){
+ const base=new Map(Object.entries(previous||{})),byRemote=new Map(remote.map(q=>[q.id,q]));
+ const questions=[],conflicts=[],inserts=[],updates=[],blocked=[];
+ const localIds=new Set(local.map(q=>q.id)),textOwners=new Map();
+ for(const q of remote){
+  const k=qTextKey(q);if(!textOwners.has(k))textOwners.set(k,new Set());textOwners.get(k).add(q.id);
+ }
+ function reserve(q){
+  const k=qTextKey(q),owners=textOwners.get(k)||new Set();
+  if([...owners].some(id=>id!==q.id)){blocked.push(q.id);return false}
+  owners.add(q.id);textOwners.set(k,owners);return true;
+ }
+ for(const l of local){
+  const r=byRemote.get(l.id),b=base.get(l.id);
+  if(!r){
+   questions.push(l);
+   if(reserve(l))inserts.push(l);
+   continue;
+  }
+  const withDate=q=>({...q,created_at:r.created_at});
+  if(qEqual(l,r)){questions.push(withDate(l));base.set(l.id,qData(r));continue}
+  if(b&&qEqual(l,b)){questions.push(withDate(r));base.set(l.id,qData(r));continue}
+  if(b&&qEqual(r,b)){
+   questions.push(withDate(l));if(reserve(l))updates.push({local:l,remote:r});continue;
+  }
+  // Existing installations have no baseline. Only fill an empty example
+  // automatically when every other field agrees. Never guess which edit won.
+  if(!b&&qEqual({...l,example:''},{...r,example:''})&&(!l.example?.trim()||!r.example?.trim())){
+   const chosen=l.example?.trim()?l:r;
+   questions.push(withDate(chosen));base.set(l.id,qData(r));
+   if(!qEqual(chosen,r))updates.push({local:chosen,remote:r});
+   continue;
+  }
+  questions.push(withDate(l));conflicts.push({id:l.id,local:qData(l),remote:qData(r)});
+ }
+ for(const r of remote)if(!localIds.has(r.id)){questions.push(r);base.set(r.id,qData(r))}
+ return {questions,base:Object.fromEntries(base),conflicts,inserts,updates,blocked};
+}
+function applyQuestionPlan(plan){
+ db.questions=plan.questions;db.questionSyncBase=plan.base;db.questionConflicts=plan.conflicts;
+}
+function conflictMarkup(){
+ const conflicts=db.questionConflicts||[];
+ if(!conflicts.length)return '';
+ const describe=q=>'<div style="overflow-wrap:anywhere"><p><b>'+esc(q.topic)+' · '+esc(q.kind)+'</b></p><p>'+esc(q.question)+'</p>'+q.options.map((o,i)=>'<p><b>'+esc(o)+(i===q.correct?' (Correct)':'')+'</b><br>'+esc(q.explanations[i])+'</p>').join('')+'<p><b>Memory rule:</b> '+esc(q.memory)+'</p><p><b>Example:</b> '+esc(q.example||'None')+'</p></div>';
+ return '<h3>Question conflicts ('+conflicts.length+')</h3><p>Both versions are retained. Choose which copy to keep. Answers and review history are not changed.</p>'+
+ conflicts.map((c,i)=>'<details class="review-item"><summary>'+esc(c.local.question)+'</summary><h4>This device</h4>'+describe(c.local)+'<h4>Cloud</h4>'+describe(c.remote)+'<div class="row"><button onclick="resolveQuestionConflict('+i+',true)">Keep this device</button><button onclick="resolveQuestionConflict('+i+',false)">Keep cloud</button></div></details>').join('');
+}
+function renderQuestionConflicts(){const el=$('question-conflicts');if(el)el.innerHTML=conflictMarkup()}
+async function resolveQuestionConflict(index,keepLocal){
+ if(!cloudUser||cloudBusy){alert('Wait for the current sync to finish.');return}
+ const c=(db.questionConflicts||[])[index],q=c&&db.questions.find(x=>x.id===c.id);
+ if(!c||!q||!qEqual(q,c.local)){alert('This question changed. Sync again before choosing.');return}
+ if(!confirm('Keep the '+(keepLocal?'device':'cloud')+' version of this question? Its ID and all answers will be preserved.'))return;
+ // Retain the rejected copy in the private full backup; set the comparison
+ // baseline to exactly the cloud copy displayed, not a later unseen edit.
+ db.questionConflictArchive=[...(db.questionConflictArchive||[]),{...c,chosen:keepLocal?'local':'remote',resolvedAt:Date.now()}];
+ db.questionSyncBase=Object.fromEntries(new Map([...Object.entries(db.questionSyncBase||{}),[c.id,c.remote]]));
+ if(!keepLocal)db.questions=db.questions.map(x=>x.id===c.id?{...x,...c.remote}:x);
+ db.questionConflicts=db.questionConflicts.filter(x=>x.id!==c.id);
+ if(!save())return;
+ cloudSet('Sync pending');renderQuestionConflicts();await cloudSyncClick(false);
+}
+const QUESTION_COLUMNS='id,kind,topic,question,options,correct,explanations,memory,example,created_at';
+function cloudQuestion(q){return {...qData(q),created_at:q.created_at}}
+async function updateCloudQuestion(uid,local,remote){
+ // Compare every old value as well as owner and ID: never overwrite an edit
+ // made by another device between our SELECT and UPDATE.
+ const values=qData(local);delete values.id;
+ let query=cloudClient.from('questions').update(values).eq('user_id',uid).eq('id',remote.id);
+ for(const [name,value] of Object.entries(qData(remote)))if(name!=='id')query=query.eq(name,Array.isArray(value)?JSON.stringify(value):value);
+ const {data,error}=await query.select(QUESTION_COLUMNS);
+ if(error)throw error;
+ if(!data||data.length!==1||!qEqual(data[0],local))throw Error('Question changed during sync; retry to compare both copies.');
+ return cloudQuestion(data[0]);
+}
+async function insertCloudQuestions(uid,questions){
+ const {data,error}=await cloudClient.from('questions').upsert(questions.map(q=>({...qData(q),user_id:uid})),{onConflict:'user_id,id',ignoreDuplicates:true}).select(QUESTION_COLUMNS);
+ if(error)throw error;
+ return (data||[]).map(cloudQuestion);
+}
+
+async function legacyAttemptId(h,n){let bytes=new TextEncoder().encode(JSON.stringify([h.id,h.time,h.selected,h.ok,n]));let digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));digest[6]=(digest[6]&15)|80;digest[8]=(digest[8]&63)|128;let hex=Array.from(digest.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20,32)].join('-')}
+async function normalizeHistory(hs){let count=new Map(),out=[];for(let h of hs){if(typeof h.id!=='string'||!Number.isInteger(h.selected)||h.selected<0||typeof h.ok!=='boolean'||!Number.isFinite(h.time))throw Error('Invalid historical answer. Export your backup before changing it.');let tuple=JSON.stringify([h.id,h.time,h.selected,h.ok]),n=count.get(tuple)||0;count.set(tuple,n+1);let id=h.attemptId||await legacyAttemptId(h,n);if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw Error('Invalid attempt ID');out.push({...h,attemptId:id})}return out}
+function mergeHistory(a,b){
+ let m=new Map();
+ for(const h of [...a,...b]){
+  let old=m.get(h.attemptId);
+  if(old&&JSON.stringify([old.id,old.selected,old.ok,old.time])!==JSON.stringify([h.id,h.selected,h.ok,h.time]))throw Error('Answer history conflict. Your local history has been retained.');
+  // A stale NULL or false cloud copy must never clear a marked guess.
+  m.set(h.attemptId,{...old,...h,guessed:old?.guessed===true||h.guessed===true});
+ }
+ return [...m.values()].sort((a,b)=>a.time-b.time||a.attemptId.localeCompare(b.attemptId))
+}
+function studyDayStart(time){
+ const d=new Date(time);
+ if(d.getHours()<4)d.setDate(d.getDate()-1);
+ d.setHours(4,0,0,0);return d.getTime()
+}
+function addStudyDays(day,n){const d=new Date(day);d.setDate(d.getDate()+n);d.setHours(4,0,0,0);return d.getTime()}
+function advanceReview(previous,h,firstOfDay){
+ const day=studyDayStart(h.time);
+ if(!h.ok||h.guessed===true)return {stage:0,due:addStudyDays(day,1)};
+ if(!firstOfDay&&previous)return previous;
+ const stage=Math.min((previous?.stage??0)+1,3);
+ return {stage,due:addStudyDays(day,[1,3,7,14][stage])}
+}
+function examDay(date){
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
+ const [y,m,d]=date.split('-').map(Number),local=new Date(y,m-1,d,4,0,0,0);
+ return local.getFullYear()===y&&local.getMonth()===m-1&&local.getDate()===d?local.getTime():NaN
+}
+function spreadExamReviews(out,date,now=Date.now()){
+ const exam=examDay(date),today=studyDayStart(now);
+ if(!Number.isFinite(exam)||exam<=today)return out;
+ const days=[];
+ for(let d=Math.max(today,addStudyDays(exam,-7));d<exam;d=addStudyDays(d,1))days.push(d);
+ if(!days.length)return out;
+ const eligible=Object.entries(out).filter(([,r])=>r.due>exam).sort((a,b)=>a[1].due-b[1].due||a[0].localeCompare(b[0]));
+ eligible.forEach(([id,r],i)=>{const j=eligible.length===1?days.length-1:eligible.length>=days.length?Math.floor(i*days.length/eligible.length):Math.round(i*(days.length-1)/(eligible.length-1));out[id]={...r,due:days[j]}});
+ return out
+}
+function rebuildReview(history,previous={},examDate=null,now=Date.now()){
+ const out={...previous},lastDay=new Map(),ordered=[...history].sort((a,b)=>a.time-b.time||String(a.attemptId??'').localeCompare(String(b.attemptId??'')));
+ for(const h of ordered){
+  const day=studyDayStart(h.time),seen=lastDay.has(h.id),first=!seen||lastDay.get(h.id)!==day;
+  out[h.id]=advanceReview(seen?out[h.id]:null,h,first);lastDay.set(h.id,day)
+ }
+ return spreadExamReviews(out,examDate,now)
+}
+function setExamDate(value){
+ if(value&&!Number.isFinite(examDay(value))){alert('Enter a valid exam date.');return}
+ db.examDate=value||null;db.review=rebuildReview(db.history,db.review,db.examDate);save();home()
+}
+function persistCloudLocal(){previewStorage.setItem(key,JSON.stringify(db))}
+function hasGuestData(g){return g.questions.some(q=>q.kind==='Original')||g.history.length>0||g.questions.some(q=>q.kind==='Practice'&&!/^\d+$/.test(q.id))}
+async function cloudActivate(u){
+ if(!u?.id)throw Error('User identity not verified');
+ const newKey=guestKey+'.account.'+u.id;
+ const account=readLocal(newKey);
+ offlineOwner=null;
+ try{const marker=storageJSON(OFFLINE_KEY);if(marker&&marker.uid!==u.id)clearOfflineConsent();else renewOfflineConsent(u.id)}catch(e){}
+ cloudUser=u;key=newKey;db=account;db.review=rebuildReview(db.history,db.review,db.examDate);stopExamTimer();session=null;cloudReady=true;cloudSet('Not synced yet');
+}
+async function cloudMigrate(){
+ if(!cloudUser||cloudBusy)return;
+ let g=readLocal(guestKey);if(!hasGuestData(g)){alert('No unmerged local course or answers on this device.');return}
+ if(!confirm('Merge the local course and answers into this signed-in account? Existing cloud answers will not be deleted.'))return;
+ cloudBusy=true;
+ try{
+ let questions=mergeQuestions(db.questions,g.questions),history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(g.history));
+ let nextDb={...db,questions,history,links:mergeLinks(questions,db.links,g.links),review:rebuildReview(history,{...g.review,...db.review},db.examDate)};
+ previewStorage.setItem(key,JSON.stringify(nextDb));db=nextDb;
+ // Retain a recovery copy under the account, never expose it in the signed-out guest view.
+ previewStorage.setItem(key+'.migration-backup',JSON.stringify(g));previewStorage.removeItem(guestKey);
+ cloudSet('Local course merged; sync pending');
+ }catch(e){cloudSet(e.message);alert(e.message);return}finally{cloudBusy=false}
+ await cloudSyncClick();
+}
+async function cloudLogin(){
+ if(cloudBusy||offlineOwner)return;if(offlineNetwork()){alert('Connect to the internet to sign in.');return}cloudBusy=true;
+ let email=$('cloud-email').value.trim(),password=$('cloud-password').value;$('cloud-password').value='';
+ cloudSet('Signing in...');
+ try{let c=await cloudGetClient();let {data,error}=await c.auth.signInWithPassword({email,password});password='';if(error)throw error;
+ let verified=await c.auth.getUser();if(verified.error||!verified.data.user||verified.data.user.id!==data.user?.id)throw Error('Could not verify account');
+ await cloudActivate(verified.data.user);home();cloudPage();
+ }catch(e){cloudSet(e.message||'Sign-in failed');return}finally{password='';cloudBusy=false}
+ await cloudSyncClick();
+ if(cloudUser&&hasGuestData(readLocal(guestKey)))await cloudMigrate();
+}
+
+function mergeLinks(questions,...sets){
+ const byId=new Map(questions.map(q=>[q.id,q])),out=new Map();
+ for(const arr of sets){if(!Array.isArray(arr))continue;for(const l of arr){if(!l||byId.get(l.original_id)?.kind!=='Original'||byId.get(l.practice_id)?.kind!=='Practice')continue;const row={original_id:l.original_id,practice_id:l.practice_id};out.set(JSON.stringify([row.original_id,row.practice_id]),row)}}
+ return [...out.values()];
+}
+function packageKey(q){return JSON.stringify([q.question.trim().replace(/\s+/g,' ').toLowerCase(),q.options.map(x=>x.trim().replace(/\s+/g,' ').toLowerCase()).sort()])}
+function mergeChatPackage(base,p){
+ if(!p||p.format!=='study-lab-package-v1'||!Array.isArray(p.questions)||!p.questions.length||p.questions.length>100||!Array.isArray(p.links)||p.links.length>500)throw Error('Expected a Study Lab package with questions and links.');
+ const qs=[...base.questions],ids=new Map(qs.map(q=>[q.id,q])),content=new Map(qs.map(q=>[packageKey(q),q])),seenIds=new Set();
+ let added=0,duplicates=0;
+ for(const raw of p.questions){
+  if(!valid(raw)||typeof raw.id!=='string'||!/^[-A-Za-z0-9_]{1,100}$/.test(raw.id)||seenIds.has(raw.id)||typeof raw.example!=='string'||!raw.example.trim()||!raw.memory.trim())throw Error('Invalid question, repeated ID or missing explanation/example.');
+  seenIds.add(raw.id);
+  if(raw.kind!=='Original')continue;
+  const q=qData(raw),idMatch=ids.get(q.id),match=content.get(packageKey(q));
+  if(idMatch&&(!match||idMatch.id!==match.id))throw Error('Question ID conflicts with existing content: '+q.id);
+  if(match){if(match.kind!==q.kind||match.options[match.correct].trim().replace(/\s+/g,' ').toLowerCase()!==q.options[q.correct].trim().replace(/\s+/g,' ').toLowerCase())throw Error('Existing question has a different answer or type. No changes made.');duplicates++;continue}
+  qs.push(q);ids.set(q.id,q);content.set(packageKey(q),q);added++;
+ }
+ if(!added&&!duplicates)throw Error('The package contains no original course questions.');
+ const links=mergeLinks(qs,base.links);
+ return {data:{...base,questions:qs,links},added,duplicates};
+}
+async function importChatPackage(){
+ const box=$('chat-package'),status=$('chat-package-status');
+ if(!cloudUser||!cloudReady){status.textContent='Sign in first to save to your private cloud account.';return}
+ if(cloudBusy){status.textContent='Sync is running. Try again after it finishes.';return}
+ try{
+  if(box.value.length>1000000)throw Error('Package too large.');
+  const result=mergeChatPackage(db,JSON.parse(box.value));
+  if(!confirm('Add '+result.added+' new questions and keep '+result.duplicates+' existing matches?'))return;
+  previewStorage.setItem(key,JSON.stringify(result.data));db=result.data;box.value='';
+  status.textContent=result.added+' questions added, '+result.duplicates+' duplicates skipped. Syncing…';
+  await cloudSyncClick(false);
+  status.textContent=result.added+' questions added, '+result.duplicates+' duplicates skipped. '+cloudStatus;
+ }catch(e){status.textContent=e.message||'Import failed.'}
+}
+
+async function cloudRead(table,columns,order,secondary){
+ let all=[];for(let offset=0;;offset+=500){let query=cloudClient.from(table).select(columns).eq('user_id',cloudUser.id).order(order,{ascending:true});if(secondary)query=query.order(secondary,{ascending:true});let {data,error}=await query.range(offset,offset+499);if(error)throw error;all.push(...data);if(data.length<500)return all}
+}
+async function cloudWrite(table,rows,onConflict,ignoreDuplicates=true){
+ for(let i=0;i<rows.length;i+=100){let {error}=await cloudClient.from(table).upsert(rows.slice(i,i+100),{onConflict,ignoreDuplicates});if(error)throw error}
+}
+function cloudQueue(){
+ if(offlineOwner){cloudSet('Offline · answers saved locally');return}
+ if(!cloudUser||!cloudReady)return;
+ if(offlineNetwork()){cloudSet('Offline · sync pending');return}cloudAgain=true;clearTimeout(cloudTimer);
+ if(!cloudBusy)cloudTimer=setTimeout(()=>cloudSyncClick(false),1200);
+}
+async function cloudSyncClick(refresh=true){
+ if(offlineOwner)return reconnectOfflineAccount();
+ if(!cloudUser||!cloudReady)return;
+ if(offlineNetwork()){cloudSet('Offline · sync pending');return}if(cloudBusy){cloudAgain=true;return}
+ cloudBusy=true;cloudAgain=false;clearTimeout(cloudTimer);cloudSet('Syncing…');
+ const uid=cloudUser.id,accountKey=key;
+ try{
+ let auth=await cloudClient.auth.getUser();if(auth.error||auth.data.user?.id!==uid)throw Error('Account verification failed. Sign in again before syncing.');
+ renewOfflineConsent(uid);
+ let remoteQ=(await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion);
+ let remoteA=(await cloudRead('attempts','id,question_id,selected,is_correct,answered_at,guessed','id')).map(h=>({id:h.question_id,selected:h.selected,ok:h.is_correct,time:Date.parse(h.answered_at),attemptId:h.id,guessed:h.guessed===true}));
+ let remoteR=await cloudRead('review_schedule','question_id,stage,next_review','question_id');
+ let remoteL=await cloudRead('question_links','original_id,practice_id','original_id','practice_id');
+ let history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(remoteA));
+ history=mergeHistory(await normalizeHistory(db.history),history);
+ if(key!==accountKey||cloudUser.id!==uid)throw Error('Account changed');
+ let plan=planQuestionSync(db.questions,remoteQ,db.questionSyncBase);
+ applyQuestionPlan(plan);db.history=mergeHistory(db.history.filter(h=>h.attemptId),history);
+ db.links=mergeLinks(db.questions,db.links,remoteL);
+ let reviews={...Object.fromEntries(remoteR.map(x=>[x.question_id,{stage:x.stage,due:Date.parse(x.next_review)}])),...db.review};
+ db.review=rebuildReview(db.history,reviews,db.examDate);persistCloudLocal();
+ const confirmed=new Map(remoteQ.map(q=>[q.id,q])),base=new Map(Object.entries(plan.base)),problems=[];
+ function accept(row){confirmed.set(row.id,row);base.set(row.id,qData(row))}
+ // A bad question must not prevent other questions or historical answers
+ // from reaching the cloud. Try batches first, isolate failures per row.
+ for(let i=0;i<plan.inserts.length;i+=100){
+  const batch=plan.inserts.slice(i,i+100);
+  try{for(const row of await insertCloudQuestions(uid,batch))accept(row)}
+  catch(e){
+   for(const q of batch)try{for(const row of await insertCloudQuestions(uid,[q]))accept(row)}
+   catch(e){problems.push('Question insert failed: '+q.id)}
+  }
+ }
+ for(const change of plan.updates){
+  try{accept(await updateCloudQuestion(uid,change.local,change.remote))}
+  catch(e){problems.push('Question update pending: '+change.local.id)}
+ }
+ // Ignored duplicate inserts and compare-and-swap misses need a fresh cloud
+ // snapshot before we decide whether either version can safely be used.
+ if(plan.inserts.some(q=>!confirmed.has(q.id))||problems.length){
+  try{for(const row of (await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion))confirmed.set(row.id,row)}
+  catch(e){problems.push('Question verification pending')}
+ }
+ plan=planQuestionSync(db.questions,[...confirmed.values()],Object.fromEntries(base));
+ applyQuestionPlan(plan);
+ // Re-read answers after the question writes: answers made while awaiting
+ // network requests remain local and are included rather than overwritten.
+ const normalized=await normalizeHistory(db.history);db.history=mergeHistory(db.history.filter(h=>h.attemptId),mergeHistory(normalized,history));
+ db.review=rebuildReview(db.history,db.review,db.examDate);
+ db.links=mergeLinks(db.questions,db.links,remoteL);persistCloudLocal();
+ const qIds=new Set(confirmed.keys()),ra=new Set(remoteA.map(h=>h.attemptId));
+ const currentHistory=[...db.history],currentQuestions=[...db.questions],currentReview=rebuildReview(currentHistory,db.review);
+ if(currentHistory.some(h=>!qIds.has(h.id)))problems.push('Some answers await their question upload');
+ // Upload independent attempts before links and review metadata.
+ await cloudWrite('attempts',currentHistory.filter(h=>qIds.has(h.id)&&!ra.has(h.attemptId)).map(h=>({user_id:uid,id:h.attemptId,question_id:h.id,selected:h.selected,is_correct:h.ok,answered_at:new Date(h.time).toISOString(),guessed:h.guessed===true?true:null})),'user_id,id');
+ // Update only the new guess flag, never the original historical answer.
+ const remoteAttempts=new Map(remoteA.map(h=>[h.attemptId,h]));
+ for(const h of currentHistory.filter(h=>qIds.has(h.id)&&h.guessed===true&&remoteAttempts.get(h.attemptId)?.guessed!==true)){
+  try{const {data,error}=await cloudClient.from('attempts').update({guessed:true}).eq('user_id',uid).eq('id',h.attemptId).select('id,guessed');if(error||data?.length!==1||data[0].guessed!==true)throw Error('Guess update not confirmed')}
+  catch(e){problems.push('Guess update pending: '+h.attemptId)}
+ }
+ let links=mergeLinks(currentQuestions,db.links,Object.entries(linksByCourseId).flatMap(([original_id,ids])=>ids.map(practice_id=>({original_id,practice_id}))));
+ let remoteLinkKeys=new Set(remoteL.map(l=>JSON.stringify([l.original_id,l.practice_id])));
+ await cloudWrite('question_links',links.filter(l=>qIds.has(l.original_id)&&qIds.has(l.practice_id)&&!remoteLinkKeys.has(JSON.stringify([l.original_id,l.practice_id]))).map(l=>({...l,user_id:uid})),'user_id,original_id,practice_id');
+ let byR=new Map(remoteR.map(r=>[r.question_id,r]));
+ await cloudWrite('review_schedule',Object.entries(currentReview).filter(([id,r])=>qIds.has(id)&&Number.isFinite(r.due)&&(!byR.has(id)||byR.get(id).stage!==r.stage||Date.parse(byR.get(id).next_review)!==r.due)).map(([id,r])=>({user_id:uid,question_id:id,stage:r.stage,next_review:new Date(r.due).toISOString()})),'user_id,question_id',false);
+ const messages=[];
+ if(plan.conflicts.length)messages.push(plan.conflicts.length+' question conflict(s) — open Cloud account');
+ if(plan.blocked.length)messages.push(plan.blocked.length+' duplicate question ID(s) need attention');
+ if(problems.some(p=>p.startsWith('Guess update pending:')))messages.push('guess upload pending');
+ if(plan.inserts.length||plan.updates.length||problems.length||cloudAgain)messages.push('changes pending');
+ cloudSet(messages.length?'Sync pending: '+messages.join('; '):'Synced');
+ renderQuestionConflicts();
+ if(refresh&&!session){if(page==='Home')home();else if(page==='Cloud')cloudPage();else if(page==='Mistakes')mistakes();else if(page==='Bank')bank()}
+ if(!session&&page==='New')newQuestions();
+ }catch(e){cloudSet('Sync pending: '+(e.message||'Connection failed'));renderQuestionConflicts();if(refresh)alert(cloudStatus)}
+ finally{cloudBusy=false;if(cloudAgain){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSyncClick(false),1500)}}
+}
+async function cloudLogout(){
+ if(offlineNetwork()){alert('Connect to the internet to sign out. You can disable future offline startup in Offline study settings.');return}
+ if(cloudBusy){alert('Sync is in progress. Try signing out again when it finishes.');return}
+ if(!cloudUser)return;
+ await cloudSyncClick(false);
+ if(cloudStatus!=='Synced'&&!confirm('Some data may not have synced. Sign out anyway? Your account cache will stay on this device.'))return;
+ cloudBusy=true;try{let {error}=await cloudClient.auth.signOut({scope:'local'});if(error)throw error;try{clearOfflineConsent()}catch(e){}clearTimeout(cloudTimer);cloudAgain=false;cloudUser=null;cloudReady=false;key=guestKey;db=readLocal(key);stopExamTimer();session=null;cloudSet('Local mode');home()}catch(e){cloudSet(e.message);alert(e.message)}finally{cloudBusy=false}
+}
+async function cloudBoot(){
+ if(offlineNetwork()){
+  if(!restoreOfflineAccount())cloudSet('Offline · guest mode');
+  db.review=rebuildReview(db.history,db.review,db.examDate);home();cloudHeader();return
+ }
+ // Online failures never unlock the local account cache automatically.
+ try{if(previewStorage.getItem(AUTH_KEY)){let c=await cloudGetClient();let {data,error}=await c.auth.getUser();if(!error&&data.user)await cloudActivate(data.user)}}catch(e){cloudSet('Local mode')}
+ db.review=rebuildReview(db.history,db.review,db.examDate);home();cloudHeader();if(cloudUser)await cloudSyncClick();
+}
+window.addEventListener('online',()=>{if(offlineOwner)reconnectOfflineAccount();else if(cloudUser)cloudSyncClick(false)});
+window.addEventListener('offline',()=>{if(cloudUser||offlineOwner)cloudSet('Offline · sync pending')});
+window.addEventListener('storage',e=>{
+ if(!offlineOwner||e.key!==AUTH_KEY&&e.key!==OFFLINE_KEY&&e.key!==null)return;
+ if(!offlineConsent(offlineOwner))leaveOfflineAccount('Offline cache locked. Sign in online.');
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){
+ if(offlineOwner&&!offlineConsent(offlineOwner)){leaveOfflineAccount('Offline access expired. Sign in online.');return}
+ if(session?.mode==='Exam')tickExam();
+ if(offlineOwner&&!offlineNetwork())reconnectOfflineAccount();else if(cloudUser&&!session)cloudSyncClick(false)
+}});
+
+home();cloudHeader();
+
+</script></body></html>
