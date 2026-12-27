@@ -14,12 +14,17 @@ async function checks(){
  assert(session.items.every(it=>it.q.kind==='Original'),'Supplementary cards excluded');
  assert(session.items.map(it=>it.q.id).join(',')!==originals.slice(0,150).map(q=>q.id).join(','),'Question order is randomized');
  assert(session.deadline-session.startedAt===195*60000&&formatExamTime(session.deadline-Date.now())==='03:15:00','195-minute absolute deadline');
+ assert($('view').innerHTML.includes('class="exam-screen"')&&$('view').innerHTML.includes('class="exam-head"')&&$('view').innerHTML.includes('class="exam-footer"'),'Active exam uses dedicated focused layout');
+ assert($('view').innerHTML.includes('aria-label="Time remaining"')&&$('view').innerHTML.includes('aria-label="Exam answers completed"'),'Compact timer and progress retain accessible labels');
+ assert($('view').innerHTML.includes('class="exam-navigator"')&&$('view').innerHTML.includes('aria-current="step"')&&$('view').innerHTML.includes('onclick="requestExamFinish()"'),'Navigator, current question and submit remain available');
+ assert(!$('view').innerHTML.includes('class="chip')&&!$('view').innerHTML.includes('Timer continues when you leave.'),'Redundant chips and large timer explanation removed');
  const started=session.startedAt,deadline=session.deadline,order=JSON.stringify(session.items.map(it=>[it.q.id,it.order,it.attemptId]));
  const baseline=JSON.stringify(db.history);
  choose(0);
  assert($('view').innerHTML.includes('1/150 answered')&&!$('view').innerHTML.includes('Why each answer?')&&!$('view').innerHTML.includes('I guessed'),'No feedback or guess control during exam');
  assert(JSON.stringify(db.history)===baseline,'Unsubmitted answers do not affect study history');
  assert(readLocal(key).examSession.items[0].selected===0,'Selection persisted without pressing Next');
+ assert($('view').innerHTML.includes('class="exam-option selected"')&&$('view').innerHTML.includes('aria-pressed="true"')&&!$('view').innerHTML.includes('class="option good"'),'Selection is visible and accessible without revealing correctness');
  choose(1);assert(readLocal(key).examSession.items[0].selected===1,'Edited answer replaces selection in checkpoint');
  submit();assert(session.i===1,'Next moves to following question');
  submit();assert(session.i===2&&session.items[1].selected===null,'Unanswered question can be skipped');
@@ -34,6 +39,7 @@ async function checks(){
  assert(JSON.stringify(session.items.map(it=>[it.q.id,it.order,it.attemptId]))===order,'Resume preserves questions, choice order and stable attempt IDs');
  assert(JSON.stringify(db.courseSession)===course,'Exam checkpoint independent of course checkpoint');
  go('Home');assert(session===null&&examTimer===null,'Leaving exam stops UI timer only');
+ assert(!$('view').innerHTML.includes('class="exam-screen"'),'Exit restores ordinary application layout');
  clock.advance(60000);start('Exam');assert(formatExamTime(session.deadline-Date.now())==='03:12:00','Leaving exam continues absolute countdown');
  // Exact 70% boundary with 105 correct, 44 wrong and one unanswered.
  for(let i=0;i<149;i++){examMove(i);choose(i<105?0:1)}
@@ -41,6 +47,7 @@ async function checks(){
  requestExamFinish();
  assert(session.finishedAt===Date.now()&&session.recorded&&session.timedOut===false,'Manual submission finalizes once');
  assert($('view').innerHTML.includes('<h2>PASS</h2>')&&$('view').innerHTML.includes('70.0%'),'105 of 150 is exactly a pass');
+ assert(!$('view').innerHTML.includes('class="exam-screen"'),'Exam results restore ordinary application layout');
  assert($('view').innerHTML.includes('105 correct · 44 incorrect · 1 unanswered · 150 total'),'Unanswered counted against score and reported separately');
  assert(db.history.length===originalAttempts+149&&db.history.every(h=>Number.isInteger(h.selected)),'Only actually selected answers enter history');
  const complete=JSON.stringify(db.history);
