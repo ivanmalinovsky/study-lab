@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.2.3';
+const APP_VERSION='4.2.4';
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,7 +133,7 @@ function listBank(){
  $('bankcount').textContent=cards.length+(cards.length===1?' card shown':' cards shown');
  $('list').innerHTML=cards.length?cards.map(q=>questionCard(q)).join(''):'<div class="empty">No questions match your filters.</div>';
 }
-function edit(id){setPage('Add');let q=db.questions.find(q=>q.id===id)||{topic:'Risk',question:'',options:['','','',''],correct:0,explanations:['','','',''],memory:'',example:'',kind:'Original'};$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>${id?'Edit':'Add'} question</h2><p class="muted">Build your personal study library, one question at a time.</p><label>Topic <input id="et" value="${esc(q.topic)}"></label><label>Question<textarea id="eq">${esc(q.question)}</textarea></label><label>Options (one per line)<textarea id="eo">${esc(q.options.join('\n'))}</textarea></label><label>Correct option number (1–4) <input type="number" min="1" max="4" id="ec" value="${q.correct+1}"></label><label>Explanations (one per option, same order)<textarea id="ee">${esc(q.explanations.join('\n'))}</textarea></label><label>Memory rule<textarea id="em">${esc(q.memory)}</textarea></label><label>Example (optional)<textarea id="ex">${esc(q.example||'')}</textarea></label><button class="primary" onclick="storeEdit('${id||''}')">Save question</button></div>`}function valid(q){return q&&typeof q.question==='string'&&q.question.trim()&&typeof q.topic==='string'&&q.topic.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length&&Array.isArray(q.explanations)&&q.explanations.length===q.options.length&&q.explanations.every(x=>typeof x==='string'&&x.trim())&&typeof q.memory==='string'&&['Original','Practice'].includes(q.kind)}function storeEdit(id){let q={id:id||'q'+Date.now(),topic:$('et').value.trim(),kind:'Original',question:$('eq').value.trim(),options:$('eo').value.split('\n').map(x=>x.trim()).filter(Boolean),correct:+$('ec').value-1,explanations:$('ee').value.split('\n').map(x=>x.trim()).filter(Boolean),memory:$('em').value,example:$('ex').value};if(!valid(q)){alert('Enter 2–4 options, matching explanations, and a valid answer number.');return}let i=db.questions.findIndex(x=>x.id===id);if(i<0)db.questions.push(q);else db.questions[i]={...db.questions[i],...q};save();bank()}
+function edit(id){setPage('Add');let q=db.questions.find(q=>q.id===id)||{topic:'Risk',question:'',options:['','','',''],correct:0,explanations:['','','',''],memory:'',example:'',kind:'Original'};$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>${id?'Edit':'Add'} question</h2><p class="muted">Build your personal study library, one question at a time.</p><label>Topic <input id="et" value="${esc(q.topic)}"></label><label>Question<textarea id="eq">${esc(q.question)}</textarea></label><label>Options (one per line)<textarea id="eo">${esc(q.options.join('\n'))}</textarea></label><label>Correct option number (1–4) <input type="number" min="1" max="4" id="ec" value="${q.correct+1}"></label><label>Explanations (one per option, same order)<textarea id="ee">${esc(q.explanations.join('\n'))}</textarea></label><label>Memory rule<textarea id="em">${esc(q.memory)}</textarea></label><label>Example (optional)<textarea id="ex">${esc(q.example||'')}</textarea></label><button class="primary" onclick="storeEdit('${id||''}')">Save question</button></div>`}function valid(q){return q&&typeof q.question==='string'&&q.question.trim()&&typeof q.topic==='string'&&q.topic.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length&&Array.isArray(q.explanations)&&q.explanations.length===q.options.length&&q.explanations.every(x=>typeof x==='string'&&x.trim())&&typeof q.memory==='string'&&['Original','Practice'].includes(q.kind)}function storeEdit(id){let q={id:id||'q'+Date.now(),topic:$('et').value.trim(),kind:db.questions.find(x=>x.id===id)?.kind||'Original',question:$('eq').value.trim(),options:$('eo').value.split('\n').map(x=>x.trim()).filter(Boolean),correct:+$('ec').value-1,explanations:$('ee').value.split('\n').map(x=>x.trim()).filter(Boolean),memory:$('em').value,example:$('ex').value};if(!valid(q)){alert('Enter 2–4 options, matching explanations, and a valid answer number.');return}let i=db.questions.findIndex(x=>x.id===id);if(i<0)db.questions.push(q);else{if(cloudUser&&!Object.hasOwn(db.questionSyncBase||{},id)&&!(db.questionConflicts||[]).some(c=>c.id===id))db.questionSyncBase=Object.fromEntries([...Object.entries(db.questionSyncBase||{}),[id,qData(db.questions[i])]]);db.questions[i]={...db.questions[i],...q}}save();bank()}
 function backup(){setPage('Backup');$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR DATA</div><h2>Backup & import</h2><p>Import your original course JSON using Merge questions. This unlocks the mandatory course test. Your course and progress are private on this device; export a full backup to move them to another device.</p><div class="row"><button onclick="download(false)">Export full backup</button><button onclick="download(true)">Export question bank</button></div><h3>Import from ChatGPT</h3><p>Paste a private Study Lab question package. Existing questions and answers will be kept.</p><textarea id="chat-package" placeholder="Paste JSON package here" autocomplete="off" spellcheck="false"></textarea><p><button class="primary wide" onclick="importChatPackage()">Add questions from ChatGPT</button></p><p id="chat-package-status" role="status" class="muted"></p><h3>Import file</h3><input type="file" id="file" accept=".json,application/json"><p><button onclick="importFile(false)">Merge questions</button> <button onclick="importFile(true)">Restore full backup</button></p><details><summary>JSON question format</summary><pre style="white-space:pre-wrap">${esc(JSON.stringify({topic:'Risk',kind:'Original',question:'Question text',options:['Choice A','Choice B'],correct:0,explanations:['Why A','Why B'],memory:'Memory rule',example:'Example'},null,2))}</pre><p>Correct uses zero-based numbering: 0 = first option.</p></details></div>`}function download(bankOnly){let blob=new Blob([JSON.stringify(bankOnly?courseQuestions():db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=bankOnly?'insurance_questions.json':'insurance_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importFile(restore){try{let f=$('file').files[0];if(!f)throw Error('Select a JSON file.');let data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:data.questions;if(!Array.isArray(qs)||!qs.every(valid))throw Error('Invalid question format.');if(restore){if(!Array.isArray(data.history)||!data.review||!qs.every(q=>typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id))||new Set(qs.map(q=>q.id)).size!==qs.length)throw Error('Full backup required.');if(!data.history.every(h=>h&&typeof h.id==='string'&&typeof h.ok==='boolean'&&Number.isFinite(h.time)))throw Error('Invalid history.');if(cloudUser){throw Error('Full replacement is disabled in cloud mode. Sign out first or merge questions instead.')}if(!confirm('Replace current questions and progress?'))return;db=data}else{for(let q of qs.filter(q=>q.kind==='Original')){if(db.questions.some(x=>x.question===q.question&&JSON.stringify(x.options)===JSON.stringify(q.options)))continue;db.questions.push({...q,id:typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id)&&!db.questions.some(x=>x.id===q.id)?q.id:'q'+Date.now()+'_'+db.questions.length})}}save();home()}catch(e){alert(e.message)}}
 const SB_URL='https://sbimcawdabwyphxkihpe.supabase.co';
 const SB_KEY='sb_publishable_L_-a9zz2QvYEUZzAQwPS8g_7rrxkF5v';
@@ -146,7 +146,7 @@ function cloudPage(){
  setPage('Cloud');$('view').innerHTML='<div class="panel"><div class="eyebrow">STUDY LAB '+APP_VERSION+'</div><h2>Cloud account</h2><p id="cloud-status" role="status">'+esc(cloudStatus)+'</p>'+
  (cloudUser?'<p>Signed in as '+esc(cloudUser.email||'your account')+'.</p><p>Questions and completed answers are merged, not replaced. Your cloud library is private to your account. On a shared device, sign out when finished.</p><div class="row"><button class="primary" onclick="cloudSyncClick()">Sync now</button><button onclick="cloudMigrate()">Merge this device’s local course</button><button onclick="cloudLogout()">Sign out</button></div>':
  '<p>Sign in with the email and password you created in Study Lab. Your existing local data stays on this device until you approve a merge.</p><form id="cloud-form"><label>Email<input id="cloud-email" type="email" autocomplete="username" required></label><label>Password<input id="cloud-password" type="password" autocomplete="current-password" required></label><button class="primary wide" type="submit">Sign in</button></form><p><a href="./reset.html">Forgot password?</a></p>')+
- '<p class="muted">Cloud access needs an internet connection. Keep a full backup until you have verified your course and results on both devices.</p></div>';
+ (cloudUser?'<div id="question-conflicts">'+conflictMarkup()+'</div>':'')+'<p class="muted">Cloud access needs an internet connection. Keep a full backup until you have verified your course and results on both devices.</p></div>';
  if(!cloudUser)$('cloud-form').onsubmit=e=>{e.preventDefault();cloudLogin()};
  window.scrollTo(0,0);
 }
@@ -186,6 +186,91 @@ function mergeQuestions(a,b){
  }
  return out;
 }
+
+/* Three-way question sync. Baselines and unresolved copies live only in the
+   signed-in account cache, never in the public repository or attempt rows. */
+function planQuestionSync(local,remote,previous={}){
+ const base=new Map(Object.entries(previous||{})),byRemote=new Map(remote.map(q=>[q.id,q]));
+ const questions=[],conflicts=[],inserts=[],updates=[],blocked=[];
+ const localIds=new Set(local.map(q=>q.id)),textOwners=new Map();
+ for(const q of remote){
+  const k=qTextKey(q);if(!textOwners.has(k))textOwners.set(k,new Set());textOwners.get(k).add(q.id);
+ }
+ function reserve(q){
+  const k=qTextKey(q),owners=textOwners.get(k)||new Set();
+  if([...owners].some(id=>id!==q.id)){blocked.push(q.id);return false}
+  owners.add(q.id);textOwners.set(k,owners);return true;
+ }
+ for(const l of local){
+  const r=byRemote.get(l.id),b=base.get(l.id);
+  if(!r){
+   questions.push(l);
+   if(reserve(l))inserts.push(l);
+   continue;
+  }
+  const withDate=q=>({...q,created_at:r.created_at});
+  if(qEqual(l,r)){questions.push(withDate(l));base.set(l.id,qData(r));continue}
+  if(b&&qEqual(l,b)){questions.push(withDate(r));base.set(l.id,qData(r));continue}
+  if(b&&qEqual(r,b)){
+   questions.push(withDate(l));if(reserve(l))updates.push({local:l,remote:r});continue;
+  }
+  // Existing installations have no baseline. Only fill an empty example
+  // automatically when every other field agrees. Never guess which edit won.
+  if(!b&&qEqual({...l,example:''},{...r,example:''})&&(!l.example?.trim()||!r.example?.trim())){
+   const chosen=l.example?.trim()?l:r;
+   questions.push(withDate(chosen));base.set(l.id,qData(r));
+   if(!qEqual(chosen,r))updates.push({local:chosen,remote:r});
+   continue;
+  }
+  questions.push(withDate(l));conflicts.push({id:l.id,local:qData(l),remote:qData(r)});
+ }
+ for(const r of remote)if(!localIds.has(r.id)){questions.push(r);base.set(r.id,qData(r))}
+ return {questions,base:Object.fromEntries(base),conflicts,inserts,updates,blocked};
+}
+function applyQuestionPlan(plan){
+ db.questions=plan.questions;db.questionSyncBase=plan.base;db.questionConflicts=plan.conflicts;
+}
+function conflictMarkup(){
+ const conflicts=db.questionConflicts||[];
+ if(!conflicts.length)return '';
+ const describe=q=>'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(qData(q),null,2))+'</pre>';
+ return '<h3>Question conflicts ('+conflicts.length+')</h3><p>Both versions are retained. Choose which copy to keep. Answers and review history are not changed.</p>'+
+ conflicts.map((c,i)=>'<details class="review-item"><summary>'+esc(c.local.question)+'</summary><h4>This device</h4>'+describe(c.local)+'<h4>Cloud</h4>'+describe(c.remote)+'<div class="row"><button onclick="resolveQuestionConflict('+i+',true)">Keep this device</button><button onclick="resolveQuestionConflict('+i+',false)">Keep cloud</button></div></details>').join('');
+}
+function renderQuestionConflicts(){const el=$('question-conflicts');if(el)el.innerHTML=conflictMarkup()}
+function resolveQuestionConflict(index,keepLocal){
+ if(!cloudUser||cloudBusy){alert('Wait for the current sync to finish.');return}
+ const c=(db.questionConflicts||[])[index],q=c&&db.questions.find(x=>x.id===c.id);
+ if(!c||!q||!qEqual(q,c.local)){alert('This question changed. Sync again before choosing.');return}
+ if(!confirm('Keep the '+(keepLocal?'device':'cloud')+' version of this question? Its ID and all answers will be preserved.'))return;
+ // Retain the rejected copy in the private full backup; set the comparison
+ // baseline to exactly the cloud copy displayed, not a later unseen edit.
+ db.questionConflictArchive=[...(db.questionConflictArchive||[]),{...c,chosen:keepLocal?'local':'remote',resolvedAt:Date.now()}];
+ db.questionSyncBase=Object.fromEntries(new Map([...Object.entries(db.questionSyncBase||{}),[c.id,c.remote]]));
+ if(!keepLocal)db.questions=db.questions.map(x=>x.id===c.id?{...x,...c.remote}:x);
+ db.questionConflicts=db.questionConflicts.filter(x=>x.id!==c.id);
+ if(!save())return;
+ cloudSet('Sync pending');renderQuestionConflicts();cloudSyncClick(false);
+}
+const QUESTION_COLUMNS='id,kind,topic,question,options,correct,explanations,memory,example,created_at';
+function cloudQuestion(q){return {...qData(q),created_at:q.created_at}}
+async function updateCloudQuestion(uid,local,remote){
+ // Compare every old value as well as owner and ID: never overwrite an edit
+ // made by another device between our SELECT and UPDATE.
+ const values=qData(local);delete values.id;
+ let query=cloudClient.from('questions').update(values).eq('user_id',uid).eq('id',remote.id);
+ for(const [name,value] of Object.entries(qData(remote)))if(name!=='id')query=query.eq(name,Array.isArray(value)?JSON.stringify(value):value);
+ const {data,error}=await query.select(QUESTION_COLUMNS);
+ if(error)throw error;
+ if(!data||data.length!==1||!qEqual(data[0],local))throw Error('Question changed during sync; retry to compare both copies.');
+ return cloudQuestion(data[0]);
+}
+async function insertCloudQuestions(uid,questions){
+ const {data,error}=await cloudClient.from('questions').upsert(questions.map(q=>({...qData(q),user_id:uid})),{onConflict:'user_id,id',ignoreDuplicates:true}).select(QUESTION_COLUMNS);
+ if(error)throw error;
+ return (data||[]).map(cloudQuestion);
+}
+
 async function legacyAttemptId(h,n){let bytes=new TextEncoder().encode(JSON.stringify([h.id,h.time,h.selected,h.ok,n]));let digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));digest[6]=(digest[6]&15)|80;digest[8]=(digest[8]&63)|128;let hex=Array.from(digest.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20,32)].join('-')}
 async function normalizeHistory(hs){let count=new Map(),out=[];for(let h of hs){if(typeof h.id!=='string'||!Number.isInteger(h.selected)||h.selected<0||typeof h.ok!=='boolean'||!Number.isFinite(h.time))throw Error('Invalid historical answer. Export your backup before changing it.');let tuple=JSON.stringify([h.id,h.time,h.selected,h.ok]),n=count.get(tuple)||0;count.set(tuple,n+1);let id=h.attemptId||await legacyAttemptId(h,n);if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw Error('Invalid attempt ID');out.push({...h,attemptId:id})}return out}
 function mergeHistory(a,b){let m=new Map();for(const h of [...a,...b]){let old=m.get(h.attemptId);if(old&&JSON.stringify([old.id,old.selected,old.ok,old.time])!==JSON.stringify([h.id,h.selected,h.ok,h.time]))throw Error('Answer history conflict. Your local history has been retained.');m.set(h.attemptId,h)}return [...m.values()].sort((a,b)=>a.time-b.time||a.attemptId.localeCompare(b.attemptId))}
@@ -279,37 +364,66 @@ async function cloudSyncClick(refresh=true){
  const uid=cloudUser.id,accountKey=key;
  try{
  let auth=await cloudClient.auth.getUser();if(auth.error||auth.data.user?.id!==uid)throw Error('Account verification failed. Sign in again before syncing.');
- let remoteQ=(await cloudRead('questions','id,kind,topic,question,options,correct,explanations,memory,example,created_at','id')).map(q=>({...qData(q),created_at:q.created_at}));
+ let remoteQ=(await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion);
  let remoteA=(await cloudRead('attempts','id,question_id,selected,is_correct,answered_at','id')).map(h=>({id:h.question_id,selected:h.selected,ok:h.is_correct,time:Date.parse(h.answered_at),attemptId:h.id}));
  let remoteR=await cloudRead('review_schedule','question_id,stage,next_review','question_id');
  let remoteL=await cloudRead('question_links','original_id,practice_id','original_id','practice_id');
- let history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(remoteA));let questions=mergeQuestions(db.questions,remoteQ);
- // No remote writes until identity, IDs and merged history have been checked.
- let qIds=new Set(questions.map(q=>q.id));if(history.some(h=>!qIds.has(h.id)))throw Error('A historical answer refers to a missing question. Restore its question first.');
+ let history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(remoteA));
+ history=mergeHistory(await normalizeHistory(db.history),history);
  if(key!==accountKey||cloudUser.id!==uid)throw Error('Account changed');
- let currentLocalHistory=await normalizeHistory(db.history);db.questions=mergeQuestions(db.questions,questions);db.history=mergeHistory(currentLocalHistory,history);
+ let plan=planQuestionSync(db.questions,remoteQ,db.questionSyncBase);
+ applyQuestionPlan(plan);db.history=mergeHistory(db.history.filter(h=>h.attemptId),history);
  db.links=mergeLinks(db.questions,db.links,remoteL);
  let reviews={...Object.fromEntries(remoteR.map(x=>[x.question_id,{stage:x.stage,due:Date.parse(x.next_review)}])),...db.review};
  db.review=rebuildReview(db.history,reviews);persistCloudLocal();
- let rq=new Set(remoteQ.map(q=>q.id)),ra=new Set(remoteA.map(h=>h.attemptId));
- let currentHistory=[...db.history],currentQuestions=[...db.questions],currentReview={...db.review};
- const newRows=currentQuestions.filter(q=>!rq.has(q.id)).map(q=>({...qData(q),user_id:uid}));
- await cloudWrite('questions',newRows,'user_id,id');
- if(newRows.length){
-   const dates=new Map((await cloudRead('questions','id,created_at','id')).map(q=>[q.id,q.created_at]));
-   db.questions=db.questions.map(q=>dates.has(q.id)?{...q,created_at:dates.get(q.id)}:q);
-   persistCloudLocal();
+ const confirmed=new Map(remoteQ.map(q=>[q.id,q])),base=new Map(Object.entries(plan.base)),problems=[];
+ function accept(row){confirmed.set(row.id,row);base.set(row.id,qData(row))}
+ // A bad question must not prevent other questions or historical answers
+ // from reaching the cloud. Try batches first, isolate failures per row.
+ for(let i=0;i<plan.inserts.length;i+=100){
+  const batch=plan.inserts.slice(i,i+100);
+  try{for(const row of await insertCloudQuestions(uid,batch))accept(row)}
+  catch(e){
+   for(const q of batch)try{for(const row of await insertCloudQuestions(uid,[q]))accept(row)}
+   catch(e){problems.push('Question insert failed: '+q.id)}
+  }
  }
+ for(const change of plan.updates){
+  try{accept(await updateCloudQuestion(uid,change.local,change.remote))}
+  catch(e){problems.push('Question update pending: '+change.local.id)}
+ }
+ // Ignored duplicate inserts and compare-and-swap misses need a fresh cloud
+ // snapshot before we decide whether either version can safely be used.
+ if(plan.inserts.some(q=>!confirmed.has(q.id))||problems.length){
+  try{for(const row of (await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion))confirmed.set(row.id,row)}
+  catch(e){problems.push('Question verification pending')}
+ }
+ plan=planQuestionSync(db.questions,[...confirmed.values()],Object.fromEntries(base));
+ applyQuestionPlan(plan);
+ // Re-read answers after the question writes: answers made while awaiting
+ // network requests remain local and are included rather than overwritten.
+ const normalized=await normalizeHistory(db.history);db.history=mergeHistory(db.history.filter(h=>h.attemptId),mergeHistory(normalized,history));
+ db.review=rebuildReview(db.history,db.review);
+ db.links=mergeLinks(db.questions,db.links,remoteL);persistCloudLocal();
+ const qIds=new Set(confirmed.keys()),ra=new Set(remoteA.map(h=>h.attemptId));
+ const currentHistory=[...db.history],currentQuestions=[...db.questions],currentReview={...db.review};
+ if(currentHistory.some(h=>!qIds.has(h.id)))problems.push('Some answers await their question upload');
+ // Upload independent attempts before links and review metadata.
+ await cloudWrite('attempts',currentHistory.filter(h=>qIds.has(h.id)&&!ra.has(h.attemptId)).map(h=>({user_id:uid,id:h.attemptId,question_id:h.id,selected:h.selected,is_correct:h.ok,answered_at:new Date(h.time).toISOString()})),'user_id,id');
  let links=mergeLinks(currentQuestions,db.links,Object.entries(linksByCourseId).flatMap(([original_id,ids])=>ids.map(practice_id=>({original_id,practice_id}))));
  let remoteLinkKeys=new Set(remoteL.map(l=>JSON.stringify([l.original_id,l.practice_id])));
- await cloudWrite('question_links',links.filter(l=>!remoteLinkKeys.has(JSON.stringify([l.original_id,l.practice_id]))).map(l=>({...l,user_id:uid})),'user_id,original_id,practice_id');
- await cloudWrite('attempts',currentHistory.filter(h=>!ra.has(h.attemptId)).map(h=>({user_id:uid,id:h.attemptId,question_id:h.id,selected:h.selected,is_correct:h.ok,answered_at:new Date(h.time).toISOString()})),'user_id,id');
+ await cloudWrite('question_links',links.filter(l=>qIds.has(l.original_id)&&qIds.has(l.practice_id)&&!remoteLinkKeys.has(JSON.stringify([l.original_id,l.practice_id]))).map(l=>({...l,user_id:uid})),'user_id,original_id,practice_id');
  let byR=new Map(remoteR.map(r=>[r.question_id,r]));
  await cloudWrite('review_schedule',Object.entries(currentReview).filter(([id,r])=>qIds.has(id)&&Number.isFinite(r.due)&&(!byR.has(id)||byR.get(id).stage!==r.stage||Date.parse(byR.get(id).next_review)!==r.due)).map(([id,r])=>({user_id:uid,question_id:id,stage:r.stage,next_review:new Date(r.due).toISOString()})),'user_id,question_id',false);
- cloudSet('Synced');
+ const messages=[];
+ if(plan.conflicts.length)messages.push(plan.conflicts.length+' question conflict(s) — open Cloud account');
+ if(plan.blocked.length)messages.push(plan.blocked.length+' duplicate question ID(s) need attention');
+ if(plan.inserts.length||plan.updates.length||problems.length||cloudAgain)messages.push('changes pending');
+ cloudSet(messages.length?'Sync pending: '+messages.join('; '):'Synced');
+ renderQuestionConflicts();
  if(refresh&&!session){if(page==='Home')home();else if(page==='Cloud')cloudPage();else if(page==='Mistakes')mistakes();else if(page==='Bank')bank()}
  if(!session&&page==='New')newQuestions();
- }catch(e){cloudSet('Sync pending: '+(e.message||'Connection failed'));if(refresh)alert(cloudStatus)}
+ }catch(e){cloudSet('Sync pending: '+(e.message||'Connection failed'));renderQuestionConflicts();if(refresh)alert(cloudStatus)}
  finally{cloudBusy=false;if(cloudAgain){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSyncClick(false),1500)}}
 }
 async function cloudLogout(){
