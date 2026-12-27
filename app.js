@@ -1,15 +1,16 @@
 
-const APP_VERSION='4.2.5';
+const APP_VERSION='4.2.6';
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',book:'<path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',backup:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chart:'<path d="M4 20V4M4 20h16M8 16l4-6 4 3 4-7"/>'};const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]||''}</svg>`;
-function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(q=>latest(q.id)?.ok===false).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Unfinished exam answers are discarded.':'Leave this session? Completed answers are saved.'))return;session=null;({Home:home,Mistakes:mistakes,Bank:bank,New:newQuestions,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Unfinished exam answers are discarded.':'Leave this session? Completed answers are saved.'))return;session=null;({Home:home,Mistakes:mistakes,Bank:bank,New:newQuestions,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
 function courseQuestions(){return db.questions.filter(q=>q.kind==='Original')}
-function pendingCourse(){return courseQuestions().filter(q=>latest(q.id)?.ok===false)}
+function needsMistakeReview(q){return (db.review[q.id]?.stage??0)<3&&db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))}
+function pendingCourse(){return courseQuestions().filter(needsMistakeReview)}
 function courseStats(){let ids=new Set(courseQuestions().map(q=>q.id)),h=db.history.filter(x=>ids.has(x.id));return {total:ids.size,answered:courseQuestions().filter(q=>latest(q.id)).length,attempts:h.length,correct:h.filter(x=>x.ok).length,wrong:pendingCourse().length}}
 const linksByCourseId={'1':['46'],'2':['47','45'],'3':['33','28'],'4':['35','48'],'5':['48','35'],'6':['29','30'],'7':['27','33'],'8':['34'],'9':['49','44'],'10':['45','47'],'11':['50','39'],'12':['49','44'],'13':['42','51'],'14':['31','32'],'15':['35','48'],'16':['49','44','40'],'17':['45','47'],'18':['48','43'],'19':['27','28','33'],'20':['47','45'],'21':['36','52'],'22':['49','44'],'23':['36','52'],'24':['47','45'],'25':['49','44'],'26':['51','42']};
-function home(){setPage('Home');let s=courseStats(),saved=savedCourseSession();let dueCount=courseQuestions().filter(q=>latest(q.id)&&due(q)).length;$('view').innerHTML=`<section class="hero"><div><div class="eyebrow">YOUR OFFICIAL COURSE QUESTIONS</div><h1>Learn it.<br>Own it.</h1><p>Tap an answer to see the result and explanation immediately. Use Exam mode for a test without hints.</p><button class="primary" onclick="${s.total?'start(\'Practice\')':'go(\'Backup\')'}">${s.total?(saved?'Continue course test':'Start course test'):'Import course questions'} ${icon('arrow')}</button>${saved?`<p>Question ${saved.i+1} of ${saved.items.length} · ${saved.items.filter(it=>it.selected!==null).length} answered</p><button onclick="restartCourse()">Start new course test</button>`:''}</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none"><rect x="40" y="15" width="130" height="150" rx="22" transform="rotate(9 40 15)" fill="#bca9ff"/><rect x="25" y="20" width="130" height="150" rx="22" fill="#fff"/><path d="M48 52h75M48 69h45" stroke="#b8a9e4" stroke-width="7" stroke-linecap="round"/><rect x="48" y="89" width="85" height="25" rx="9" fill="#e7e0ff"/><path d="m60 101 6 6 11-13" stroke="#6846e9" stroke-width="4" stroke-linecap="round"/><rect x="48" y="124" width="85" height="25" rx="9" fill="#ddf6e9"/></svg></div></section>
+function home(){setPage('Home');let s=courseStats(),saved=savedCourseSession();let dueCount=courseQuestions().filter(q=>latest(q.id)&&due(q)).length;$('view').innerHTML=`<section class="hero"><div><div class="eyebrow">YOUR OFFICIAL COURSE QUESTIONS</div><h1>Learn it.<br>Own it.</h1><p>Tap an answer to see the result and explanation immediately. Use Exam mode for a test without hints.</p><button class="primary" onclick="${s.total?'start(\'Practice\')':'go(\'Backup\')'}">${s.total?(saved?'Continue course test':'Start course test'):'Import course questions'} ${icon('arrow')}</button>${saved?`<p>Question ${saved.i+1} of ${saved.items.length} · ${firstSessionItems(saved).filter(it=>it.selected!==null).length} / ${firstSessionItems(saved).length} first answers</p><button onclick="restartCourse()">Start new course test</button>`:''}</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 180" fill="none"><rect x="40" y="15" width="130" height="150" rx="22" transform="rotate(9 40 15)" fill="#bca9ff"/><rect x="25" y="20" width="130" height="150" rx="22" fill="#fff"/><path d="M48 52h75M48 69h45" stroke="#b8a9e4" stroke-width="7" stroke-linecap="round"/><rect x="48" y="89" width="85" height="25" rx="9" fill="#e7e0ff"/><path d="m60 101 6 6 11-13" stroke="#6846e9" stroke-width="4" stroke-linecap="round"/><rect x="48" y="124" width="85" height="25" rx="9" fill="#ddf6e9"/></svg></div></section>
 ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet</h3><p>Import your personal course JSON once on this device to unlock the mandatory test. Your original course stays private.</p><button class="primary wide" onclick="go('Backup')">Import original questions</button></div>`:''}
 <div class="stats">${[['book','Course questions',s.total],['target','Course accuracy',s.attempts?Math.round(100*s.correct/s.attempts)+'%':'—'],['check','Covered',s.answered+'/'+s.total]].map(([i,a,b])=>`<div class="stat"><div class="stat-icon">${icon(i)}</div><strong>${b}</strong><small>${a}</small></div>`).join('')}</div>
 <div class="panel">
@@ -17,12 +18,12 @@ ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet
 <p class="muted">Find recently added questions and unanswered course questions.</p>
 <button onclick="go('New')">Open New Questions ${icon('arrow')}</button>
 </div>
-<div class="sectionhead"><h2>Learn from mistakes</h2><small>${s.wrong} to fix</small></div><div class="modegrid">
-<button class="mode" onclick="go('Mistakes')"><span class="tileicon">${icon('retry')}</span><span><strong>My mistakes</strong><small>${s.wrong} original questions to fix</small></span><span class="arrow">${icon('arrow')}</span></button>
+<div class="sectionhead"><h2>Learn from mistakes</h2><small>${db.questions.filter(needsMistakeReview).length} to fix</small></div><div class="modegrid">
+<button class="mode" onclick="go('Mistakes')"><span class="tileicon">${icon('retry')}</span><span><strong>My mistakes</strong><small>${db.questions.filter(needsMistakeReview).length} questions to master</small></span><span class="arrow">${icon('arrow')}</span></button>
 <button class="mode" onclick="start('Due')"><span class="tileicon">${icon('clock')}</span><span><strong>Daily review</strong><small>${dueCount} course questions due</small></span><span class="arrow">${icon('arrow')}</span></button>
 <button class="mode" onclick="start('Exam')"><span class="tileicon">${icon('exam')}</span><span><strong>Exam mode</strong><small>No hints · explanations after the exam</small></span><span class="arrow">${icon('arrow')}</span></button></div>
 <details class="panel filters"><summary>Answer settings ${icon('down')}</summary><label><input type="checkbox" id="mix" checked> Shuffle answer choices</label><p class="muted">Start course test shows explanations after every answer. Exam mode shows them at the end. Both use all original questions; extra questions never count toward your course score.</p></details>
-<div class="sectionhead"><h2>Course progress</h2><small>By topic</small></div><div class="panel">${[...new Set(courseQuestions().map(q=>q.topic))].sort().map(t=>{let qs=courseQuestions().filter(q=>q.topic===t),done=qs.filter(q=>latest(q.id)?.ok===true).length,pct=Math.round(100*done/qs.length);return `<div class="topicrow"><div>${esc(t)}<span class="sub">${done} / ${qs.length} currently correct</span></div><div class="track"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join('')||'<p class="muted">Import your course to get started.</p>'}</div>
+<div class="panel"><h2>Review settings</h2><label>Optional exam date <input type="date" id="review-exam-date" value="${esc(db.examDate||'')}"></label><div class="row"><button onclick="setExamDate($('review-exam-date').value)">Save exam date</button><button onclick="setExamDate('')">Clear</button></div><p class="muted">Study days start at 4:00 AM. Exam date is stored on this device. Reviews beyond the exam are distributed before it.</p></div><div class="sectionhead"><h2>Course progress</h2><small>By topic</small></div><div class="panel">${[...new Set(courseQuestions().map(q=>q.topic))].sort().map(t=>{let qs=courseQuestions().filter(q=>q.topic===t),done=qs.filter(q=>latest(q.id)?.ok===true).length,pct=Math.round(100*done/qs.length);return `<div class="topicrow"><div>${esc(t)}<span class="sub">${done} / ${qs.length} currently correct</span></div><div class="track"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join('')||'<p class="muted">Import your course to get started.</p>'}</div>
 <div class="note">${cloudUser?'Cloud account connected. Sync status: '+esc(cloudStatus):'Progress is local until you sign in.'}</div>`}
 // Course checkpoints belong to the current local account (or guest) only.
 function savedCourseSession(){
@@ -31,7 +32,7 @@ function savedCourseSession(){
  const ids=new Set(courseQuestions().map(q=>q.id)),seen=new Set();
  for(let i=0;i<s.items.length;i++){
   const it=s.items[i],q=it?.q;
-  if(!valid(q)||q.kind!=='Original'||!ids.has(q.id)||seen.has(q.id)||!Array.isArray(it.order)||it.order.length!==q.options.length||new Set(it.order).size!==q.options.length||it.order.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))return null;
+  if(!valid(q)||q.kind!=='Original'||!ids.has(q.id)||((it.repeat===true)!==seen.has(q.id))||!Array.isArray(it.order)||it.order.length!==q.options.length||new Set(it.order).size!==q.options.length||it.order.some(x=>!Number.isInteger(x)||x<0||x>=q.options.length))return null;
   seen.add(q.id);
   const answered=i<s.i||(i===s.i&&s.locked);
   if(answered?(!Number.isInteger(it.selected)||it.selected<0||it.selected>=q.options.length):it.selected!==null)return null;
@@ -55,29 +56,50 @@ function restartCourse(){
  if(savedCourseSession()&&!confirm('Start a new course test from question 1? Your previous answers and review history will remain saved.'))return;
  runSession(courseQuestions(),'Practice');
 }
+function firstSessionItems(s){return s.items.filter(it=>it.repeat!==true)}
 function isPracticeCardSession(s){return s?.items.length>0&&s.items.every(it=>it.q.kind==='Practice')}
 function runSession(list,mode){
  // Only the explicitly selected Library card may be a supplementary question.
  // Course, Exam, Mistakes and Daily review keep their original-only scope.
- list=list.filter(q=>q.kind==='Original'||(mode==='Study Question'&&q.kind==='Practice'));
+ list=list.filter(q=>q.kind==='Original'||(['Study Question','Practice mistakes'].includes(mode)&&q.kind==='Practice'));
  if(!list.length){alert('No questions available for this session. Import the course or complete a test first.');return}
  let mix=$('mix')?.checked??true;
  session={mode,i:0,items:list.map(q=>({q,order:mix?shuffle(q.options.map((_,i)=>i)):q.options.map((_,i)=>i),selected:null})),locked:false,recorded:false};
- saveCourseCheckpoint();setPage(mode==='Mistakes'?'Mistakes':'Home');render();window.scrollTo(0,0)
+ saveCourseCheckpoint();setPage(['Mistakes','Practice mistakes'].includes(mode)?'Mistakes':'Home');render();window.scrollTo(0,0)
 }
 function dailyReviewQuestions(){
  const date=q=>Number.isFinite(db.review[q.id]?.due)?db.review[q.id].due:Infinity;
  return courseQuestions().filter(q=>latest(q.id)&&due(q)).sort((a,b)=>date(a)-date(b)||a.id.localeCompare(b.id));
 }
-function start(mode){if(mode==='Practice'&&resumeCourse())return;let qs=courseQuestions();if(mode==='Mistakes')qs=pendingCourse();if(mode==='Due')qs=dailyReviewQuestions();if(mode==='Negative')qs=qs.filter(q=>/\b(EXCEPT|NOT|FALSE)\b/i.test(q.question));if(!qs.length&&['Exam','Practice'].includes(mode)){backup();return}runSession(qs,mode)}
-function mistakes(){setPage('Mistakes');let qs=pendingCourse(),past=courseQuestions().filter(q=>db.history.some(h=>h.id===q.id&&!h.ok)&&latest(q.id)?.ok===true);$('view').innerHTML=`<div class="panel"><div class="eyebrow">PERSONAL ERROR BANK</div><h2>My mistakes</h2><p>${qs.length} unresolved course questions. Review the explanation or retake them. Corrected mistakes stay in your history.</p><div class="row"><button class="primary" ${qs.length?'':'disabled'} onclick="start('Mistakes')">Retake mistakes</button></div></div><div class="panel resultlist"><h2>Needs review</h2>${qs.map(q=>reviewItem(q,latest(q.id)?.selected)).join('')||'<p class="muted">No unresolved course mistakes.</p>'}</div>${past.length?`<div class="panel resultlist"><h2>Corrected mistakes · ${past.length}</h2>${past.map(q=>reviewItem(q,db.history.filter(h=>h.id===q.id&&!h.ok).at(-1)?.selected)).join('')}</div>`:''}`;window.scrollTo(0,0)}
-function reviewItem(q,selected){return `<details class="review-item"><summary>${esc(q.question)} <span class="muted">· Explanation</span></summary><p class="muted">Your answer: ${esc(q.options[selected]??'Not recorded')}</p><p><b>Correct: ${esc(q.options[q.correct])}</b></p>${explanation(q)}</details>`}
-function retryWrong(){let qs=session?.items.filter(it=>it.selected!==it.q.correct).map(it=>it.q)||[];runSession(qs,isPracticeCardSession(session)?'Study Question':'Mistakes')}
+function start(mode){if(mode==='Practice'&&resumeCourse())return;let qs=courseQuestions();if(mode==='Mistakes')qs=pendingCourse();if(mode==='Practice mistakes')qs=db.questions.filter(q=>q.kind==='Practice'&&needsMistakeReview(q));if(mode==='Due')qs=dailyReviewQuestions();if(mode==='Negative')qs=qs.filter(q=>/\b(EXCEPT|NOT|FALSE)\b/i.test(q.question));if(!qs.length&&['Exam','Practice'].includes(mode)){backup();return}runSession(qs,mode)}
+function reviewLevel(q){const stage=db.review[q.id]?.stage??0;return 'Level '+stage+'/3'+(stage===3?' · Learned':'')}
+function reviewDueLabel(q){const time=db.review[q.id]?.due;if(!Number.isFinite(time))return 'Not scheduled';return (time<=Date.now()?'Due · ':'Next review · ')+new Date(time).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}
+function mistakes(){setPage('Mistakes');let qs=db.questions.filter(needsMistakeReview),past=db.questions.filter(q=>db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))&&!needsMistakeReview(q));const original=qs.filter(q=>q.kind==='Original'),practice=qs.filter(q=>q.kind==='Practice');const lastMiss=q=>db.history.filter(h=>h.id===q.id&&(!h.ok||h.guessed===true)).at(-1)?.selected;$('view').innerHTML=`<div class="panel"><div class="eyebrow">PERSONAL ERROR BANK</div><h2>My mistakes</h2><p>${qs.length} questions missed or guessed, not yet at level 3. They remain here until learned.</p><div class="row"><button class="primary" ${original.length?'':'disabled'} onclick="start('Mistakes')">Retake course mistakes (${original.length})</button><button ${practice.length?'':'disabled'} onclick="start('Practice mistakes')">Retake practice mistakes (${practice.length})</button></div></div><div class="panel resultlist"><h2>Needs review</h2>${qs.map(q=>reviewItem(q,lastMiss(q))).join('')||'<p class="muted">No unresolved mistakes.</p>'}</div>${past.length?`<div class="panel resultlist"><h2>Learned mistakes · ${past.length}</h2>${past.map(q=>reviewItem(q,lastMiss(q))).join('')}</div>`:''}`;window.scrollTo(0,0)}
+function reviewItem(q,selected){return `<details class="review-item"><summary>${esc(q.question)} <span class="muted">· ${esc(q.kind)} · ${esc(reviewLevel(q))}</span></summary><p class="muted">Your answer: ${esc(q.options[selected]??'Not recorded')}</p><p><b>Correct: ${esc(q.options[q.correct])}</b></p>${explanation(q)}</details>`}
+function retryWrong(){let qs=session?firstSessionItems(session).filter(it=>it.selected!==it.q.correct||it.guessed===true).map(it=>it.q):[];runSession(qs,isPracticeCardSession(session)?'Practice mistakes':'Mistakes')}
 function newAttemptId(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();let b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;let s=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return [s.slice(0,8),s.slice(8,12),s.slice(12,16),s.slice(16,20),s.slice(20)].join('-')}
-function record(q,selected){let ok=selected===q.correct;db.history.push({id:q.id,ok,selected,time:Date.now(),attemptId:newAttemptId()});let r=db.review[q.id]||{stage:0};let stage=ok?Math.min(r.stage+1,3):0;let days=ok?[1,1,3,7][stage]:1;db.review[q.id]={stage,due:Date.now()+days*86400000};rememberCourseSession();return save()}
+function record(q,selected,attemptId=newAttemptId()){db.history.push({id:q.id,ok:selected===q.correct,selected,time:Date.now(),attemptId});db.review=rebuildReview(db.history,db.review,db.examDate);rememberCourseSession();return save()}
+function queueRetry(s,it){
+ if(s.mode==='Exam'||it.retryQueued)return;
+ // Six to eight intervening items when available; short sessions retry at the end.
+ // Seven is within the requested 6–8 range; a fixed gap also prevents
+ // a later mistake from pushing an earlier retry beyond its window.
+ const index=Math.min(s.items.length,s.i+8);
+ s.items.splice(index,0,{q:it.q,order:shuffle(it.order),selected:null,repeat:true});it.retryQueued=true;
+}
+function guessCurrent(){
+ const s=session,it=s?.items[s.i];
+ if(!s||s.mode==='Exam'||!s.locked||!it||it.selected!==it.q.correct||it.guessed||!it.attemptId)return;
+ const h=db.history.find(h=>h.attemptId===it.attemptId&&h.id===it.q.id&&h.ok);
+ if(!h){alert('Answer not found. Sync or restore your backup first.');return}
+ h.guessed=true;it.guessed=true;queueRetry(s,it);
+ db.review=rebuildReview(db.history,db.review,db.examDate);rememberCourseSession();
+ if(!save())s.feedbackSaveError=true;
+ render();
+}
 function explanation(q){return `<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
-function render(){let s=session;if(s.i>=s.items.length){finish();return}let it=s.items[s.i],q=it.q,exam=s.mode==='Exam';$('view').innerHTML=`<div class="quiz"><div class="quiztop"><button aria-label="Leave session" onclick="go('Home')">×</button><progress max="${s.items.length}" value="${s.i+(s.locked?1:0)}"></progress><small>${s.i+1} / ${s.items.length}</small></div><div class="panel"><div class="chips"><span class="chip">${esc(s.mode==='Practice'?'Course test · '+APP_VERSION:s.mode)}</span><span class="chip neutral">${esc(q.topic)}</span><span class="chip neutral">${esc(q.kind)}</span></div><h2 class="question">${esc(q.question)}</h2>${!exam&&!s.locked?'<p class="muted">Tap an answer for immediate feedback.</p>':''}<div class="options">${it.order.map((i,j)=>`<button class="option ${it.selected===i?'selected':''} ${s.locked?(i===q.correct?'good':it.selected===i?'bad':''):''}" ${s.locked?'disabled':''} aria-pressed="${it.selected===i}" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+j)}</span><span>${esc(q.options[i])}</span></button>`).join('')}</div>${s.locked?`<div id="answer-feedback" class="verdict ${it.selected===q.correct?'':'wrong'}">${icon(it.selected===q.correct?'check':'x')}<div><b>${it.selected===q.correct?'Nice work!':'Not quite.'}</b><small>${'Correct answer: '+esc(q.options[q.correct])}</small></div></div>${s.feedbackSaveError?'<p role="alert">This answer could not be saved. Export a backup and report this issue.</p>':''}${explanation(q)}<button class="primary wide" onclick="next()">Continue ${icon('arrow')}</button>`:`<button class="primary wide" ${it.selected===null?'disabled':''} onclick="submit()">${exam?(s.i===s.items.length-1?'Finish exam':'Next question'):'Check answer'}</button>`}</div></div>`}function choose(i){let s=session;if(!s||s.locked||s.i>=s.items.length)return;let it=s.items[s.i];if(!Number.isInteger(i)||i<0||i>=it.q.options.length)return;it.selected=i;if(s.mode==='Exam')render();else submit()}function submit(){let s=session,it=s.items[s.i];if(it.selected===null||s.locked)return;if(s.mode==='Exam'){next();return}s.locked=true;try{if(!record(it.q,it.selected))s.feedbackSaveError=true}catch(e){s.feedbackSaveError=true;console.error('Answer could not be recorded',e)}render();$('answer-feedback')?.scrollIntoView?.({block:'start',behavior:'auto'})}function next(){session.i++;session.locked=false;session.feedbackSaveError=false;saveCourseCheckpoint();render();window.scrollTo(0,0)}function finish(){let s=session;if(s.mode==='Exam'&&!s.recorded){s.items.forEach(it=>record(it.q,it.selected));s.recorded=true}let wrong=s.items.filter(it=>it.selected!==it.q.correct),good=s.items.length-wrong.length,pct=Math.round(100*good/s.items.length);$('view').innerHTML=`<div class="quiz"><div class="panel finish"><div class="eyebrow">${isPracticeCardSession(s)?'PRACTICE RESULTS':'COURSE RESULTS'}</div>${isPracticeCardSession(s)?'<p class="muted">Practice only · not counted in your course score.</p>':''}<h2>${pct>=80?'Session complete.':'Review and try again.'}</h2><div class="score-ring" style="--score:${pct}"><div>${pct}%<small>accuracy</small></div></div><p>${good} correct · ${wrong.length} incorrect · ${s.items.length} total</p>${wrong.length?`<button class="primary wide" onclick="retryWrong()">Retake ${wrong.length} missed questions</button>`:''}<p><button class="wide" onclick="retry()">Repeat full session</button></p><p><button class="wide" onclick="session=null;home();window.scrollTo(0,0)">Back to study</button></p></div>${wrong.length?`<div class="panel resultlist"><h2>What went wrong</h2><p class="muted">Open a missed question to see why every answer is right or wrong, an example and a memory rule.</p>${wrong.map(it=>reviewItem(it.q,it.selected)).join('')}</div>`:''}<div class="panel resultlist"><h2>Correct answers · ${good}</h2>${s.items.filter(it=>it.selected===it.q.correct).map(it=>reviewItem(it.q,it.selected)).join('')||'<p class="muted">None this time.</p>'}</div></div>`;window.scrollTo(0,0)}
-function retry(){let s=session;session={mode:s.mode,i:0,locked:false,recorded:false,items:shuffle(s.items).map(it=>({q:it.q,order:shuffle(it.order),selected:null}))};saveCourseCheckpoint();render();window.scrollTo(0,0)}
+function render(){let s=session;if(s.i>=s.items.length){finish();return}let it=s.items[s.i],q=it.q,exam=s.mode==='Exam';$('view').innerHTML=`<div class="quiz"><div class="quiztop"><button aria-label="Leave session" onclick="go('Home')">×</button><progress max="${s.items.length}" value="${s.i+(s.locked?1:0)}"></progress><small>${s.i+1} / ${s.items.length}</small></div><div class="panel"><div class="chips"><span class="chip">${esc(s.mode==='Practice'?'Course test · '+APP_VERSION:s.mode)}</span><span class="chip neutral">${esc(q.topic)}</span><span class="chip neutral">${esc(q.kind)}</span>${!exam?`<span class="chip neutral">${esc(reviewLevel(q))}</span>${it.repeat?'<span class="chip neutral">Retry</span>':''}`:''}</div><h2 class="question">${esc(q.question)}</h2>${!exam&&!s.locked?'<p class="muted">Tap an answer for immediate feedback.</p>':''}<div class="options">${it.order.map((i,j)=>`<button class="option ${it.selected===i?'selected':''} ${s.locked?(i===q.correct?'good':it.selected===i?'bad':''):''}" ${s.locked?'disabled':''} aria-pressed="${it.selected===i}" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+j)}</span><span>${esc(q.options[i])}</span></button>`).join('')}</div>${s.locked?`<div id="answer-feedback" class="verdict ${it.selected===q.correct?'':'wrong'}">${icon(it.selected===q.correct?'check':'x')}<div><b>${it.guessed?'Marked as guessed':it.selected===q.correct?'Nice work!':'Not quite.'}</b><small>${'Correct answer: '+esc(q.options[q.correct])}</small></div></div>${s.feedbackSaveError?'<p role="alert">This answer could not be saved. Export a backup and report this issue.</p>':''}${explanation(q)}<p class="muted">${esc(reviewDueLabel(q))}</p>${it.selected===q.correct&&it.attemptId&&!it.guessed?'<p><button class="wide" onclick="guessCurrent()">I guessed</button></p>':''}${it.guessed?'<p class="muted">Level reset to 0. This question will return for another attempt.</p>':''}<button class="primary wide" onclick="next()">Continue ${icon('arrow')}</button>`:`<button class="primary wide" ${it.selected===null?'disabled':''} onclick="submit()">${exam?(s.i===s.items.length-1?'Finish exam':'Next question'):'Check answer'}</button>`}</div></div>`}function choose(i){let s=session;if(!s||s.locked||s.i>=s.items.length)return;let it=s.items[s.i];if(!Number.isInteger(i)||i<0||i>=it.q.options.length)return;it.selected=i;if(s.mode==='Exam')render();else submit()}function submit(){let s=session,it=s.items[s.i];if(it.selected===null||s.locked)return;if(s.mode==='Exam'){next();return}s.locked=true;it.attemptId=newAttemptId();if(it.selected!==it.q.correct)queueRetry(s,it);try{if(!record(it.q,it.selected,it.attemptId))s.feedbackSaveError=true}catch(e){s.feedbackSaveError=true;console.error('Answer could not be recorded',e)}render();$('answer-feedback')?.scrollIntoView?.({block:'start',behavior:'auto'})}function next(){session.i++;session.locked=false;session.feedbackSaveError=false;saveCourseCheckpoint();render();window.scrollTo(0,0)}function finish(){let s=session;if(s.mode==='Exam'&&!s.recorded){s.items.forEach(it=>record(it.q,it.selected));s.recorded=true}let first=firstSessionItems(s),wrong=first.filter(it=>it.selected!==it.q.correct),guessed=first.filter(it=>it.guessed===true),good=first.length-wrong.length,pct=Math.round(100*good/first.length);$('view').innerHTML=`<div class="quiz"><div class="panel finish"><div class="eyebrow">${isPracticeCardSession(s)?'PRACTICE RESULTS':'COURSE RESULTS'}</div>${isPracticeCardSession(s)?'<p class="muted">Practice only · not counted in your course score.</p>':''}<h2>${pct>=80?'Session complete.':'Review and try again.'}</h2><div class="score-ring" style="--score:${pct}"><div>${pct}%<small>accuracy</small></div></div><p>${good} correct · ${wrong.length} incorrect · ${first.length} first answers</p>${s.mode!=='Exam'?`<p class="muted">${guessed.length} guessed · ${s.items.length-first.length} retries (not counted in score)</p>`:''}${wrong.length||guessed.length?`<button class="primary wide" onclick="retryWrong()">Retake ${wrong.length+guessed.length} missed or guessed questions</button>`:''}<p><button class="wide" onclick="retry()">Repeat full session</button></p><p><button class="wide" onclick="session=null;home();window.scrollTo(0,0)">Back to study</button></p></div>${wrong.length?`<div class="panel resultlist"><h2>What went wrong</h2><p class="muted">Open a missed question to see why every answer is right or wrong, an example and a memory rule.</p>${wrong.map(it=>reviewItem(it.q,it.selected)).join('')}</div>`:''}<div class="panel resultlist"><h2>Correct answers · ${good}</h2>${first.filter(it=>it.selected===it.q.correct).map(it=>reviewItem(it.q,it.selected)).join('')||'<p class="muted">None this time.</p>'}</div></div>`;window.scrollTo(0,0)}
+function retry(){let s=session;session={mode:s.mode,i:0,locked:false,recorded:false,items:shuffle(firstSessionItems(s)).map(it=>({q:it.q,order:shuffle(it.order),selected:null}))};saveCourseCheckpoint();render();window.scrollTo(0,0)}
 const NEW_QUESTION_WINDOW_MS = 14 * 86400000;
 
 function recentQuestions() {
@@ -148,8 +170,8 @@ function questionCard(q, showDate = false) {
   const practice = topicPractice(q);
   const date = showDate ? ' · ' + esc(new Date(q.created_at).toLocaleDateString()) : '';
   return `<details class="bankitem"><summary><span class="summarytext">${esc(q.question)}
-    <small>${esc(q.topic)} · ${esc(q.kind)}${date}</small></span>${icon('down')}</summary>
-    <div class="inside">${explanation(q)}
+    <small>${esc(q.topic)} · ${esc(q.kind)} · ${esc(reviewLevel(q))}${date}</small></span>${icon('down')}</summary>
+    <div class="inside"><p class="muted">${esc(reviewDueLabel(q))}</p>${explanation(q)}
       <button onclick="studyQuestion(${id})">Study Question</button>
       <button onclick="practiceTopic(${id})" ${practice.length ? '' : 'disabled'}>Practice This Topic</button>
       ${showDate || page !== 'Bank' || q.kind !== 'Original' ? '' : `<button onclick="edit(${id})">Edit question</button>`}
@@ -317,15 +339,63 @@ async function insertCloudQuestions(uid,questions){
 
 async function legacyAttemptId(h,n){let bytes=new TextEncoder().encode(JSON.stringify([h.id,h.time,h.selected,h.ok,n]));let digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));digest[6]=(digest[6]&15)|80;digest[8]=(digest[8]&63)|128;let hex=Array.from(digest.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20,32)].join('-')}
 async function normalizeHistory(hs){let count=new Map(),out=[];for(let h of hs){if(typeof h.id!=='string'||!Number.isInteger(h.selected)||h.selected<0||typeof h.ok!=='boolean'||!Number.isFinite(h.time))throw Error('Invalid historical answer. Export your backup before changing it.');let tuple=JSON.stringify([h.id,h.time,h.selected,h.ok]),n=count.get(tuple)||0;count.set(tuple,n+1);let id=h.attemptId||await legacyAttemptId(h,n);if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw Error('Invalid attempt ID');out.push({...h,attemptId:id})}return out}
-function mergeHistory(a,b){let m=new Map();for(const h of [...a,...b]){let old=m.get(h.attemptId);if(old&&JSON.stringify([old.id,old.selected,old.ok,old.time])!==JSON.stringify([h.id,h.selected,h.ok,h.time]))throw Error('Answer history conflict. Your local history has been retained.');m.set(h.attemptId,h)}return [...m.values()].sort((a,b)=>a.time-b.time||a.attemptId.localeCompare(b.attemptId))}
-function rebuildReview(history,previous={}){let out={...previous},seen=new Set();for(let h of history){let stage=h.ok?Math.min((seen.has(h.id)?out[h.id].stage:0)+1,3):0;seen.add(h.id);out[h.id]={stage,due:h.time+(h.ok?[1,1,3,7][stage]:1)*86400000}}return out}
+function mergeHistory(a,b){
+ let m=new Map();
+ for(const h of [...a,...b]){
+  let old=m.get(h.attemptId);
+  if(old&&JSON.stringify([old.id,old.selected,old.ok,old.time])!==JSON.stringify([h.id,h.selected,h.ok,h.time]))throw Error('Answer history conflict. Your local history has been retained.');
+  // A stale NULL or false cloud copy must never clear a marked guess.
+  m.set(h.attemptId,{...old,...h,guessed:old?.guessed===true||h.guessed===true});
+ }
+ return [...m.values()].sort((a,b)=>a.time-b.time||a.attemptId.localeCompare(b.attemptId))
+}
+function studyDayStart(time){
+ const d=new Date(time);
+ if(d.getHours()<4)d.setDate(d.getDate()-1);
+ d.setHours(4,0,0,0);return d.getTime()
+}
+function addStudyDays(day,n){const d=new Date(day);d.setDate(d.getDate()+n);d.setHours(4,0,0,0);return d.getTime()}
+function advanceReview(previous,h,firstOfDay){
+ const day=studyDayStart(h.time);
+ if(!h.ok||h.guessed===true)return {stage:0,due:addStudyDays(day,1)};
+ if(!firstOfDay&&previous)return previous;
+ const stage=Math.min((previous?.stage??0)+1,3);
+ return {stage,due:addStudyDays(day,[1,3,7,14][stage])}
+}
+function examDay(date){
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
+ const [y,m,d]=date.split('-').map(Number),local=new Date(y,m-1,d,4,0,0,0);
+ return local.getFullYear()===y&&local.getMonth()===m-1&&local.getDate()===d?local.getTime():NaN
+}
+function spreadExamReviews(out,date,now=Date.now()){
+ const exam=examDay(date),today=studyDayStart(now);
+ if(!Number.isFinite(exam)||exam<=today)return out;
+ const days=[];
+ for(let d=Math.max(today,addStudyDays(exam,-7));d<exam;d=addStudyDays(d,1))days.push(d);
+ if(!days.length)return out;
+ const eligible=Object.entries(out).filter(([,r])=>r.due>exam).sort((a,b)=>a[1].due-b[1].due||a[0].localeCompare(b[0]));
+ eligible.forEach(([id,r],i)=>{const j=eligible.length===1?days.length-1:eligible.length>=days.length?Math.floor(i*days.length/eligible.length):Math.round(i*(days.length-1)/(eligible.length-1));out[id]={...r,due:days[j]}});
+ return out
+}
+function rebuildReview(history,previous={},examDate=null,now=Date.now()){
+ const out={...previous},lastDay=new Map(),ordered=[...history].sort((a,b)=>a.time-b.time||String(a.attemptId??'').localeCompare(String(b.attemptId??'')));
+ for(const h of ordered){
+  const day=studyDayStart(h.time),seen=lastDay.has(h.id),first=!seen||lastDay.get(h.id)!==day;
+  out[h.id]=advanceReview(seen?out[h.id]:null,h,first);lastDay.set(h.id,day)
+ }
+ return spreadExamReviews(out,examDate,now)
+}
+function setExamDate(value){
+ if(value&&!Number.isFinite(examDay(value))){alert('Enter a valid exam date.');return}
+ db.examDate=value||null;db.review=rebuildReview(db.history,db.review,db.examDate);save();home()
+}
 function persistCloudLocal(){localStorage.setItem(key,JSON.stringify(db))}
 function hasGuestData(g){return g.questions.some(q=>q.kind==='Original')||g.history.length>0||g.questions.some(q=>q.kind==='Practice'&&!/^\d+$/.test(q.id))}
 async function cloudActivate(u){
  if(!u?.id)throw Error('User identity not verified');
  const newKey=guestKey+'.account.'+u.id;
  const account=readLocal(newKey);
- cloudUser=u;key=newKey;db=account;session=null;cloudReady=true;cloudSet('Not synced yet');
+ cloudUser=u;key=newKey;db=account;db.review=rebuildReview(db.history,db.review,db.examDate);session=null;cloudReady=true;cloudSet('Not synced yet');
 }
 async function cloudMigrate(){
  if(!cloudUser||cloudBusy)return;
@@ -334,7 +404,7 @@ async function cloudMigrate(){
  cloudBusy=true;
  try{
  let questions=mergeQuestions(db.questions,g.questions),history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(g.history));
- let nextDb={...db,questions,history,links:mergeLinks(questions,db.links,g.links),review:rebuildReview(history,{...g.review,...db.review})};
+ let nextDb={...db,questions,history,links:mergeLinks(questions,db.links,g.links),review:rebuildReview(history,{...g.review,...db.review},db.examDate)};
  localStorage.setItem(key,JSON.stringify(nextDb));db=nextDb;
  // Retain a recovery copy under the account, never expose it in the signed-out guest view.
  localStorage.setItem(key+'.migration-backup',JSON.stringify(g));localStorage.removeItem(guestKey);
@@ -409,7 +479,7 @@ async function cloudSyncClick(refresh=true){
  try{
  let auth=await cloudClient.auth.getUser();if(auth.error||auth.data.user?.id!==uid)throw Error('Account verification failed. Sign in again before syncing.');
  let remoteQ=(await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion);
- let remoteA=(await cloudRead('attempts','id,question_id,selected,is_correct,answered_at','id')).map(h=>({id:h.question_id,selected:h.selected,ok:h.is_correct,time:Date.parse(h.answered_at),attemptId:h.id}));
+ let remoteA=(await cloudRead('attempts','id,question_id,selected,is_correct,answered_at,guessed','id')).map(h=>({id:h.question_id,selected:h.selected,ok:h.is_correct,time:Date.parse(h.answered_at),attemptId:h.id,guessed:h.guessed===true}));
  let remoteR=await cloudRead('review_schedule','question_id,stage,next_review','question_id');
  let remoteL=await cloudRead('question_links','original_id,practice_id','original_id','practice_id');
  let history=mergeHistory(await normalizeHistory(db.history),await normalizeHistory(remoteA));
@@ -419,7 +489,7 @@ async function cloudSyncClick(refresh=true){
  applyQuestionPlan(plan);db.history=mergeHistory(db.history.filter(h=>h.attemptId),history);
  db.links=mergeLinks(db.questions,db.links,remoteL);
  let reviews={...Object.fromEntries(remoteR.map(x=>[x.question_id,{stage:x.stage,due:Date.parse(x.next_review)}])),...db.review};
- db.review=rebuildReview(db.history,reviews);persistCloudLocal();
+ db.review=rebuildReview(db.history,reviews,db.examDate);persistCloudLocal();
  const confirmed=new Map(remoteQ.map(q=>[q.id,q])),base=new Map(Object.entries(plan.base)),problems=[];
  function accept(row){confirmed.set(row.id,row);base.set(row.id,qData(row))}
  // A bad question must not prevent other questions or historical answers
@@ -447,13 +517,19 @@ async function cloudSyncClick(refresh=true){
  // Re-read answers after the question writes: answers made while awaiting
  // network requests remain local and are included rather than overwritten.
  const normalized=await normalizeHistory(db.history);db.history=mergeHistory(db.history.filter(h=>h.attemptId),mergeHistory(normalized,history));
- db.review=rebuildReview(db.history,db.review);
+ db.review=rebuildReview(db.history,db.review,db.examDate);
  db.links=mergeLinks(db.questions,db.links,remoteL);persistCloudLocal();
  const qIds=new Set(confirmed.keys()),ra=new Set(remoteA.map(h=>h.attemptId));
- const currentHistory=[...db.history],currentQuestions=[...db.questions],currentReview={...db.review};
+ const currentHistory=[...db.history],currentQuestions=[...db.questions],currentReview=rebuildReview(currentHistory,db.review);
  if(currentHistory.some(h=>!qIds.has(h.id)))problems.push('Some answers await their question upload');
  // Upload independent attempts before links and review metadata.
- await cloudWrite('attempts',currentHistory.filter(h=>qIds.has(h.id)&&!ra.has(h.attemptId)).map(h=>({user_id:uid,id:h.attemptId,question_id:h.id,selected:h.selected,is_correct:h.ok,answered_at:new Date(h.time).toISOString()})),'user_id,id');
+ await cloudWrite('attempts',currentHistory.filter(h=>qIds.has(h.id)&&!ra.has(h.attemptId)).map(h=>({user_id:uid,id:h.attemptId,question_id:h.id,selected:h.selected,is_correct:h.ok,answered_at:new Date(h.time).toISOString(),guessed:h.guessed===true?true:null})),'user_id,id');
+ // Update only the new guess flag, never the original historical answer.
+ const remoteAttempts=new Map(remoteA.map(h=>[h.attemptId,h]));
+ for(const h of currentHistory.filter(h=>qIds.has(h.id)&&h.guessed===true&&remoteAttempts.get(h.attemptId)?.guessed!==true)){
+  try{const {data,error}=await cloudClient.from('attempts').update({guessed:true}).eq('user_id',uid).eq('id',h.attemptId).select('id,guessed');if(error||data?.length!==1||data[0].guessed!==true)throw Error('Guess update not confirmed')}
+  catch(e){problems.push('Guess update pending: '+h.attemptId)}
+ }
  let links=mergeLinks(currentQuestions,db.links,Object.entries(linksByCourseId).flatMap(([original_id,ids])=>ids.map(practice_id=>({original_id,practice_id}))));
  let remoteLinkKeys=new Set(remoteL.map(l=>JSON.stringify([l.original_id,l.practice_id])));
  await cloudWrite('question_links',links.filter(l=>qIds.has(l.original_id)&&qIds.has(l.practice_id)&&!remoteLinkKeys.has(JSON.stringify([l.original_id,l.practice_id]))).map(l=>({...l,user_id:uid})),'user_id,original_id,practice_id');
@@ -462,6 +538,7 @@ async function cloudSyncClick(refresh=true){
  const messages=[];
  if(plan.conflicts.length)messages.push(plan.conflicts.length+' question conflict(s) — open Cloud account');
  if(plan.blocked.length)messages.push(plan.blocked.length+' duplicate question ID(s) need attention');
+ if(problems.some(p=>p.startsWith('Guess update pending:')))messages.push('guess upload pending');
  if(plan.inserts.length||plan.updates.length||problems.length||cloudAgain)messages.push('changes pending');
  cloudSet(messages.length?'Sync pending: '+messages.join('; '):'Synced');
  renderQuestionConflicts();
@@ -480,7 +557,7 @@ async function cloudLogout(){
 async function cloudBoot(){
  // Only restore a verified signed-in account. Otherwise the guest view remains separate.
  try{if(localStorage.getItem(AUTH_KEY)){let c=await cloudGetClient();let {data,error}=await c.auth.getUser();if(!error&&data.user)await cloudActivate(data.user)}}catch(e){cloudSet('Local mode')}
- home();cloudHeader();if(cloudUser)await cloudSyncClick();
+ db.review=rebuildReview(db.history,db.review,db.examDate);home();cloudHeader();if(cloudUser)await cloudSyncClick();
 }
 window.addEventListener('online',()=>{if(cloudUser)cloudSyncClick(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudUser&&!session)cloudSyncClick(false)});
