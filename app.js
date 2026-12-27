@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.3.0';
+const APP_VERSION='4.3.1';
 const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
 const seed=[];
 
@@ -215,12 +215,20 @@ function studyVisualAllowed(){
  return !(db.examSession?.mode==='Exam'&&db.examSession.finishedAt==null);
 }
 function studyVisualMarkup(q){
- if(!studyVisualAllowed()||typeof StudyLabVisualTemplates==='undefined')return '';
- try{
-  const figure=StudyLabVisualTemplates.renderVisual(q);
-  if(!figure)return '';
-  return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3><div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div></section>';
- }catch(e){return ''} // An unavailable diagram must never interrupt studying.
+ if(!studyVisualAllowed())return '';
+ let figure='',calculator='';
+ try{if(typeof StudyLabVisualTemplates!=='undefined')figure=StudyLabVisualTemplates.renderVisual(q)||''}catch(e){}
+ try{if(typeof StudyLabVisualCalculators!=='undefined'){
+  const id=StudyLabVisualCalculators.select(q);
+  if(id)calculator=StudyLabVisualCalculators.render(id)
+ }}catch(e){}
+ if(!figure&&!calculator)return '';
+ const frame=figure?'<div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div>':'';
+ return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3>'+frame+calculator+'</section>';
+}
+function updateStudyCalculator(input){
+ if(!studyVisualAllowed()||!input?.isConnected||typeof StudyLabVisualCalculators==='undefined')return;
+ try{StudyLabVisualCalculators.update(input)}catch(e){}
 }
 function openStudyVisual(trigger){
  if(!studyVisualAllowed()||!trigger?.isConnected)return;
