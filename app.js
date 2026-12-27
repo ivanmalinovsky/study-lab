@@ -233,12 +233,12 @@ function applyQuestionPlan(plan){
 function conflictMarkup(){
  const conflicts=db.questionConflicts||[];
  if(!conflicts.length)return '';
- const describe=q=>'<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(qData(q),null,2))+'</pre>';
+ const describe=q=>'<div style="overflow-wrap:anywhere"><p><b>'+esc(q.topic)+' · '+esc(q.kind)+'</b></p><p>'+esc(q.question)+'</p>'+q.options.map((o,i)=>'<p><b>'+esc(o)+(i===q.correct?' (Correct)':'')+'</b><br>'+esc(q.explanations[i])+'</p>').join('')+'<p><b>Memory rule:</b> '+esc(q.memory)+'</p><p><b>Example:</b> '+esc(q.example||'None')+'</p></div>';
  return '<h3>Question conflicts ('+conflicts.length+')</h3><p>Both versions are retained. Choose which copy to keep. Answers and review history are not changed.</p>'+
  conflicts.map((c,i)=>'<details class="review-item"><summary>'+esc(c.local.question)+'</summary><h4>This device</h4>'+describe(c.local)+'<h4>Cloud</h4>'+describe(c.remote)+'<div class="row"><button onclick="resolveQuestionConflict('+i+',true)">Keep this device</button><button onclick="resolveQuestionConflict('+i+',false)">Keep cloud</button></div></details>').join('');
 }
 function renderQuestionConflicts(){const el=$('question-conflicts');if(el)el.innerHTML=conflictMarkup()}
-function resolveQuestionConflict(index,keepLocal){
+async function resolveQuestionConflict(index,keepLocal){
  if(!cloudUser||cloudBusy){alert('Wait for the current sync to finish.');return}
  const c=(db.questionConflicts||[])[index],q=c&&db.questions.find(x=>x.id===c.id);
  if(!c||!q||!qEqual(q,c.local)){alert('This question changed. Sync again before choosing.');return}
@@ -250,7 +250,7 @@ function resolveQuestionConflict(index,keepLocal){
  if(!keepLocal)db.questions=db.questions.map(x=>x.id===c.id?{...x,...c.remote}:x);
  db.questionConflicts=db.questionConflicts.filter(x=>x.id!==c.id);
  if(!save())return;
- cloudSet('Sync pending');renderQuestionConflicts();cloudSyncClick(false);
+ cloudSet('Sync pending');renderQuestionConflicts();await cloudSyncClick(false);
 }
 const QUESTION_COLUMNS='id,kind,topic,question,options,correct,explanations,memory,example,created_at';
 function cloudQuestion(q){return {...qData(q),created_at:q.created_at}}
