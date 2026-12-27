@@ -96,8 +96,8 @@ async function run(calc,source,templates,index,sw){
  }).toString().replace(/^function\(\)/,'function()')+';';
  const fn=new Function('localStorage','document','window','navigator','StudyLabVisualTemplates','StudyLabVisualCalculators','samples','assert','trigger','output',code);
  fn(localStorage,document,window,{},templates,calc,samples,assert,trigger,output)();
- assert(index.includes('visual-calculators.js?v=4.3.2')&&index.indexOf('visual-calculators.js?v=4.3.2')<index.indexOf('app.js?v=4.3.2'),'Calculator loaded before app');
- assert(sw.includes('study-lab-v4-3-2')&&sw.includes('visual-calculators.js?v=4.3.2'),'Calculator included in versioned shell cache');
+ assert(index.includes('visual-calculators.js?v=4.3.3')&&index.indexOf('visual-calculators.js?v=4.3.3')<index.indexOf('app.js?v=4.3.3'),'Calculator loaded before app');
+ assert(sw.includes('study-lab-v4-3-3')&&sw.includes('visual-calculators.js?v=4.3.3'),'Calculator included in versioned shell cache');
  return passed;
 }
 if(typeof module!=='undefined'&&typeof require==='function'){

@@ -53,7 +53,7 @@ async function run(lib,templates,calc,source,index,sw){
   db={questions:[],history:[],review:{},links:[]};
   visualLibraryPage();assert($('view').innerHTML.includes('22 examples'),'Library available in empty guest account');
   const saved=StudyLabVisualLibrary;StudyLabVisualLibrary=undefined;visualLibraryPage();assert($('view').innerHTML.includes('Visual library unavailable'),'Missing library degrades safely');StudyLabVisualLibrary=saved;
-  assert(APP_VERSION==='4.3.2','Version updated');
+  assert(APP_VERSION==='4.3.3','Version updated');
  };
  const nodes=new Map(),writes=[];
  const localStorage={getItem:()=>null,setItem:(...x)=>writes.push(x),removeItem:(...x)=>writes.push(x)};
@@ -63,8 +63,8 @@ async function run(lib,templates,calc,source,index,sw){
  const fn=new Function('localStorage','document','window','navigator','StudyLabVisualTemplates','StudyLabVisualCalculators','StudyLabVisualLibrary','assert','writes','trigger','output',source.replace(/\ncloudBoot\(\);/,'\n')+'\nreturn ('+checks.toString()+')();');
  fn(localStorage,document,window,{},templates,calc,lib,assert,writes,trigger,output);
  assert(source.includes("go('Visual')")&&source.includes('Visual:visualLibraryPage'),'Home navigation is wired');
- assert(index.indexOf('visual-calculators.js?v=4.3.2')<index.indexOf('visual-library.js?v=4.3.2')&&index.indexOf('visual-library.js?v=4.3.2')<index.indexOf('app.js?v=4.3.2')&&index.includes('visual-library.js?v=4.3.2'),'Library script dependency order');
- assert(sw.includes('study-lab-v4-3-2')&&sw.includes('visual-library.js?v=4.3.2'),'Library included in versioned shell cache');
+ assert(index.indexOf('visual-calculators.js?v=4.3.3')<index.indexOf('visual-library.js?v=4.3.3')&&index.indexOf('visual-library.js?v=4.3.3')<index.indexOf('app.js?v=4.3.3')&&index.includes('visual-library.js?v=4.3.3'),'Library script dependency order');
+ assert(sw.includes('study-lab-v4-3-3')&&sw.includes('visual-library.js?v=4.3.3'),'Library included in versioned shell cache');
  return passed;
 }
 if(typeof module!=='undefined'&&typeof require==='function'){
