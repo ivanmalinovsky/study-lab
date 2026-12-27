@@ -63,3 +63,15 @@ main:has(.exam-screen)>header,main:has(.exam-screen)>nav{display:none}
  .exam-heading{font-size:14px}
  .exam-screen .exam-option{gap:8px;padding:10px}
 }
+
+/* Recall and confusion analysis */
+.recall-prompt{padding:12px 0 4px}.recall-prompt p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.mixed-card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 12px;overflow-wrap:anywhere}
+.mixed-card-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:12px}.mixed-card-meta strong{color:var(--red);font-size:12px}
+.mixed-card h3{font-size:19px;line-height:1.4;margin:12px 0 16px}
+.mixed-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.mixed-answer{border:1px solid var(--line);border-left:3px solid;border-radius:10px;padding:13px;min-width:0}
+.mixed-answer small,.mixed-answer strong{display:block}.mixed-answer small{font-size:12px;font-weight:700;margin-bottom:6px}.mixed-answer strong{font-size:15px;line-height:1.4}.mixed-answer p{font-size:14px;line-height:1.55;margin:7px 0 0}
+.mixed-wrong{border-left-color:var(--red)}.mixed-wrong small{color:var(--red)}
+.mixed-right{border-left-color:var(--green)}.mixed-right small{color:var(--green)}
+@media(max-width:620px){.mixed-card{padding:15px}.mixed-comparison{grid-template-columns:1fr;gap:8px}.mixed-card h3{font-size:17px}}
