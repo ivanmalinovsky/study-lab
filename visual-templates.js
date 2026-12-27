@@ -77,21 +77,287 @@
     const view=renderers[result.template](result);
     return '<figure class="study-visual" data-visual-concept="'+esc(result.concept)+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+view.height+'" width="100%" role="img" aria-label="'+esc(view.title)+'" font-family="system-ui,sans-serif"><title>'+esc(view.title)+'</title><rect width="340" height="'+view.height+'" fill="#fff" rx="10"/>'+view.body+'</svg><figcaption>'+esc(view.caption)+'</figcaption></figure>';
   }
-  const bppIllustrationIds=Object.freeze(["exam-screenshot-eacf9df3cf01c4f01d21953dd364f61e","exam-screenshot-13c28136b50f75f72547223abc1d4950","exam-screenshot-dc001be06b11e4d359c20608606ffd00","exam-screenshot-c6c5e1d229ddb0b846c3443d8da56bcf","exam-screenshot-4c31ff84b06ff195ea193e80370bce14","exam-screenshot-77b6af71ff032bbeef50ffc0120d8b3f","exam-screenshot-a8d8c51edccc17f45acf0b942bddc18a","exam-screenshot-623f4b19b0f95584d198a3f8c1c2270f","exam-screenshot-adbe8eea784cde0d52edae28dc512de3","exam-screenshot-3dd3ab331d1d82d6558730dff6ca9804","exam-screenshot-273bff7a8ac3becf51bc2b361b04617f","exam-screenshot-74a350ed987209ca7523a3272abb20b1","exam-screenshot-61331d4eb39005fc9c641e5db6aae88a","exam-screenshot-9b20708ccef23a1af4a5c29444784ca2","exam-screenshot-521fe7d8a3242da5ce6ed635e8e4b495","exam-screenshot-818c7e97b14a887fc4b5ca9177638ada","exam-screenshot-025a439acdb194d91e82f3fb43dabf2c"]);
-  function renderBppIllustration(id){
-    const index=bppIllustrationIds.indexOf(id);
-    if(index<0)return null;
-    const firstSheet=index<9;
-    const tile=firstSheet?index:index-9;
-    const columns=firstSheet?3:2,rows=firstSheet?3:4;
-    const width=firstSheet?1536:1199,height=firstSheet?1024:1312;
-    const tileWidth=width/columns,tileHeight=height/rows;
-    const x=(tile%columns)*tileWidth,y=Math.floor(tile/columns)*tileHeight;
-    const url='./visual-bpp-'+(firstSheet?'1':'2')+'.jpg';
-    return '<figure class="study-visual"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="'+[x,y,tileWidth,tileHeight].join(' ')+'" role="img" aria-label="Illustrated commercial property scenario"><image href="'+url+'" width="'+width+'" height="'+height+'" preserveAspectRatio="none"/></svg></figure>';
+  const scenarioAtlases=[
+    {
+      "asset": "visual-bpp-1.jpg",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "ids": [
+        "exam-screenshot-eacf9df3cf01c4f01d21953dd364f61e",
+        "exam-screenshot-13c28136b50f75f72547223abc1d4950",
+        "exam-screenshot-dc001be06b11e4d359c20608606ffd00",
+        "exam-screenshot-c6c5e1d229ddb0b846c3443d8da56bcf",
+        "exam-screenshot-4c31ff84b06ff195ea193e80370bce14",
+        "exam-screenshot-77b6af71ff032bbeef50ffc0120d8b3f",
+        "exam-screenshot-a8d8c51edccc17f45acf0b942bddc18a",
+        "exam-screenshot-623f4b19b0f95584d198a3f8c1c2270f",
+        "exam-screenshot-adbe8eea784cde0d52edae28dc512de3"
+      ]
+    },
+    {
+      "asset": "visual-bpp-2.jpg",
+      "width": 1199,
+      "height": 1312,
+      "columns": 2,
+      "rows": 4,
+      "ids": [
+        "exam-screenshot-3dd3ab331d1d82d6558730dff6ca9804",
+        "exam-screenshot-273bff7a8ac3becf51bc2b361b04617f",
+        "exam-screenshot-74a350ed987209ca7523a3272abb20b1",
+        "exam-screenshot-61331d4eb39005fc9c641e5db6aae88a",
+        "exam-screenshot-9b20708ccef23a1af4a5c29444784ca2",
+        "exam-screenshot-521fe7d8a3242da5ce6ed635e8e4b495",
+        "exam-screenshot-818c7e97b14a887fc4b5ca9177638ada",
+        "exam-screenshot-025a439acdb194d91e82f3fb43dabf2c"
+      ]
+    },
+    {
+      "asset": "visual-bpp-a.jpg",
+      "width": 1247,
+      "height": 1261,
+      "columns": 2,
+      "rows": 5,
+      "ids": [
+        "exam-screenshot-f12a9eecb9b745a9d973100d74e016d9",
+        "exam-screenshot-b7ef98409be955aaa78f3897718972b5",
+        "exam-screenshot-ee954e4e4049b1122178b57cfc1f5355",
+        "exam-screenshot-a0fd1f9e6dd2d3ae4d7799ee5a25459a",
+        "exam-screenshot-c560ca2ce3aeeb4e3a92ea2be982f7a3",
+        "exam-screenshot-19967eea6bb17e71a8a3b9ded602b91d",
+        "exam-screenshot-13e8edf03b294b955c87f0a42cfc35d8",
+        "exam-screenshot-640fb268e23f8489bb84284c5ebb78b1",
+        "exam-screenshot-ca9660aa0b73076d12e22ab653c3c374",
+        "exam-screenshot-a22ad0e79f8dac1cf2e6dddd7d6f92bf"
+      ],
+      "crops": {
+        "0": [
+          0.46,
+          0,
+          0.54,
+          1
+        ],
+        "2": [
+          0.37,
+          0,
+          0.63,
+          1
+        ],
+        "8": [
+          0.41,
+          0,
+          0.59,
+          1
+        ]
+      }
+    },
+    {
+      "asset": "visual-bpp-b.jpg",
+      "width": 1774,
+      "height": 887,
+      "columns": 2,
+      "rows": 5,
+      "ids": [
+        "exam-screenshot-8fdb1b0dfb2ad206ab29985647882adf",
+        "exam-screenshot-5b2aca7fc340f48a006b33ddd94ff099",
+        "exam-screenshot-e318f217ed0b1c6ddce54eb9531f9a92",
+        "exam-screenshot-ca1b25bee6b35b34234b0a4bf59defc0",
+        "exam-screenshot-1a8dfcccae53e045ad691f587425d4a4",
+        "exam-screenshot-0f5f80caa262bc1354b274c8189807ae",
+        "exam-screenshot-ee202309b7b391935d53e6ddd97f8451",
+        "exam-screenshot-c1d3a3a1cec5fcc2ad506fe513259546",
+        "exam-screenshot-d4f132b532d6de93bb29b2531e37911e",
+        "exam-screenshot-339d76ce7b58c0645cc3bed4c96ae289"
+      ],
+      "tiles": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        3,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "asset": "visual-cpp-a.jpg",
+      "width": 1246,
+      "height": 1263,
+      "columns": 2,
+      "rows": 4,
+      "ids": [
+        "exam-screenshot-e0490afea0ac48e582c7f57339dbac3d",
+        "exam-screenshot-0b2a1ead6e62e11df213398fa8ed3adf",
+        "exam-screenshot-83214bbe0ec7bf61f2b8b02ea1e023b3",
+        "exam-screenshot-42fc0dbc39bec679a6f205cdff30ef9f",
+        "exam-screenshot-943590aaffd39050642ea463999168a1",
+        "exam-screenshot-07a987bdeca3c4d80fe9dbb946d7f442",
+        "exam-screenshot-e98cf66414ccb273d271e29bbdeca58d"
+      ]
+    },
+    {
+      "asset": "visual-cpp-b.jpg",
+      "width": 1536,
+      "height": 1024,
+      "columns": 2,
+      "rows": 3,
+      "ids": [
+        "exam-screenshot-f1ecd607c40b4c8c39892c94db49e4ac",
+        "exam-screenshot-9dd090ede2b0eae14d0dd0c44f0101d1",
+        "exam-screenshot-3e426378a9d71530e18906f8dba2c951",
+        "exam-screenshot-af34c072fa62310a5cb6ba8988a8dd46",
+        "exam-screenshot-6259d19df05b9bec035cec6d2e66e626",
+        "exam-screenshot-31f3a156d3f972f360a83bcbe77b64ce"
+      ]
+    },
+    {
+      "asset": "visual-liab-a.jpg",
+      "width": 1218,
+      "height": 1290,
+      "columns": 2,
+      "rows": 5,
+      "ids": [
+        "exam-screenshot-16d4bd3aec6262a7ced80e5e500c22dd",
+        "exam-screenshot-e462bd706ef0b37526abba9991256b94",
+        "exam-screenshot-3586890392ba36d1ed02dc77625b007d",
+        "exam-screenshot-a10841217b720fe18bbe906351a4acdb",
+        "exam-screenshot-3539a47e99fc54faf764ee43969e8262",
+        "exam-screenshot-2efcabba82ea232784815a8acd36883b",
+        "exam-screenshot-e0af2d7cadc06804772228332d974b7a",
+        "exam-screenshot-2c2ede82e320a5ea65d92ae4eb99074c",
+        "exam-screenshot-d86f207a72f799fe437712d1e0b47f13"
+      ],
+      "crops": {
+        "2": [
+          0.48,
+          0,
+          0.52,
+          0.78
+        ],
+        "3": [
+          0,
+          0,
+          0.71,
+          0.79
+        ],
+        "5": [
+          0,
+          0,
+          0.59,
+          0.76
+        ]
+      }
+    },
+    {
+      "asset": "visual-liab-b.jpg",
+      "width": 1774,
+      "height": 887,
+      "columns": 2,
+      "rows": 4,
+      "ids": [
+        "exam-screenshot-43fc6962b0fc0cb32757240f560eaf49",
+        "exam-screenshot-d4798507e70f8279d1ce21faf3959460",
+        "exam-screenshot-66b875d3a668d4d9f94e874abc8988f1",
+        "exam-screenshot-5f747d7cb93ee98a3847919625b7e170",
+        "exam-screenshot-2276f1f7b55891167f052fdf850373dc",
+        "exam-screenshot-6049c994ed896dab944c277af7387e50",
+        "exam-screenshot-8627f8698162ccde4bcdf4753c108ccf",
+        "exam-screenshot-eeeec91d0ea5b83b6ca34239f856b1f4"
+      ],
+      "crops": {
+        "0": [
+          0.39,
+          0,
+          0.61,
+          0.6
+        ]
+      }
+    },
+    {
+      "asset": "visual-liab-c.jpg",
+      "width": 1199,
+      "height": 1312,
+      "columns": 2,
+      "rows": 4,
+      "ids": [
+        "exam-screenshot-8f2047991b310e3a940e490efbf23501",
+        "exam-screenshot-c19016fa51014e33ca1cb6b923febe36",
+        "exam-screenshot-5c42e3e31bc051640602decf84f462aa",
+        "exam-screenshot-8c8d4fc486b212d0509eda127ce2ba15",
+        "exam-screenshot-a87d68d29df78ebd1d1b0ec39769ed30",
+        "exam-screenshot-13358300df241f6f0f042573e53d724e",
+        "exam-screenshot-1bea68b531967e1af95d6a8df9fd92e8",
+        "exam-screenshot-dbfef9c400891757a239ec767c139acf"
+      ],
+      "crops": {
+        "7": [
+          0,
+          0,
+          1,
+          0.72
+        ]
+      }
+    },
+    {
+      "asset": "visual-prop-a.jpg",
+      "width": 1774,
+      "height": 887,
+      "columns": 2,
+      "rows": 3,
+      "ids": [
+        "exam-screenshot-40787b0d1f5f94ac6b3d2d31fa7c5b80",
+        "exam-screenshot-a447078769b13567cf1f17e34993e7d7",
+        "exam-screenshot-2fe5e68e1de75bbe490d5ac6dbe5ee09",
+        "exam-screenshot-8147b0ff44300ab715dc24fe88a54d43",
+        "exam-screenshot-942fec91c527a41386aa2c345f480e66",
+        "exam-screenshot-259559ef37434cc475e71ddd268ffa1d"
+      ]
+    },
+    {
+      "asset": "visual-prop-b.jpg",
+      "width": 1774,
+      "height": 887,
+      "columns": 2,
+      "rows": 3,
+      "ids": [
+        "exam-screenshot-08b3752349cdece8124dd16685cd1cac",
+        "exam-screenshot-995b884b56aca57ec853eeae3cca8b7a",
+        "exam-screenshot-dfeb649a54c6afb8cb0bfdd7d3c85271",
+        "exam-screenshot-4d2dc12c7917de3fa19fd9e955f0bd34",
+        "exam-screenshot-0d9b2ed4220d0f13a93f5950b252c572",
+        "exam-screenshot-bf95b3c8ef4c97c2174081a672985b19"
+      ],
+      "crops": {
+        "3": [
+          0,
+          0,
+          1,
+          0.48
+        ]
+      }
+    }
+  ];
+  const scenarioById=new Map(scenarioAtlases.flatMap(atlas=>
+    atlas.ids.map((id,index)=>[id,{atlas,index}])
+  ));
+  function renderScenarioIllustration(id){
+    const entry=scenarioById.get(id);
+    if(!entry)return null;
+    const {atlas,index}=entry;
+    const {asset,width,height,columns,rows,tiles,crops}=atlas;
+    const tile=tiles?.[index]??index;
+    const [left,top,visibleWidth,visibleHeight]=crops?.[index]??[0,0,1,1];
+    const cellWidth=width/columns,cellHeight=height/rows;
+    const x=(tile%columns+left)*cellWidth,y=(Math.floor(tile/columns)+top)*cellHeight;
+    const viewBox=[x,y,visibleWidth*cellWidth,visibleHeight*cellHeight].join(' ');
+    return '<figure class="study-visual"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="'+viewBox+'" role="img" aria-label="Illustrated insurance scenario"><image href="./'+asset+'" width="'+width+'" height="'+height+'" preserveAspectRatio="none"/></svg></figure>';
   }
   function renderVisual(q){
-    const illustration=renderBppIllustration(q.id);
+    const illustration=renderScenarioIllustration(q.id);
     if(illustration)return illustration;
     const result=engine.classify(q);
     return result.status==='ready'?figureFor(result):null;
