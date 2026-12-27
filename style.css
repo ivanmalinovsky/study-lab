@@ -75,3 +75,66 @@ main:has(.exam-screen)>header,main:has(.exam-screen)>nav{display:none}
 .mixed-wrong{border-left-color:var(--red)}.mixed-wrong small{color:var(--red)}
 .mixed-right{border-left-color:var(--green)}.mixed-right small{color:var(--green)}
 @media(max-width:620px){.mixed-card{padding:15px}.mixed-comparison{grid-template-columns:1fr;gap:8px}.mixed-card h3{font-size:17px}}
+
+
+/* Visual Learning: automatically expanded after an answer; tap to enlarge. */
+.study-visual-section{margin:20px 0 22px;min-width:0}
+.study-visual-section h3{margin:0 0 10px}
+.study-visual-frame{position:relative;border:1px solid var(--line,#dedce7);border-radius:12px;overflow:hidden;background:#fff}
+.study-visual{margin:0;padding:8px;min-width:0;color:#24354b}
+.study-visual svg{display:block;width:100%;height:auto;max-width:100%}
+.study-visual figcaption{font-size:13px;line-height:1.5;color:#526274;padding:8px 4px 2px;overflow-wrap:anywhere}
+.study-visual-expand{position:absolute;inset:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex;align-items:flex-start;justify-content:flex-end;cursor:zoom-in;border-radius:12px}
+.study-visual-expand span{display:grid;place-items:center;margin:5px;width:44px;height:44px;border-radius:9px;background:#fff;color:#453498;border:1px solid #dcd8ef;font-size:23px;line-height:1}
+.study-visual-expand:focus-visible{outline:3px solid #6846e9;outline-offset:-3px}
+.study-visual-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#24354b;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:1000}
+.study-visual-dialog:not([open]){display:none}
+.study-visual-dialog::backdrop{background:#171727a0}
+.study-visual-dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #dedce7}
+.study-visual-close{min-height:44px;min-width:76px;flex-shrink:0}
+.study-visual-dialog-content{padding:12px max(4px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));max-width:900px;margin:0 auto}
+.study-visual-dialog-content .study-visual{padding:4px}
+.study-visual-dialog-content .study-visual figcaption{font-size:15px}
+
+
+/* Interactive Visual Learning examples */
+.study-calculator{margin:16px 0 0;padding:14px;border:1px solid var(--line,#dedce7);border-radius:12px;background:#fff;min-width:0}
+.study-calculator h4{margin:0 0 8px;font-size:17px}
+.study-calculator .muted{font-size:13px;line-height:1.5}
+.study-calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.study-calc-fields label{display:block;margin:0;font-size:13px;line-height:1.4;min-width:0}
+.study-calc-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;margin-top:5px}
+.study-calc-rows{margin:12px 0;font-size:13px}
+.study-calc-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid #e5e7ec}
+.study-calc-rows dt{min-width:0;overflow-wrap:anywhere}
+.study-calc-rows dd{margin:0;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.study-calc-total{font-size:15px}.study-calc-total div:first-child dd{color:#17664a}
+.study-calc-bar{height:12px;border-radius:8px;background:#e8c6a0;overflow:hidden}
+.study-calc-bar span{display:block;height:100%;background:#41966a}
+.study-calc-error{color:#a13232;font-size:14px}
+.study-calc-note{margin-bottom:0}
+@media(max-width:420px){.study-calc-fields{grid-template-columns:1fr}.study-calculator{padding:12px}}
+
+
+/* Visual Learning library: separate, read-only study surface. */
+.visual-library-home{border-left:4px solid var(--purple);margin-top:18px}
+.visual-library{min-width:0}
+.visual-library-back{min-height:44px;margin-bottom:16px}
+.visual-library-counts{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;color:var(--muted);font-size:14px}
+.visual-library-counts span{padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.visual-library-counts b{color:var(--ink)}
+.visual-library-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:16px 0}
+.visual-library-controls label{margin:0;min-width:0}
+.visual-library-controls label:first-child{grid-column:1/-1}
+.visual-library-controls input,.visual-library-controls select{width:100%;min-height:44px;font-size:16px}
+.visual-library-controls button{justify-self:start;min-height:44px}
+.visual-library-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.visual-library-card{min-width:0;border:1px solid var(--line);border-radius:15px;padding:14px;overflow-wrap:anywhere}
+.visual-library-card h3{margin:4px 0 8px}
+.visual-library-card p{font-size:14px;line-height:1.55}
+.visual-library-card .visual-library-meta{margin:0;font-size:12px;color:var(--muted)}
+.visual-library-card .study-calculator{margin-top:12px}
+.visual-library-card .study-calc-fields{grid-template-columns:1fr}
+.visual-library-empty{grid-column:1/-1;color:var(--muted)}
+@media(max-width:680px){.visual-library-results{grid-template-columns:1fr}}
+@media(max-width:420px){.visual-library-controls{grid-template-columns:1fr}.visual-library-card{padding:12px}}

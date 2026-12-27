@@ -1,11 +1,11 @@
 
-const APP_VERSION='4.2.9';
+const APP_VERSION='4.3.3';
 const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',book:'<path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',backup:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chart:'<path d="M4 20V4M4 20h16M8 16l4-6 4 3 4-7"/>'};const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]||''}</svg>`;
-function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!(session.mode==='Exam'&&session.finishedAt!=null)&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Answers are saved, but the timer keeps running.':'Leave this session? Completed answers are saved.'))return;stopExamTimer();session=null;({Home:home,Mistakes:mistakes,Bank:bank,New:newQuestions,Mixed:mixedUpPage,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!(session.mode==='Exam'&&session.finishedAt!=null)&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Answers are saved, but the timer keeps running.':'Leave this session? Completed answers are saved.'))return;stopExamTimer();session=null;({Home:home,Mistakes:mistakes,Bank:bank,Visual:visualLibraryPage,New:newQuestions,Mixed:mixedUpPage,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
 function courseQuestions(){return db.questions.filter(q=>q.kind==='Original')}
 function needsMistakeReview(q){return (db.review[q.id]?.stage??0)<3&&db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))}
 function pendingCourse(){return courseQuestions().filter(needsMistakeReview)}
@@ -19,6 +19,7 @@ ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet
 <p class="muted">Find recently added questions and unanswered course questions.</p>
 <button onclick="go('New')">Open New Questions ${icon('arrow')}</button>
 </div>
+<div class="panel visual-library-home"><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p class="muted">Explore diagrams and interactive calculators without changing your course progress.</p><button onclick="go('Visual')">Open Visual Learning ${icon('arrow')}</button></div>
 <div class="sectionhead"><h2>Learn from mistakes</h2><small>${db.questions.filter(needsMistakeReview).length} to fix</small></div><div class="modegrid">
 <button class="mode" onclick="go('Mistakes')"><span class="tileicon">${icon('retry')}</span><span><strong>My mistakes</strong><small>${db.questions.filter(needsMistakeReview).length} questions to master</small></span><span class="arrow">${icon('arrow')}</span></button>
 <button class="mode" onclick="start('Due')"><span class="tileicon">${icon('clock')}</span><span><strong>Daily review</strong><small>${dueCount} course questions due</small></span><span class="arrow">${icon('arrow')}</span></button>
@@ -26,7 +27,7 @@ ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet
 <div class="sectionhead"><h2>Focused practice</h2></div><div class="modegrid"><button class="mode" onclick="start('Active Recall')"><span class="tileicon">${icon('bolt')}</span><span><strong>Active Recall</strong><small>Recall first, then reveal choices</small></span><span class="arrow">${icon('arrow')}</span></button><button class="mode" onclick="go('Mixed')"><span class="tileicon">${icon('retry')}</span><span><strong>Mixed-up answers</strong><small>${mixedUpEntries().length} repeated wrong choices</small></span><span class="arrow">${icon('arrow')}</span></button></div>
 <details class="panel filters"><summary>Answer settings ${icon('down')}</summary><label><input type="checkbox" id="mix" checked> Shuffle answer choices</label><label><input type="checkbox" id="recall-setting" ${db.activeRecall===true?'checked':''} onchange="setRecallPreference(this.checked)"> Recall before showing choices (new study sessions)</label><p class="muted">Start course test shows explanations after every answer. Exam mode shows them at the end. The course test uses all original questions. Exam mode randomly selects up to 150 originals. Extra questions never count toward your course score.</p></details>
 <div class="panel"><h2>Review settings</h2><label>Optional exam date <input type="date" id="review-exam-date" value="${esc(db.examDate||'')}"></label><div class="row"><button onclick="setExamDate($('review-exam-date').value)">Save exam date</button><button onclick="setExamDate('')">Clear</button></div><p class="muted">Study days start at 4:00 AM. Exam date is stored on this device. Reviews beyond the exam are distributed before it.</p></div><div class="sectionhead"><h2>Course progress</h2><small>By topic</small></div><div class="panel">${[...new Set(courseQuestions().map(q=>q.topic))].sort().map(t=>{let qs=courseQuestions().filter(q=>q.topic===t),done=qs.filter(q=>latest(q.id)?.ok===true).length,pct=Math.round(100*done/qs.length);return `<div class="topicrow"><div>${esc(t)}<span class="sub">${done} / ${qs.length} currently correct</span></div><div class="track"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join('')||'<p class="muted">Import your course to get started.</p>'}</div>
-<div class="note">${cloudUser?'Cloud account connected. Sync status: '+esc(cloudStatus):'Progress is local until you sign in.'}</div>`}
+<div class="note">${offlineOwner?'Offline account cache. Answers stay on this device until online verification and sync.':cloudUser?'Cloud account connected. Sync status: '+esc(cloudStatus):'Progress is local until you sign in.'}</div>`}
 // Course checkpoints belong to the current local account (or guest) only.
 function savedCourseSession(){
  const s=db.courseSession;
@@ -208,7 +209,84 @@ function guessCurrent(){
  if(!save())s.feedbackSaveError=true;
  render();
 }
-function explanation(q){return `<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
+// Visual Learning stage 3.2. Rendering never writes questions or progress.
+function studyVisualAllowed(){
+ // Also suppress visual hints while an unfinished exam is paused.
+ if(session?.mode==='Exam'&&session.finishedAt==null)return false;
+ return !(db.examSession?.mode==='Exam'&&db.examSession.finishedAt==null);
+}
+function studyVisualMarkup(q){
+ if(!studyVisualAllowed())return '';
+ let figure='',calculator='';
+ try{if(typeof StudyLabVisualTemplates!=='undefined')figure=StudyLabVisualTemplates.renderVisual(q)||''}catch(e){}
+ try{if(typeof StudyLabVisualCalculators!=='undefined'){
+  const id=StudyLabVisualCalculators.select(q);
+  if(id)calculator=StudyLabVisualCalculators.render(id)
+ }}catch(e){}
+ if(!figure&&!calculator)return '';
+ const frame=studyVisualFrame(figure);
+ return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3>'+frame+calculator+'</section>';
+}
+function studyVisualFrame(figure){
+ return figure?'<div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div>':'';
+}
+// The standalone library never starts a session or writes to db.
+function visualLibraryPage(){
+ setPage('Visual');
+ // Keep the existing paused-exam rule. A valid, active exam must be completed first.
+ if(!studyVisualAllowed()){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Finish your current exam before opening visual study materials.</p><button type="button" onclick="start(\'Exam\')">Continue exam</button><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ if(typeof StudyLabVisualLibrary==='undefined'){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Visual library unavailable. Your course is unchanged.</p><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ const initial=StudyLabVisualLibrary.results({},studyVisualFrame);
+ const diagrams=StudyLabVisualLibrary.list({type:'diagram'}).length,calculators=StudyLabVisualLibrary.list({type:'calculator'}).length;
+ $('view').innerHTML='<section class="panel visual-library"><button type="button" class="visual-library-back" onclick="go(\'Home\')">‹ Back to study</button><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p>Study insurance concepts at your own pace. These independent examples do not count as answers or change your progress.</p><div class="visual-library-counts"><span><b>'+diagrams+'</b> diagrams</span><span><b>'+calculators+'</b> calculators</span></div>'+StudyLabVisualLibrary.controls()+'<p id="visual-library-count" class="muted" role="status">'+initial.count+' examples</p><div id="visual-library-results" class="visual-library-results">'+initial.html+'</div></section>';
+}
+function filterVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed()||typeof StudyLabVisualLibrary==='undefined')return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type'),count=$('visual-library-count'),results=$('visual-library-results');
+ if(!search||!category||!type||!count||!results)return;
+ const filtered=StudyLabVisualLibrary.results({search:search.value,category:category.value,type:type.value},studyVisualFrame);
+ count.textContent=filtered.count+(filtered.count===1?' example':' examples');
+ results.innerHTML=filtered.html;
+}
+function resetVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed())return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type');
+ if(!search||!category||!type)return;
+ search.value='';category.value='all';type.value='all';filterVisualLibrary();
+}
+function updateStudyCalculator(input){
+ if(!studyVisualAllowed()||!input?.isConnected||typeof StudyLabVisualCalculators==='undefined')return;
+ try{StudyLabVisualCalculators.update(input)}catch(e){}
+}
+function openStudyVisual(trigger){
+ if(!studyVisualAllowed()||!trigger?.isConnected)return;
+ const view=$('view'),figure=trigger.closest('.study-visual-frame')?.querySelector('figure.study-visual');
+ if(!figure||!view||view.querySelector('#study-visual-dialog'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='study-visual-dialog';dialog.className='study-visual-dialog';
+ dialog.setAttribute('aria-label','Visual Explanation');dialog.setAttribute('aria-modal','true');
+ dialog.innerHTML='<div class="study-visual-dialog-head"><strong>Visual Explanation</strong><button type="button" class="study-visual-close" aria-label="Close fullscreen visual">Close ×</button></div><div class="study-visual-dialog-content"></div>';
+ const closeButton=dialog.querySelector('.study-visual-close');
+ const content=dialog.querySelector('.study-visual-dialog-content');
+ content.appendChild(figure.cloneNode(true));
+ const cleanup=()=>{dialog.remove();if(trigger.isConnected)trigger.focus()};
+ const close=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else cleanup()};
+ closeButton.addEventListener('click',close);
+ dialog.addEventListener('close',cleanup,{once:true});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ // Fallback for older browsers without a modal dialog API.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();closeButton.focus()}});
+ view.appendChild(dialog);
+ try{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}catch(e){dialog.setAttribute('open','')}
+ closeButton.focus();
+}
+function explanation(q){return `${studyVisualMarkup(q)}<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
 function renderExam(s){
  if(s.finishedAt!=null||examExpired(s)){finishExam(examExpired(s));return}
  const it=s.items[s.i],q=it.q,answered=s.items.filter(x=>x.selected!==null).length;
@@ -323,20 +401,87 @@ function listBank(){
  $('bankcount').textContent=cards.length+(cards.length===1?' card shown':' cards shown');
  $('list').innerHTML=cards.length?cards.map(q=>questionCard(q)).join(''):'<div class="empty">No questions match your filters.</div>';
 }
-function edit(id){setPage('Add');let q=db.questions.find(q=>q.id===id)||{topic:'Risk',question:'',options:['','','',''],correct:0,explanations:['','','',''],memory:'',example:'',kind:'Original'};$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>${id?'Edit':'Add'} question</h2><p class="muted">Build your personal study library, one question at a time.</p><label>Topic <input id="et" value="${esc(q.topic)}"></label><label>Question<textarea id="eq">${esc(q.question)}</textarea></label><label>Options (one per line)<textarea id="eo">${esc(q.options.join('\n'))}</textarea></label><label>Correct option number (1–4) <input type="number" min="1" max="4" id="ec" value="${q.correct+1}"></label><label>Explanations (one per option, same order)<textarea id="ee">${esc(q.explanations.join('\n'))}</textarea></label><label>Memory rule<textarea id="em">${esc(q.memory)}</textarea></label><label>Example (optional)<textarea id="ex">${esc(q.example||'')}</textarea></label><button class="primary" onclick="storeEdit('${id||''}')">Save question</button></div>`}function valid(q){return q&&typeof q.question==='string'&&q.question.trim()&&typeof q.topic==='string'&&q.topic.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length&&Array.isArray(q.explanations)&&q.explanations.length===q.options.length&&q.explanations.every(x=>typeof x==='string'&&x.trim())&&typeof q.memory==='string'&&['Original','Practice'].includes(q.kind)}function storeEdit(id){let q={id:id||'q'+Date.now(),topic:$('et').value.trim(),kind:db.questions.find(x=>x.id===id)?.kind||'Original',question:$('eq').value.trim(),options:$('eo').value.split('\n').map(x=>x.trim()).filter(Boolean),correct:+$('ec').value-1,explanations:$('ee').value.split('\n').map(x=>x.trim()).filter(Boolean),memory:$('em').value,example:$('ex').value};if(!valid(q)){alert('Enter 2–4 options, matching explanations, and a valid answer number.');return}let i=db.questions.findIndex(x=>x.id===id);if(i<0)db.questions.push(q);else{if(cloudUser&&!Object.hasOwn(db.questionSyncBase||{},id)&&!(db.questionConflicts||[]).some(c=>c.id===id))db.questionSyncBase=Object.fromEntries([...Object.entries(db.questionSyncBase||{}),[id,qData(db.questions[i])]]);db.questions[i]={...db.questions[i],...q}}save();bank()}
-function backup(){setPage('Backup');$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR DATA</div><h2>Backup & import</h2><p>Import your original course JSON using Merge questions. This unlocks the mandatory course test. Your course and progress are private on this device; export a full backup to move them to another device.</p><div class="row"><button onclick="download(false)">Export full backup</button><button onclick="download(true)">Export question bank</button></div><h3>Import from ChatGPT</h3><p>Paste a private Study Lab question package. Existing questions and answers will be kept.</p><textarea id="chat-package" placeholder="Paste JSON package here" autocomplete="off" spellcheck="false"></textarea><p><button class="primary wide" onclick="importChatPackage()">Add questions from ChatGPT</button></p><p id="chat-package-status" role="status" class="muted"></p><h3>Import file</h3><input type="file" id="file" accept=".json,application/json"><p><button onclick="importFile(false)">Merge questions</button> <button onclick="importFile(true)">Restore full backup</button></p><details><summary>JSON question format</summary><pre style="white-space:pre-wrap">${esc(JSON.stringify({topic:'Risk',kind:'Original',question:'Question text',options:['Choice A','Choice B'],correct:0,explanations:['Why A','Why B'],memory:'Memory rule',example:'Example'},null,2))}</pre><p>Correct uses zero-based numbering: 0 = first option.</p></details></div>`}function download(bankOnly){let blob=new Blob([JSON.stringify(bankOnly?courseQuestions():db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=bankOnly?'insurance_questions.json':'insurance_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importFile(restore){try{let f=$('file').files[0];if(!f)throw Error('Select a JSON file.');let data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:data.questions;if(!Array.isArray(qs)||!qs.every(valid))throw Error('Invalid question format.');if(restore){if(!Array.isArray(data.history)||!data.review||!qs.every(q=>typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id))||new Set(qs.map(q=>q.id)).size!==qs.length)throw Error('Full backup required.');if(!data.history.every(h=>h&&typeof h.id==='string'&&typeof h.ok==='boolean'&&Number.isFinite(h.time)))throw Error('Invalid history.');if(cloudUser){throw Error('Full replacement is disabled in cloud mode. Sign out first or merge questions instead.')}if(!confirm('Replace current questions and progress?'))return;db=data}else{for(let q of qs.filter(q=>q.kind==='Original')){if(db.questions.some(x=>x.question===q.question&&JSON.stringify(x.options)===JSON.stringify(q.options)))continue;db.questions.push({...q,id:typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id)&&!db.questions.some(x=>x.id===q.id)?q.id:'q'+Date.now()+'_'+db.questions.length})}}save();home()}catch(e){alert(e.message)}}
+function edit(id){setPage('Add');let q=db.questions.find(q=>q.id===id)||{topic:'Risk',question:'',options:['','','',''],correct:0,explanations:['','','',''],memory:'',example:'',kind:'Original'};$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR COLLECTION</div><h2>${id?'Edit':'Add'} question</h2><p class="muted">Build your personal study library, one question at a time.</p><label>Topic <input id="et" value="${esc(q.topic)}"></label><label>Question<textarea id="eq">${esc(q.question)}</textarea></label><label>Options (one per line)<textarea id="eo">${esc(q.options.join('\n'))}</textarea></label><label>Correct option number (1–4) <input type="number" min="1" max="4" id="ec" value="${q.correct+1}"></label><label>Explanations (one per option, same order)<textarea id="ee">${esc(q.explanations.join('\n'))}</textarea></label><label>Memory rule<textarea id="em">${esc(q.memory)}</textarea></label><label>Example (optional)<textarea id="ex">${esc(q.example||'')}</textarea></label><button class="primary" onclick="storeEdit('${id||''}')">Save question</button></div>`}function valid(q){return q&&typeof q.question==='string'&&q.question.trim()&&typeof q.topic==='string'&&q.topic.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=4&&q.options.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length&&Array.isArray(q.explanations)&&q.explanations.length===q.options.length&&q.explanations.every(x=>typeof x==='string'&&x.trim())&&typeof q.memory==='string'&&['Original','Practice'].includes(q.kind)}function storeEdit(id){let q={id:id||'q'+Date.now(),topic:$('et').value.trim(),kind:db.questions.find(x=>x.id===id)?.kind||'Original',question:$('eq').value.trim(),options:$('eo').value.split('\n').map(x=>x.trim()).filter(Boolean),correct:+$('ec').value-1,explanations:$('ee').value.split('\n').map(x=>x.trim()).filter(Boolean),memory:$('em').value,example:$('ex').value};if(!valid(q)){alert('Enter 2–4 options, matching explanations, and a valid answer number.');return}let i=db.questions.findIndex(x=>x.id===id);if(i<0)db.questions.push(q);else{if((cloudUser||offlineOwner)&&!Object.hasOwn(db.questionSyncBase||{},id)&&!(db.questionConflicts||[]).some(c=>c.id===id))db.questionSyncBase=Object.fromEntries([...Object.entries(db.questionSyncBase||{}),[id,qData(db.questions[i])]]);db.questions[i]={...db.questions[i],...q}}save();bank()}
+function backup(){setPage('Backup');$('view').innerHTML=`<div class="panel"><div class="eyebrow">YOUR DATA</div><h2>Backup & import</h2><p>Import your original course JSON using Merge questions. This unlocks the mandatory course test. Your course and progress are private on this device; export a full backup to move them to another device.</p><div class="row"><button onclick="download(false)">Export full backup</button><button onclick="download(true)">Export question bank</button></div><h3>Import from ChatGPT</h3><p>Paste a private Study Lab question package. Existing questions and answers will be kept.</p><textarea id="chat-package" placeholder="Paste JSON package here" autocomplete="off" spellcheck="false"></textarea><p><button class="primary wide" onclick="importChatPackage()">Add questions from ChatGPT</button></p><p id="chat-package-status" role="status" class="muted"></p><h3>Import file</h3><input type="file" id="file" accept=".json,application/json"><p><button onclick="importFile(false)">Merge questions</button> <button onclick="importFile(true)">Restore full backup</button></p><details><summary>JSON question format</summary><pre style="white-space:pre-wrap">${esc(JSON.stringify({topic:'Risk',kind:'Original',question:'Question text',options:['Choice A','Choice B'],correct:0,explanations:['Why A','Why B'],memory:'Memory rule',example:'Example'},null,2))}</pre><p>Correct uses zero-based numbering: 0 = first option.</p></details></div>`}function download(bankOnly){let blob=new Blob([JSON.stringify(bankOnly?courseQuestions():db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=bankOnly?'insurance_questions.json':'insurance_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function importFile(restore){try{let f=$('file').files[0];if(!f)throw Error('Select a JSON file.');let data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:data.questions;if(!Array.isArray(qs)||!qs.every(valid))throw Error('Invalid question format.');if(restore){if(!Array.isArray(data.history)||!data.review||!qs.every(q=>typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id))||new Set(qs.map(q=>q.id)).size!==qs.length)throw Error('Full backup required.');if(!data.history.every(h=>h&&typeof h.id==='string'&&typeof h.ok==='boolean'&&Number.isFinite(h.time)))throw Error('Invalid history.');if(cloudUser||offlineOwner){throw Error('Full replacement is disabled in cloud mode. Sign out first or merge questions instead.')}if(!confirm('Replace current questions and progress?'))return;db=data}else{for(let q of qs.filter(q=>q.kind==='Original')){if(db.questions.some(x=>x.question===q.question&&JSON.stringify(x.options)===JSON.stringify(q.options)))continue;db.questions.push({...q,id:typeof q.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(q.id)&&!db.questions.some(x=>x.id===q.id)?q.id:'q'+Date.now()+'_'+db.questions.length})}}save();home()}catch(e){alert(e.message)}}
 const SB_URL='https://sbimcawdabwyphxkihpe.supabase.co';
 const SB_KEY='sb_publishable_L_-a9zz2QvYEUZzAQwPS8g_7rrxkF5v';
 const AUTH_KEY='study-lab-auth-v4';
+const OFFLINE_KEY='study-lab-offline-device-v1',OFFLINE_MAX_AGE=7*86400000;
+let offlineOwner=null;
 let cloudClient=null,cloudUser=null,cloudStatus='Local mode',cloudBusy=false,cloudTimer=null,cloudAgain=false,cloudReady=false,cloudSDK=null;
-function cloudHeader(){let v=document.querySelector?.('.brand small');if(v)v.textContent='WASHINGTON P&C · v'+APP_VERSION;let b=$('cloud-account');if(b)b.textContent=cloudUser?'Cloud · '+cloudStatus:'Sign in';}
+// Trusted-device cache access is not cloud authentication.
+function offlineNetwork(){return navigator.onLine===false}
+function storageJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function storedSessionOwner(){return storageJSON(AUTH_KEY)?.user?.id??null}
+function offlineConsent(uid){
+ const marker=storageJSON(OFFLINE_KEY),now=Date.now();
+ return typeof uid==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(uid)&&marker?.uid===uid&&storedSessionOwner()===uid&&Number.isFinite(marker.verifiedAt)&&marker.verifiedAt<=now&&now-marker.verifiedAt<=OFFLINE_MAX_AGE;
+}
+function clearOfflineConsent(){localStorage.removeItem(OFFLINE_KEY)}
+function renewOfflineConsent(uid){
+ if(storageJSON(OFFLINE_KEY)?.uid===uid&&storedSessionOwner()===uid){
+  try{localStorage.setItem(OFFLINE_KEY,JSON.stringify({uid,verifiedAt:Date.now()}))}catch(e){}
+ }
+}
+async function enableOfflineDevice(){
+ if(!cloudUser||!cloudReady||cloudBusy||offlineNetwork())return;
+ if(!confirm('Allow offline study on this trusted device for up to 7 days after online verification? Cached course data is not encrypted by Study Lab. Anyone with access to this browser profile may be able to read it. Do not enable on a shared device.'))return;
+ const uid=cloudUser.id;cloudBusy=true;
+ try{
+  const verified=await cloudClient.auth.getUser();
+  if(verified.error||verified.data.user?.id!==uid||cloudUser?.id!==uid||storedSessionOwner()!==uid)throw Error('Account verification failed.');
+  persistCloudLocal();localStorage.setItem(OFFLINE_KEY,JSON.stringify({uid,verifiedAt:Date.now()}));cloudPage();
+ }catch(e){alert('Offline access was not enabled: '+(e.message||'verification failed'))}
+ finally{cloudBusy=false;if(cloudAgain)cloudQueue()}
+}
+function disableOfflineDevice(){
+ try{clearOfflineConsent();cloudPage()}catch(e){alert('Could not disable offline access. Check browser storage.')}
+}
+function restoreOfflineAccount(){
+ if(!offlineNetwork())return false;
+ const uid=storedSessionOwner();
+ if(!offlineConsent(uid))return false;
+ const accountKey=guestKey+'.account.'+uid,account=storageJSON(accountKey);
+ if(!account||!Array.isArray(account.questions)||!Array.isArray(account.history))return false;
+ offlineOwner=uid;cloudUser=null;cloudReady=false;key=accountKey;db=readLocal(accountKey);db.review=rebuildReview(db.history,db.review,db.examDate);session=null;stopExamTimer();
+ cloudSet('Offline · local account cache');return true;
+}
+function leaveOfflineAccount(reason){
+ offlineOwner=null;cloudUser=null;cloudReady=false;cloudAgain=false;clearTimeout(cloudTimer);stopExamTimer();session=null;key=guestKey;db=readLocal(key);db.links??=[];cloudSet(reason||'Local mode');home();
+}
+function lockOfflineDevice(){
+ if(cloudBusy||!offlineOwner)return;
+ try{clearOfflineConsent()}catch(e){alert('Could not lock offline access. Check browser storage.');return}
+ leaveOfflineAccount('Offline cache locked. Sign in online to reopen.');
+}
+async function reconnectOfflineAccount(){
+ if(!offlineOwner||offlineNetwork()||cloudBusy)return;
+ const uid=offlineOwner,accountKey=key;cloudBusy=true;let verified=false;
+ try{
+  if(!offlineConsent(uid)){leaveOfflineAccount('Offline access expired or account changed. Sign in online.');return}
+  const client=await cloudGetClient(),auth=await client.auth.getUser();
+  if(offlineOwner!==uid||key!==accountKey)return;
+  if(auth.error){
+   if([401,403].includes(auth.error.status)||auth.error.name==='AuthSessionMissingError'){clearOfflineConsent();leaveOfflineAccount('Sign in again to sync this account.')}
+   else cloudSet('Offline cache · verification pending');
+   return
+  }
+  if(auth.data.user?.id!==uid||storedSessionOwner()!==uid){clearOfflineConsent();leaveOfflineAccount('Account changed. Cached answers retained separately.');return}
+  cloudUser=auth.data.user;offlineOwner=null;cloudReady=true;renewOfflineConsent(uid);verified=true;cloudSet('Sync pending');
+ }catch(e){if(offlineOwner===uid)cloudSet('Offline cache · verification pending')}
+ finally{cloudBusy=false}
+ if(verified){await cloudSyncClick(false);if(!session&&page==='Cloud')cloudPage()}
+}
+function cloudHeader(){let v=document.querySelector?.('.brand small');if(v)v.textContent='WASHINGTON P&C · v'+APP_VERSION;let b=$('cloud-account');if(b)b.textContent=offlineOwner?'Offline · account':cloudUser?'Cloud · '+cloudStatus:'Sign in';}
 function cloudSet(s){cloudStatus=s;cloudHeader();let el=$('cloud-status');if(el)el.textContent=s}
 function readLocal(k){try{let d=JSON.parse(localStorage.getItem(k));if(d&&Array.isArray(d.questions)&&Array.isArray(d.history)){d.review??={};d.links??=[];return d}}catch(e){}return {questions:[],history:[],review:{}}}
 function cloudPage(){
- setPage('Cloud');$('view').innerHTML='<div class="panel"><div class="eyebrow">STUDY LAB '+APP_VERSION+'</div><h2>Cloud account</h2><p id="cloud-status" role="status">'+esc(cloudStatus)+'</p>'+
+ setPage('Cloud');
+ if(offlineOwner){$('view').innerHTML='<div class="panel"><h2>Offline account cache</h2><p id="cloud-status" role="status">'+esc(cloudStatus)+'</p><p>Study saved questions and keep answers on this device. Cloud sync requires verification of the same account online.</p><div class="row"><button onclick="reconnectOfflineAccount()">Verify and sync</button><button onclick="lockOfflineDevice()">Lock offline access</button></div><p class="muted">Locking keeps your cached answers but returns to guest mode. Sign in online to reopen the account.</p></div>';return}
+$('view').innerHTML='<div class="panel"><div class="eyebrow">STUDY LAB '+APP_VERSION+'</div><h2>Cloud account</h2><p id="cloud-status" role="status">'+esc(cloudStatus)+'</p>'+
  (cloudUser?'<p>Signed in as '+esc(cloudUser.email||'your account')+'.</p><p>Questions and completed answers are merged, not replaced. Your cloud library is private to your account. On a shared device, sign out when finished.</p><div class="row"><button class="primary" onclick="cloudSyncClick()">Sync now</button><button onclick="cloudMigrate()">Merge this device’s local course</button><button onclick="cloudLogout()">Sign out</button></div>':
  '<p>Sign in with the email and password you created in Study Lab. Your existing local data stays on this device until you approve a merge.</p><form id="cloud-form"><label>Email<input id="cloud-email" type="email" autocomplete="username" required></label><label>Password<input id="cloud-password" type="password" autocomplete="current-password" required></label><button class="primary wide" type="submit">Sign in</button></form><p><a href="./reset.html">Forgot password?</a></p>')+
- (cloudUser?'<div id="question-conflicts">'+conflictMarkup()+'</div>':'')+'<p class="muted">Cloud access needs an internet connection. Keep a full backup until you have verified your course and results on both devices.</p></div>';
+ (cloudUser?'<div class="offline-settings"><h3>Offline study</h3><p class="muted">Use only on a trusted personal device. Offline access lasts up to seven days after verification; local data is not encrypted by this app.</p>'+(offlineConsent(cloudUser.id)?'<p>Trusted device enabled.</p><button onclick="disableOfflineDevice()">Disable offline access</button>':'<button onclick="enableOfflineDevice()">Enable offline on this device</button>')+'</div><div id="question-conflicts">'+conflictMarkup()+'</div>':'')+'<p class="muted">Cloud access needs an internet connection. Keep a full backup until you have verified your course and results on both devices.</p></div>';
  if(!cloudUser)$('cloud-form').onsubmit=e=>{e.preventDefault();cloudLogin()};
  window.scrollTo(0,0);
 }
@@ -519,6 +664,8 @@ async function cloudActivate(u){
  if(!u?.id)throw Error('User identity not verified');
  const newKey=guestKey+'.account.'+u.id;
  const account=readLocal(newKey);
+ offlineOwner=null;
+ try{const marker=storageJSON(OFFLINE_KEY);if(marker&&marker.uid!==u.id)clearOfflineConsent();else renewOfflineConsent(u.id)}catch(e){}
  cloudUser=u;key=newKey;db=account;db.review=rebuildReview(db.history,db.review,db.examDate);stopExamTimer();session=null;cloudReady=true;cloudSet('Not synced yet');
 }
 async function cloudMigrate(){
@@ -537,7 +684,7 @@ async function cloudMigrate(){
  await cloudSyncClick();
 }
 async function cloudLogin(){
- if(cloudBusy)return;cloudBusy=true;
+ if(cloudBusy||offlineOwner)return;if(offlineNetwork()){alert('Connect to the internet to sign in.');return}cloudBusy=true;
  let email=$('cloud-email').value.trim(),password=$('cloud-password').value;$('cloud-password').value='';
  cloudSet('Signing in...');
  try{let c=await cloudGetClient();let {data,error}=await c.auth.signInWithPassword({email,password});password='';if(error)throw error;
@@ -593,15 +740,20 @@ async function cloudWrite(table,rows,onConflict,ignoreDuplicates=true){
  for(let i=0;i<rows.length;i+=100){let {error}=await cloudClient.from(table).upsert(rows.slice(i,i+100),{onConflict,ignoreDuplicates});if(error)throw error}
 }
 function cloudQueue(){
- if(!cloudUser||!cloudReady)return;cloudAgain=true;clearTimeout(cloudTimer);
+ if(offlineOwner){cloudSet('Offline · answers saved locally');return}
+ if(!cloudUser||!cloudReady)return;
+ if(offlineNetwork()){cloudSet('Offline · sync pending');return}cloudAgain=true;clearTimeout(cloudTimer);
  if(!cloudBusy)cloudTimer=setTimeout(()=>cloudSyncClick(false),1200);
 }
 async function cloudSyncClick(refresh=true){
- if(!cloudUser||!cloudReady)return;if(cloudBusy){cloudAgain=true;return}
+ if(offlineOwner)return reconnectOfflineAccount();
+ if(!cloudUser||!cloudReady)return;
+ if(offlineNetwork()){cloudSet('Offline · sync pending');return}if(cloudBusy){cloudAgain=true;return}
  cloudBusy=true;cloudAgain=false;clearTimeout(cloudTimer);cloudSet('Syncing…');
  const uid=cloudUser.id,accountKey=key;
  try{
  let auth=await cloudClient.auth.getUser();if(auth.error||auth.data.user?.id!==uid)throw Error('Account verification failed. Sign in again before syncing.');
+ renewOfflineConsent(uid);
  let remoteQ=(await cloudRead('questions',QUESTION_COLUMNS,'id')).map(cloudQuestion);
  let remoteA=(await cloudRead('attempts','id,question_id,selected,is_correct,answered_at,guessed','id')).map(h=>({id:h.question_id,selected:h.selected,ok:h.is_correct,time:Date.parse(h.answered_at),attemptId:h.id,guessed:h.guessed===true}));
  let remoteR=await cloudRead('review_schedule','question_id,stage,next_review','question_id');
@@ -672,19 +824,33 @@ async function cloudSyncClick(refresh=true){
  finally{cloudBusy=false;if(cloudAgain){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSyncClick(false),1500)}}
 }
 async function cloudLogout(){
+ if(offlineNetwork()){alert('Connect to the internet to sign out. You can disable future offline startup in Offline study settings.');return}
  if(cloudBusy){alert('Sync is in progress. Try signing out again when it finishes.');return}
  if(!cloudUser)return;
  await cloudSyncClick(false);
  if(cloudStatus!=='Synced'&&!confirm('Some data may not have synced. Sign out anyway? Your account cache will stay on this device.'))return;
- cloudBusy=true;try{let {error}=await cloudClient.auth.signOut({scope:'local'});if(error)throw error;clearTimeout(cloudTimer);cloudAgain=false;cloudUser=null;cloudReady=false;key=guestKey;db=readLocal(key);stopExamTimer();session=null;cloudSet('Local mode');home()}catch(e){cloudSet(e.message);alert(e.message)}finally{cloudBusy=false}
+ cloudBusy=true;try{let {error}=await cloudClient.auth.signOut({scope:'local'});if(error)throw error;try{clearOfflineConsent()}catch(e){}clearTimeout(cloudTimer);cloudAgain=false;cloudUser=null;cloudReady=false;key=guestKey;db=readLocal(key);stopExamTimer();session=null;cloudSet('Local mode');home()}catch(e){cloudSet(e.message);alert(e.message)}finally{cloudBusy=false}
 }
 async function cloudBoot(){
- // Only restore a verified signed-in account. Otherwise the guest view remains separate.
+ if(offlineNetwork()){
+  if(!restoreOfflineAccount())cloudSet('Offline · guest mode');
+  db.review=rebuildReview(db.history,db.review,db.examDate);home();cloudHeader();return
+ }
+ // Online failures never unlock the local account cache automatically.
  try{if(localStorage.getItem(AUTH_KEY)){let c=await cloudGetClient();let {data,error}=await c.auth.getUser();if(!error&&data.user)await cloudActivate(data.user)}}catch(e){cloudSet('Local mode')}
  db.review=rebuildReview(db.history,db.review,db.examDate);home();cloudHeader();if(cloudUser)await cloudSyncClick();
 }
-window.addEventListener('online',()=>{if(cloudUser)cloudSyncClick(false)});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(session?.mode==='Exam')tickExam();else if(cloudUser&&!session)cloudSyncClick(false)}});
+window.addEventListener('online',()=>{if(offlineOwner)reconnectOfflineAccount();else if(cloudUser)cloudSyncClick(false)});
+window.addEventListener('offline',()=>{if(cloudUser||offlineOwner)cloudSet('Offline · sync pending')});
+window.addEventListener('storage',e=>{
+ if(!offlineOwner||e.key!==AUTH_KEY&&e.key!==OFFLINE_KEY&&e.key!==null)return;
+ if(!offlineConsent(offlineOwner))leaveOfflineAccount('Offline cache locked. Sign in online.');
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){
+ if(offlineOwner&&!offlineConsent(offlineOwner)){leaveOfflineAccount('Offline access expired. Sign in online.');return}
+ if(session?.mode==='Exam')tickExam();
+ if(offlineOwner&&!offlineNetwork())reconnectOfflineAccount();else if(cloudUser&&!session)cloudSyncClick(false)
+}});
 
 cloudBoot();
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
