@@ -77,7 +77,22 @@
     const view=renderers[result.template](result);
     return '<figure class="study-visual" data-visual-concept="'+esc(result.concept)+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+view.height+'" width="100%" role="img" aria-label="'+esc(view.title)+'" font-family="system-ui,sans-serif"><title>'+esc(view.title)+'</title><rect width="340" height="'+view.height+'" fill="#fff" rx="10"/>'+view.body+'</svg><figcaption>'+esc(view.caption)+'</figcaption></figure>';
   }
+  const bppIllustrationIds=Object.freeze(["exam-screenshot-eacf9df3cf01c4f01d21953dd364f61e","exam-screenshot-13c28136b50f75f72547223abc1d4950","exam-screenshot-dc001be06b11e4d359c20608606ffd00","exam-screenshot-c6c5e1d229ddb0b846c3443d8da56bcf","exam-screenshot-4c31ff84b06ff195ea193e80370bce14","exam-screenshot-77b6af71ff032bbeef50ffc0120d8b3f","exam-screenshot-a8d8c51edccc17f45acf0b942bddc18a","exam-screenshot-623f4b19b0f95584d198a3f8c1c2270f","exam-screenshot-adbe8eea784cde0d52edae28dc512de3","exam-screenshot-3dd3ab331d1d82d6558730dff6ca9804","exam-screenshot-273bff7a8ac3becf51bc2b361b04617f","exam-screenshot-74a350ed987209ca7523a3272abb20b1","exam-screenshot-61331d4eb39005fc9c641e5db6aae88a","exam-screenshot-9b20708ccef23a1af4a5c29444784ca2","exam-screenshot-521fe7d8a3242da5ce6ed635e8e4b495","exam-screenshot-818c7e97b14a887fc4b5ca9177638ada","exam-screenshot-025a439acdb194d91e82f3fb43dabf2c"]);
+  function renderBppIllustration(id){
+    const index=bppIllustrationIds.indexOf(id);
+    if(index<0)return null;
+    const firstSheet=index<9;
+    const tile=firstSheet?index:index-9;
+    const columns=firstSheet?3:2,rows=firstSheet?3:4;
+    const width=firstSheet?1536:1199,height=firstSheet?1024:1312;
+    const tileWidth=width/columns,tileHeight=height/rows;
+    const x=(tile%columns)*tileWidth,y=Math.floor(tile/columns)*tileHeight;
+    const url='./visual-bpp-'+(firstSheet?'1':'2')+'.jpg';
+    return '<figure class="study-visual"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="'+[x,y,tileWidth,tileHeight].join(' ')+'" role="img" aria-label="Illustrated commercial property scenario"><image href="'+url+'" width="'+width+'" height="'+height+'" preserveAspectRatio="none"/></svg></figure>';
+  }
   function renderVisual(q){
+    const illustration=renderBppIllustration(q.id);
+    if(illustration)return illustration;
     const result=engine.classify(q);
     return result.status==='ready'?figureFor(result):null;
   }
