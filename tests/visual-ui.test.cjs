@@ -64,7 +64,7 @@ async function run(source,templates,index,sw){
   StudyLabVisualTemplates=undefined;
   assert(explanation(q).includes('Why each answer?')&&!explanation(q).includes('study-visual-section'),'Missing renderer keeps normal explanation');
   StudyLabVisualTemplates=broken;
-  assert(APP_VERSION==='4.3.1','Branch app version updated');
+  assert(APP_VERSION==='4.3.2','Branch app version updated');
  };
  const storage=new Map(),nodes=new Map();
  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
@@ -80,8 +80,8 @@ async function run(source,templates,index,sw){
  let n=0;const crypto={randomUUID:()=>('90000000-0000-4000-8000-'+String(++n).padStart(12,'0'))};
  const fn=new Function('localStorage','document','window','navigator','location','alert','confirm','setTimeout','clearTimeout','crypto','StudyLabVisualTemplates','assert','makeTrigger',source.replace(/\ncloudBoot\(\);/,'\n')+'\nreturn ('+checks.toString()+')();');
  await fn(localStorage,document,window,{}, {protocol:'file:'},()=>{},()=>true,()=>1,()=>{},crypto,templates,assert,makeTrigger);
- assert(index.includes('v4.3.1')&&index.indexOf('visual-engine.js?v=4.3.1')<index.indexOf('visual-templates.js?v=4.3.1')&&index.indexOf('visual-templates.js?v=4.3.1')<index.indexOf('app.js?v=4.3.1'),'Scripts loaded in dependency order with version');
- assert(sw.includes('study-lab-v4-3-1')&&sw.includes('visual-engine.js?v=4.3.1')&&sw.includes('visual-templates.js?v=4.3.1'),'Versioned visual scripts included in shell cache');
+ assert(index.includes('v4.3.2')&&index.indexOf('visual-engine.js?v=4.3.2')<index.indexOf('visual-templates.js?v=4.3.2')&&index.indexOf('visual-templates.js?v=4.3.2')<index.indexOf('app.js?v=4.3.2'),'Scripts loaded in dependency order with version');
+ assert(sw.includes('study-lab-v4-3-2')&&sw.includes('visual-engine.js?v=4.3.2')&&sw.includes('visual-templates.js?v=4.3.2'),'Versioned visual scripts included in shell cache');
  return passed;
 }
 if(typeof module!=='undefined'&&typeof require==='function'){

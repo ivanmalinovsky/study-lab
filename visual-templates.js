@@ -64,13 +64,27 @@
       return {title:'Required insurance for coinsurance',height:150,body:text(170,22,'Property value × requirement',13,true)+text(170,54,label(amount)+' × '+pct+'%',17,true)+line(35,66,305,66)+rect(30,76,280,64,true)+text(170,98,'Minimum required insurance',12,true,green)+text(170,125,label(required),22,true,green),caption:'Meeting the stated insurance-to-value requirement avoids a coinsurance penalty in the simplified example; coverage, limits and deductibles still apply.'};
     }
   };
-  // Only this function is public. Every render reclassifies the current question;
-  // there is no persisted result to become stale and no raw question HTML.
-  function renderVisual(q){
-    const result=engine.classify(q);
-    if(result.status!=='ready'||!Object.hasOwn(renderers,result.template))return null;
+  // The standalone library uses explicitly approved concepts, not course questions.
+  const libraryConcepts=Object.freeze({
+    'conditions':'policy','insuring-agreement':'policy','declarations':'policy',
+    'physical-hazard':'risk','peril':'risk','subrogation':'subrogation',
+    'replacement-cost':'valuation','actual-cash-value':'valuation','binder':'binder',
+    'deductible':'deductible','proof-of-loss':'proof','appraisal':'appraisal',
+    'occurrence-limit':'limits','insurable-interest':'interest','coinsurance':'coinsurance'
+  });
+  function figureFor(result){
+    if(!Object.hasOwn(renderers,result.template))return null;
     const view=renderers[result.template](result);
     return '<figure class="study-visual" data-visual-concept="'+esc(result.concept)+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+view.height+'" width="100%" role="img" aria-label="'+esc(view.title)+'" font-family="system-ui,sans-serif"><title>'+esc(view.title)+'</title><rect width="340" height="'+view.height+'" fill="#fff" rx="10"/>'+view.body+'</svg><figcaption>'+esc(view.caption)+'</figcaption></figure>';
   }
-  return Object.freeze({renderVisual});
+  function renderVisual(q){
+    const result=engine.classify(q);
+    return result.status==='ready'?figureFor(result):null;
+  }
+  function renderConcept(concept){
+    if(typeof concept!=='string'||!Object.hasOwn(libraryConcepts,concept))return null;
+    const params=concept==='coinsurance'?{amount:240000,pct:75,required:180000}:{};
+    return figureFor({concept,template:libraryConcepts[concept],params});
+  }
+  return Object.freeze({renderVisual,renderConcept});
 });

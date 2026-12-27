@@ -1,11 +1,11 @@
 
-const APP_VERSION='4.3.1';
+const APP_VERSION='4.3.2';
 const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
 const seed=[];
 
 const guestKey='insuranceTrainer.v1';let key=guestKey;let db;try{db=JSON.parse(localStorage.getItem(key))}catch(e){}if(!db||!Array.isArray(db.questions))db={questions:seed,history:[],review:{}};db.history??=[];db.review??={};db.links??=[];let session=null,page='Home';const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',book:'<path d="M12 5v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',backup:'<path d="M4 7h16v14H4zM3 3h18v4H3zM9 12h6"/>',exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/>',retry:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chart:'<path d="M4 20V4M4 20h16M8 16l4-6 4 3 4-7"/>'};const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n]||''}</svg>`;
-function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!(session.mode==='Exam'&&session.finishedAt!=null)&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Answers are saved, but the timer keeps running.':'Leave this session? Completed answers are saved.'))return;stopExamTimer();session=null;({Home:home,Mistakes:mistakes,Bank:bank,New:newQuestions,Mixed:mixedUpPage,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));cloudQueue();return true}catch(e){alert('Local storage unavailable. Export your backup before closing.');return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function latest(id){return db.history.filter(h=>h.id===id).at(-1)}function due(q){return !db.review[q.id]||db.review[q.id].due<=Date.now()}function stats(){return {total:db.questions.length,attempts:db.history.length,correct:db.history.filter(h=>h.ok).length,wrong:db.questions.filter(needsMistakeReview).length,due:db.questions.filter(due).length}}function setPage(p){page=p;$('nav').innerHTML=[['Home','home','Study'],['Mistakes','retry','Mistakes'],['Bank','book','Library'],['Backup','backup','Backup']].map(([n,i,l])=>`<button class="${p===n?'active':''}" onclick="go('${n}')" ${p===n?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}function go(p){if(session&&session.i<session.items.length&&!(session.mode==='Exam'&&session.finishedAt!=null)&&!confirm(session.mode==='Practice'?'Pause this course test? You can continue where you left off.':session.mode==='Exam'?'Leave this exam? Answers are saved, but the timer keeps running.':'Leave this session? Completed answers are saved.'))return;stopExamTimer();session=null;({Home:home,Mistakes:mistakes,Bank:bank,Visual:visualLibraryPage,New:newQuestions,Mixed:mixedUpPage,Add:()=>edit(),Backup:backup,Cloud:cloudPage}[p])();window.scrollTo(0,0)}
 function courseQuestions(){return db.questions.filter(q=>q.kind==='Original')}
 function needsMistakeReview(q){return (db.review[q.id]?.stage??0)<3&&db.history.some(h=>h.id===q.id&&(!h.ok||h.guessed===true))}
 function pendingCourse(){return courseQuestions().filter(needsMistakeReview)}
@@ -19,6 +19,7 @@ ${!s.total?`<div class="panel import-callout"><h3>Your course isn't imported yet
 <p class="muted">Find recently added questions and unanswered course questions.</p>
 <button onclick="go('New')">Open New Questions ${icon('arrow')}</button>
 </div>
+<div class="panel visual-library-home"><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p class="muted">Explore diagrams and interactive calculators without changing your course progress.</p><button onclick="go('Visual')">Open Visual Learning ${icon('arrow')}</button></div>
 <div class="sectionhead"><h2>Learn from mistakes</h2><small>${db.questions.filter(needsMistakeReview).length} to fix</small></div><div class="modegrid">
 <button class="mode" onclick="go('Mistakes')"><span class="tileicon">${icon('retry')}</span><span><strong>My mistakes</strong><small>${db.questions.filter(needsMistakeReview).length} questions to master</small></span><span class="arrow">${icon('arrow')}</span></button>
 <button class="mode" onclick="start('Due')"><span class="tileicon">${icon('clock')}</span><span><strong>Daily review</strong><small>${dueCount} course questions due</small></span><span class="arrow">${icon('arrow')}</span></button>
@@ -223,8 +224,41 @@ function studyVisualMarkup(q){
   if(id)calculator=StudyLabVisualCalculators.render(id)
  }}catch(e){}
  if(!figure&&!calculator)return '';
- const frame=figure?'<div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div>':'';
+ const frame=studyVisualFrame(figure);
  return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3>'+frame+calculator+'</section>';
+}
+function studyVisualFrame(figure){
+ return figure?'<div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div>':'';
+}
+// The standalone library never starts a session or writes to db.
+function visualLibraryPage(){
+ setPage('Visual');
+ // Keep the existing paused-exam rule. A valid, active exam must be completed first.
+ if(!studyVisualAllowed()){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Finish your current exam before opening visual study materials.</p><button type="button" onclick="start(\'Exam\')">Continue exam</button><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ if(typeof StudyLabVisualLibrary==='undefined'){
+  $('view').innerHTML='<section class="panel"><h2>Visual Learning</h2><p>Visual library unavailable. Your course is unchanged.</p><button type="button" onclick="go(\'Home\')">Back to study</button></section>';
+  return
+ }
+ const initial=StudyLabVisualLibrary.results({},studyVisualFrame);
+ const diagrams=StudyLabVisualLibrary.list({type:'diagram'}).length,calculators=StudyLabVisualLibrary.list({type:'calculator'}).length;
+ $('view').innerHTML='<section class="panel visual-library"><button type="button" class="visual-library-back" onclick="go(\'Home\')">‹ Back to study</button><div class="eyebrow">VISUAL STUDY</div><h2>Visual Learning</h2><p>Study insurance concepts at your own pace. These independent examples do not count as answers or change your progress.</p><div class="visual-library-counts"><span><b>'+diagrams+'</b> diagrams</span><span><b>'+calculators+'</b> calculators</span></div>'+StudyLabVisualLibrary.controls()+'<p id="visual-library-count" class="muted" role="status">'+initial.count+' examples</p><div id="visual-library-results" class="visual-library-results">'+initial.html+'</div></section>';
+}
+function filterVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed()||typeof StudyLabVisualLibrary==='undefined')return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type'),count=$('visual-library-count'),results=$('visual-library-results');
+ if(!search||!category||!type||!count||!results)return;
+ const filtered=StudyLabVisualLibrary.results({search:search.value,category:category.value,type:type.value},studyVisualFrame);
+ count.textContent=filtered.count+(filtered.count===1?' example':' examples');
+ results.innerHTML=filtered.html;
+}
+function resetVisualLibrary(){
+ if(page!=='Visual'||!studyVisualAllowed())return;
+ const search=$('visual-library-search'),category=$('visual-library-category'),type=$('visual-library-type');
+ if(!search||!category||!type)return;
+ search.value='';category.value='all';type.value='all';filterVisualLibrary();
 }
 function updateStudyCalculator(input){
  if(!studyVisualAllowed()||!input?.isConnected||typeof StudyLabVisualCalculators==='undefined')return;
