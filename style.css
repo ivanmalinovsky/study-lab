@@ -75,3 +75,23 @@ main:has(.exam-screen)>header,main:has(.exam-screen)>nav{display:none}
 .mixed-wrong{border-left-color:var(--red)}.mixed-wrong small{color:var(--red)}
 .mixed-right{border-left-color:var(--green)}.mixed-right small{color:var(--green)}
 @media(max-width:620px){.mixed-card{padding:15px}.mixed-comparison{grid-template-columns:1fr;gap:8px}.mixed-card h3{font-size:17px}}
+
+
+/* Visual Learning: automatically expanded after an answer; tap to enlarge. */
+.study-visual-section{margin:20px 0 22px;min-width:0}
+.study-visual-section h3{margin:0 0 10px}
+.study-visual-frame{position:relative;border:1px solid var(--line,#dedce7);border-radius:12px;overflow:hidden;background:#fff}
+.study-visual{margin:0;padding:8px;min-width:0;color:#24354b}
+.study-visual svg{display:block;width:100%;height:auto;max-width:100%}
+.study-visual figcaption{font-size:13px;line-height:1.5;color:#526274;padding:8px 4px 2px;overflow-wrap:anywhere}
+.study-visual-expand{position:absolute;inset:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex;align-items:flex-start;justify-content:flex-end;cursor:zoom-in;border-radius:12px}
+.study-visual-expand span{display:grid;place-items:center;margin:5px;width:44px;height:44px;border-radius:9px;background:#fff;color:#453498;border:1px solid #dcd8ef;font-size:23px;line-height:1}
+.study-visual-expand:focus-visible{outline:3px solid #6846e9;outline-offset:-3px}
+.study-visual-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#24354b;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:1000}
+.study-visual-dialog:not([open]){display:none}
+.study-visual-dialog::backdrop{background:#171727a0}
+.study-visual-dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #dedce7}
+.study-visual-close{min-height:44px;min-width:76px;flex-shrink:0}
+.study-visual-dialog-content{padding:12px max(4px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));max-width:900px;margin:0 auto}
+.study-visual-dialog-content .study-visual{padding:4px}
+.study-visual-dialog-content .study-visual figcaption{font-size:15px}

@@ -1,0 +1,90 @@
+// Run: node tests/visual-ui.test.cjs
+// Synthetic questions, simulated DOM, no cloud calls.
+async function run(source,templates,index,sw){
+ const passed=[],assert=(ok,label)=>{if(!ok)throw Error(label);passed.push(label)};
+ const checks=async function(){
+  const q={id:'visual-demo',kind:'Original',topic:'Policy Documents',question:'Where are the duties of a fictional museum tenant listed?',options:['Conditions','Declarations'],correct:0,explanations:['Synthetic explanation','Synthetic alternative'],memory:'Synthetic memory',example:'Synthetic example'};
+  const unknown={...q,id:'unknown-demo',topic:'Made-up',question:'Which imaginary shape is round?',options:['Circle','Square']};
+  db={questions:[q,unknown],history:[],review:{},links:[]};
+  const markup=()=> $('view').innerHTML;
+  start('Practice');
+  assert(!markup().includes('study-visual-section'),'No visual before answering');
+  choose(0);
+  assert(markup().includes('study-visual-section')&&markup().includes('<svg')&&markup().indexOf('Visual Explanation')<markup().indexOf('Why each answer?'),'Visual automatically before text after correct answer');
+  assert(!markup().includes('Show Visual Explanation'),'No additional reveal button');
+  const before=JSON.stringify(db);
+  explanation(q);explanation(q);
+  assert(JSON.stringify(db)===before,'Viewing visual does not change any saved data');
+  const trigger=makeTrigger();
+  openStudyVisual(trigger);
+  const dialog=$('view').querySelector('#study-visual-dialog');
+  assert(dialog?.open===true&&dialog.content.copied===true,'Fullscreen opens and clones diagram');
+  assert(dialog.closeButton.focused===true,'Close button receives focus');
+  openStudyVisual(trigger);
+  assert($('view').dialog===dialog,'Duplicate fullscreen prevented');
+  dialog.closeButton.events.click();
+  assert(!$('view').dialog&&trigger.focused===true,'Close removes dialog and restores focus');
+  openStudyVisual(trigger);
+  $('view').dialog.events.cancel({preventDefault(){}});
+  assert(!$('view').dialog,'Escape/cancel closes fullscreen');
+  assert(JSON.stringify(db)===before,'Opening and closing fullscreen preserves all data');
+  next();choose(0);
+  assert(!markup().includes('study-visual-section')&&markup().includes('Why each answer?'),'Unknown question falls back to text');
+  session=null;
+  runSession([q],'Study Question');choose(1);
+  assert(markup().includes('study-visual-section'),'Wrong answer also reveals diagram');
+  session=null;
+  assert(reviewItem(q,1).includes('study-visual-section'),'Mistake review includes diagram without second disclosure');
+  assert(questionCard(q).includes('study-visual-section'),'Question library includes diagram inside existing card');
+  db.activeRecall=true;
+  runSession([q],'Practice');
+  assert(!markup().includes('study-visual-section'),'Active recall hides visuals');
+  if(recallHidden(session))showOptions();
+  assert(!markup().includes('study-visual-section'),'Revealing choices does not reveal diagram');
+  choose(0);
+  assert(markup().includes('study-visual-section'),'Active recall answer reveals diagram');
+  session=null;db.activeRecall=false;
+  runSession([q],'Exam');
+  assert(!markup().includes('study-visual-section')&&!markup().includes('Why each answer?'),'Exam initially has no answer hints');
+  choose(0);
+  assert(!markup().includes('study-visual-section'),'Exam selection does not reveal diagram');
+  assert(explanation(q).indexOf('study-visual-section')<0,'Explicit visual guard during active exam');
+  openStudyVisual(makeTrigger());
+  assert(!$('view').dialog,'Fullscreen blocked during active exam');
+  const active=session;
+  session=null;
+  assert(explanation(q).indexOf('study-visual-section')<0,'Paused unfinished exam also suppresses diagram');
+  session=active;
+  finishExam();
+  assert(markup().includes('EXAM RESULTS')&&markup().includes('study-visual-section'),'Completed exam review includes diagram');
+  session=null;
+  const broken=StudyLabVisualTemplates;
+  StudyLabVisualTemplates={renderVisual(){throw Error('Synthetic unavailable')}};
+  assert(explanation(q).includes('Why each answer?')&&!explanation(q).includes('study-visual-section'),'Renderer failure keeps normal explanation');
+  StudyLabVisualTemplates=undefined;
+  assert(explanation(q).includes('Why each answer?')&&!explanation(q).includes('study-visual-section'),'Missing renderer keeps normal explanation');
+  StudyLabVisualTemplates=broken;
+  assert(APP_VERSION==='4.3.0','Branch app version updated');
+ };
+ const storage=new Map(),nodes=new Map();
+ const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+ const view={innerHTML:'',dialog:null,querySelector(){return this.dialog},appendChild(d){this.dialog=d},scrollIntoView(){}};
+ const button=()=>({events:{},focused:false,addEventListener(k,f){this.events[k]=f},focus(){this.focused=true}});
+ const makeTrigger=()=>({isConnected:true,focused:false,closest(){return {querySelector(){return {cloneNode(){return {copy:true}}}}}},focus(){this.focused=true}});
+ const document={querySelector:()=>null,getElementById:id=>{if(id==='view')return view;if(id==='mix')return null;if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',scrollIntoView(){}});return nodes.get(id)},addEventListener(){},createElement(tag){
+  if(tag!=='dialog')throw Error('Unexpected element');
+  const closeButton=button(),content={copied:false,appendChild(n){this.copied=n.copy===true}};
+  return {open:false,events:{},closeButton,content,setAttribute(k){if(k==='open')this.open=true},querySelector(s){return s==='.study-visual-close'?closeButton:content},addEventListener(k,f){this.events[k]=f},showModal(){this.open=true},close(){this.open=false;this.events.close()},remove(){view.dialog=null}};
+ }};
+ const window={addEventListener(){},scrollTo(){}};
+ let n=0;const crypto={randomUUID:()=>('90000000-0000-4000-8000-'+String(++n).padStart(12,'0'))};
+ const fn=new Function('localStorage','document','window','navigator','location','alert','confirm','setTimeout','clearTimeout','crypto','StudyLabVisualTemplates','assert','makeTrigger',source.replace(/\ncloudBoot\(\);/,'\n')+'\nreturn ('+checks.toString()+')();');
+ await fn(localStorage,document,window,{}, {protocol:'file:'},()=>{},()=>true,()=>1,()=>{},crypto,templates,assert,makeTrigger);
+ assert(index.includes('v4.3.0')&&index.indexOf('visual-engine.js?v=4.3.0')<index.indexOf('visual-templates.js?v=4.3.0')&&index.indexOf('visual-templates.js?v=4.3.0')<index.indexOf('app.js?v=4.3.0'),'Scripts loaded in dependency order with version');
+ assert(sw.includes('study-lab-v4-3-0')&&sw.includes('visual-engine.js?v=4.3.0')&&sw.includes('visual-templates.js?v=4.3.0'),'Versioned visual scripts included in shell cache');
+ return passed;
+}
+if(typeof module!=='undefined'&&typeof require==='function'){
+ const fs=require('node:fs'),path=require('node:path'),read=p=>fs.readFileSync(path.join(__dirname,'../',p),'utf8');
+ run(read('app.js'),require('../visual-templates.js'),read('index.html'),read('sw.js')).then(p=>{for(const x of p)console.log('PASS '+x);console.log(p.length+' assertions passed')}).catch(e=>{console.error(e);process.exitCode=1});
+}

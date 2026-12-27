@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.2.9';
+const APP_VERSION='4.3.0';
 const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
 const seed=[];
 
@@ -208,7 +208,43 @@ function guessCurrent(){
  if(!save())s.feedbackSaveError=true;
  render();
 }
-function explanation(q){return `<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
+// Visual Learning stage 3.2. Rendering never writes questions or progress.
+function studyVisualAllowed(){
+ // Also suppress visual hints while an unfinished exam is paused.
+ if(session?.mode==='Exam'&&session.finishedAt==null)return false;
+ return !(db.examSession?.mode==='Exam'&&db.examSession.finishedAt==null);
+}
+function studyVisualMarkup(q){
+ if(!studyVisualAllowed()||typeof StudyLabVisualTemplates==='undefined')return '';
+ try{
+  const figure=StudyLabVisualTemplates.renderVisual(q);
+  if(!figure)return '';
+  return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3><div class="study-visual-frame">'+figure+'<button class="study-visual-expand" type="button" onclick="openStudyVisual(this)" aria-label="Open visual explanation fullscreen"><span aria-hidden="true">⛶</span></button></div></section>';
+ }catch(e){return ''} // An unavailable diagram must never interrupt studying.
+}
+function openStudyVisual(trigger){
+ if(!studyVisualAllowed()||!trigger?.isConnected)return;
+ const view=$('view'),figure=trigger.closest('.study-visual-frame')?.querySelector('figure.study-visual');
+ if(!figure||!view||view.querySelector('#study-visual-dialog'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='study-visual-dialog';dialog.className='study-visual-dialog';
+ dialog.setAttribute('aria-label','Visual Explanation');dialog.setAttribute('aria-modal','true');
+ dialog.innerHTML='<div class="study-visual-dialog-head"><strong>Visual Explanation</strong><button type="button" class="study-visual-close" aria-label="Close fullscreen visual">Close ×</button></div><div class="study-visual-dialog-content"></div>';
+ const closeButton=dialog.querySelector('.study-visual-close');
+ const content=dialog.querySelector('.study-visual-dialog-content');
+ content.appendChild(figure.cloneNode(true));
+ const cleanup=()=>{dialog.remove();if(trigger.isConnected)trigger.focus()};
+ const close=()=>{if(typeof dialog.close==='function'&&dialog.open)dialog.close();else cleanup()};
+ closeButton.addEventListener('click',close);
+ dialog.addEventListener('close',cleanup,{once:true});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ // Fallback for older browsers without a modal dialog API.
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();closeButton.focus()}});
+ view.appendChild(dialog);
+ try{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}catch(e){dialog.setAttribute('open','')}
+ closeButton.focus();
+}
+function explanation(q){return `${studyVisualMarkup(q)}<h3>Why each answer?</h3>${q.options.map((a,i)=>`<div class="feedback ${i===q.correct?'good':''}"><strong>${i===q.correct?'✓ Correct · ':'Incorrect · '}${esc(a)}</strong>${esc(q.explanations[i])}</div>`).join('')}<div class="memory"><div class="eyebrow">REMEMBER THIS</div><p>${esc(q.memory)}</p></div>${q.example?`<p><strong>Example:</strong> ${esc(q.example)}</p>`:''}`}
 function renderExam(s){
  if(s.finishedAt!=null||examExpired(s)){finishExam(examExpired(s));return}
  const it=s.items[s.i],q=it.q,answered=s.items.filter(x=>x.selected!==null).length;
