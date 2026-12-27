@@ -24,7 +24,7 @@ async function checks(){
  studyQuestion('p');
  assert(session.items.length===1&&session.items[0].q.id==='p','Library practice card opens');
  const beforeScore=JSON.stringify(courseStats());
- choose(1);next();
+ choose(1);next();choose(0);next();
  assert($('view').innerHTML.includes('PRACTICE RESULTS')&&$('view').innerHTML.includes('not counted in your course score'),'Supplementary results clearly identified');
  assert(JSON.stringify(courseStats())===beforeScore,'Practice card does not alter course score');
  assert(db.history.some(h=>h.id==='p'),'Practice answer still stored');
@@ -32,10 +32,10 @@ async function checks(){
  choose(0);next();retry();
  assert(session.items[0].q.id==='p'&&session.items[0].selected===null,'Repeat practice card works');
  go('Home');start('Practice');
- assert(session.i===2&&JSON.stringify(session.items.map(it=>[it.q.id,it.order]))===initialOrder,'Independent practice does not replace course checkpoint');
+ assert(session.i===2&&JSON.stringify(firstSessionItems(session).map(it=>[it.q.id,it.order]))===initialOrder,'Independent practice does not replace course checkpoint');
  assert(JSON.stringify(db.history.filter(h=>h.id!=='p'))===before,'Previous course attempts unchanged');
- for(let i=2;i<5;i++){choose(0);next()}
- assert(!savedCourseSession()&&db.history.filter(h=>h.id!=='p').length===5,'Finishing clears checkpoint, preserves all answers');
+ while(session.i<session.items.length){choose(0);next()}
+ assert(!savedCourseSession()&&db.history.filter(h=>h.id!=='p').length===6,'Finishing clears checkpoint, preserves all answers including one retry');
  session=null;db=readLocal(key);home();
  assert(!$('view').innerHTML.includes('Continue course test'),'Completed test does not reappear after reload');
  start('Practice');choose(0);next();go('Home');
