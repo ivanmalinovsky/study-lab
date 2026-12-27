@@ -81,7 +81,9 @@ function record(q,selected,attemptId=newAttemptId()){db.history.push({id:q.id,ok
 function queueRetry(s,it){
  if(s.mode==='Exam'||it.retryQueued)return;
  // Six to eight intervening items when available; short sessions retry at the end.
- const gap=6+Math.floor(Math.random()*3),index=Math.min(s.items.length,s.i+1+gap);
+ // Seven is within the requested 6–8 range; a fixed gap also prevents
+ // a later mistake from pushing an earlier retry beyond its window.
+ const index=Math.min(s.items.length,s.i+8);
  s.items.splice(index,0,{q:it.q,order:shuffle(it.order),selected:null,repeat:true});it.retryQueued=true;
 }
 function guessCurrent(){
@@ -371,7 +373,7 @@ function spreadExamReviews(out,date,now=Date.now()){
  for(let d=Math.max(today,addStudyDays(exam,-7));d<exam;d=addStudyDays(d,1))days.push(d);
  if(!days.length)return out;
  const eligible=Object.entries(out).filter(([,r])=>r.due>exam).sort((a,b)=>a[1].due-b[1].due||a[0].localeCompare(b[0]));
- eligible.forEach(([id,r],i)=>{const j=eligible.length===1?days.length-1:Math.round(i*(days.length-1)/(eligible.length-1));out[id]={...r,due:days[j]}});
+ eligible.forEach(([id,r],i)=>{const j=eligible.length===1?days.length-1:eligible.length>=days.length?Math.floor(i*days.length/eligible.length):Math.round(i*(days.length-1)/(eligible.length-1));out[id]={...r,due:days[j]}});
  return out
 }
 function rebuildReview(history,previous={},examDate=null,now=Date.now()){
@@ -535,6 +537,7 @@ async function cloudSyncClick(refresh=true){
  const messages=[];
  if(plan.conflicts.length)messages.push(plan.conflicts.length+' question conflict(s) — open Cloud account');
  if(plan.blocked.length)messages.push(plan.blocked.length+' duplicate question ID(s) need attention');
+ if(problems.some(p=>p.startsWith('Guess update pending:')))messages.push('guess upload pending');
  if(plan.inserts.length||plan.updates.length||problems.length||cloudAgain)messages.push('changes pending');
  cloudSet(messages.length?'Sync pending: '+messages.join('; '):'Synced');
  renderQuestionConflicts();
