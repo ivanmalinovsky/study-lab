@@ -143,7 +143,29 @@ async function cloudGetClient(){
 function qData(q){return {id:String(q.id),kind:q.kind,topic:q.topic,question:q.question,options:q.options,correct:q.correct,explanations:q.explanations,memory:q.memory||'',example:q.example||''}}
 function qEqual(a,b){return JSON.stringify(qData(a))===JSON.stringify(qData(b))}
 function qTextKey(q){return JSON.stringify([q.question.trim().toLowerCase(),q.options.map(x=>x.trim().toLowerCase())])}
-function mergeQuestions(a,b){let out=[...a],byId=new Map(a.map(q=>[q.id,q])),byText=new Map(a.map(q=>[qTextKey(q),q]));for(const q of b){if(!valid(q)||typeof q.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(q.id))throw Error('Invalid question data');let old=byId.get(q.id);if(old){if(!qEqual(old,q))throw Error('Question '+q.id+' differs between copies. Back up both copies before resolving the conflict.');if(Number.isFinite(Date.parse(q.created_at))&&q.created_at!==old.created_at)out[out.indexOf(old)]={...old,created_at:q.created_at};continue}if(byText.has(qTextKey(q)))throw Error('Duplicate question has different IDs. Back up both copies; no data was overwritten.');out.push(q);byId.set(q.id,q);byText.set(qTextKey(q),q)}return out}
+function mergeQuestions(a,b){
+ const out=[...a],byId=new Map(a.map((q,i)=>[q.id,i])),textKeys=new Set(a.map(qTextKey));
+ for(const q of b){
+  if(!valid(q)||typeof q.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(q.id))throw Error('Invalid question data');
+  const index=byId.get(q.id);
+  if(index!==undefined){
+   const old=out[index];
+   const example=old.example?.trim()?old.example:q.example;
+   const merged={...old,example};
+   // Either copy can fill an empty example. Keep the conflict for competing edits.
+   if(!qEqual(merged,{...q,example:q.example?.trim()?q.example:example}))throw Error('Question '+q.id+' differs between copies. Back up both copies before resolving the conflict.');
+   if(Number.isFinite(Date.parse(q.created_at)))merged.created_at=q.created_at;
+   out[index]=merged;
+   continue;
+  }
+  const textKey=qTextKey(q);
+  if(textKeys.has(textKey))throw Error('Duplicate question has different IDs. Back up both copies; no data was overwritten.');
+  byId.set(q.id,out.length);
+  textKeys.add(textKey);
+  out.push(q);
+ }
+ return out;
+}
 async function legacyAttemptId(h,n){let bytes=new TextEncoder().encode(JSON.stringify([h.id,h.time,h.selected,h.ok,n]));let digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));digest[6]=(digest[6]&15)|80;digest[8]=(digest[8]&63)|128;let hex=Array.from(digest.slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20,32)].join('-')}
 async function normalizeHistory(hs){let count=new Map(),out=[];for(let h of hs){if(typeof h.id!=='string'||!Number.isInteger(h.selected)||h.selected<0||typeof h.ok!=='boolean'||!Number.isFinite(h.time))throw Error('Invalid historical answer. Export your backup before changing it.');let tuple=JSON.stringify([h.id,h.time,h.selected,h.ok]),n=count.get(tuple)||0;count.set(tuple,n+1);let id=h.attemptId||await legacyAttemptId(h,n);if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))throw Error('Invalid attempt ID');out.push({...h,attemptId:id})}return out}
 function mergeHistory(a,b){let m=new Map();for(const h of [...a,...b]){let old=m.get(h.attemptId);if(old&&JSON.stringify([old.id,old.selected,old.ok,old.time])!==JSON.stringify([h.id,h.selected,h.ok,h.time]))throw Error('Answer history conflict. Your local history has been retained.');m.set(h.attemptId,h)}return [...m.values()].sort((a,b)=>a.time-b.time||a.attemptId.localeCompare(b.attemptId))}
