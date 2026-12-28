@@ -362,10 +362,121 @@
     const result=engine.classify(q);
     return result.status==='ready'?figureFor(result):null;
   }
+  const questionSceneSheets=Object.freeze({"property":{"width":1086,"height":1448},"policy":{"width":1448,"height":1086},"risk":{"width":1448,"height":1086}});
+  // Keep reusable artwork public and draw the study caption from the local card.
+  const sceneRules=[
+    ['property',8,/mortgage|lender|collateral|insurable interest/],
+    ['property',5,/vacancy|vacant|unoccupied/],
+    ['property',6,/builder.?s risk|under construction|building under construction/],
+    ['property',7,/inventory|merchandise|reporting form|stock held/],
+    ['property',9,/replacement cost|actual cash value|depreciat/],
+    ['property',3,/water damage|burst pipe|flood|sprinkler leak/],
+    ['property',2,/windstorm|hailstorm|hail damage|tornado|wind and hail/],
+    ['property',4,/burglary|stolen|theft|shoplift/],
+    ['property',10,/glass breakage|broken window|debris removal/],
+    ['property',11,/business income|business interruption|lost rental|lost rent/],
+    ['policy',4,/appraisal|umpire|repair estimates/],
+    ['policy',5,/proof of loss|photos of damage|notify the insurer|notice of loss/],
+    ['policy',8,/aggregate limit|occurrence limit|blanket limit/],
+    ['policy',7,/coinsurance|deductible|deducted/],
+    ['policy',10,/insurance commissioner|\bnaic\b|state regulation/],
+    ['policy',11,/credit report|consumer report|consumer reporting|fair credit/],
+    ['policy',2,/cancellation|cancel the policy|nonrenewal|nonrenew|notice period/],
+    ['policy',0,/binder|declarations|insuring agreement|endorsement|policy conditions/],
+    ['policy',1,/consideration|contract of adhesion|unilateral|aleatory|competent parties|offer and acceptance|utmost good faith/],
+    ['risk',10,/subrogation|rights of recovery/],
+    ['risk',2,/strict liability|defective product|manufacturing defect/],
+    ['risk',3,/vicarious liability|employer.*employee/],
+    ['risk',1,/reasonable person|unattended spill|customer.*slip/],
+    ['risk',4,/punitive damages|malicious prosecution|slander|discrimination|wrongful eviction|arbitration/],
+    ['risk',0,/vehicle damage|collision|property damage liability|auto accident|rear.ends/],
+    ['risk',6,/physical hazard|faulty wiring|defective wiring/],
+    ['risk',7,/speculative|pure risk|investment/],
+    ['risk',8,/large numbers|pooling|law of averages/],
+    ['risk',5,/risk reduction|loss reduction|risk control|reduce the likelihood/],
+    ['policy',6,/indemnity|indemnification|insurer pays|covered claim|claim payment/],
+    ['property',1,/fire|firefighter|lava|volcanic/]
+  ];
+  const topicScenes={
+    'Property Insurance':['property',0],
+    'Building and Personal Property (BPP)':['property',0],
+    'Property and Casualty Insurance':['risk',9],
+    'Policy Conditions':['policy',0],
+    'Liability':['risk',4],
+    'Risk':['risk',5],
+    'Policy Documents':['policy',0],
+    'Commercial Package Policy (CPP)':['risk',11],
+    'Deductibles':['policy',7],
+    'Insurers':['policy',9],
+    'Policy Limits and Coinsurance':['policy',7],
+    'Insurable Interest':['property',8],
+    'Risk management':['risk',5],
+    'Fair Credit Reporting Act':['policy',11],
+    'Insurance Contracts':['policy',1],
+    'Indemnity':['policy',6],
+    'Causes of Loss':['property',1],
+    'Policy Structure':['policy',0],
+    'Binders':['policy',0],
+    'Large numbers':['risk',8],
+    'Pure vs speculative':['risk',7],
+    'Commercial Property':['property',0],
+    'Appraisal':['policy',4],
+    'Extended coverage':['property',2],
+    'Federal Insurance Regulation':['policy',10],
+    'Insurable risk':['risk',9],
+    'Regulation':['policy',10],
+    'Business Income':['property',11],
+    'Contract Law':['policy',1],
+    'Direct loss':['property',1],
+    'Duties after loss':['policy',5],
+    'Federal Insurance Laws':['policy',10],
+    'Insurer duties':['policy',6],
+    'Mortgage clause':['property',8],
+    'Notice of loss':['policy',5],
+    'Proof of loss':['policy',5],
+    'Replacement cost':['property',9],
+    'Salvage':['risk',2]
+  };
+  const sceneDescriptions={
+    property:['Commercial building and its contents','Fire damage at a storefront','Weather damages a warehouse roof','Water from a burst pipe damages cartons','Stock missing after a break-in','Vacant storefront','Warehouse being built','Inventory in a working warehouse','Lender and owner at the insured building','Old equipment and a new equivalent','Damaged storefront glass','Temporarily closed business'],
+    policy:['Insurance papers organized in a folder','Parties signing a contract','Written notice and a calendar','Inspecting physical damage','Comparing estimates for one loss','Documenting a loss','Insurer paying a claim','Calculating the covered portion of a loss','One umbrella over multiple businesses','An insurance office handling many policies','Insurance office and government regulator','Reviewing a consumer credit report'],
+    risk:['Vehicle damages another person’s fence','Customer slips in a store','Defective auto component','Employee works around customers','Civil liability dispute in court','Monitoring and managing property risk','Faulty wiring increases fire risk','Potential gains and losses','Risk spread across many people and buildings','Financial protection for a business','Insured, insurer and a third party','Commercial policy documents for a business']
+  };
+  const englishText=value=>typeof value==='string'&&value.trim()&&!/[\u0400-\u04ff]/u.test(value)?value.trim():'';
+  function selectQuestionScene(q){
+    const text=[q.options?.[q.correct],q.question,q.example].filter(Boolean).join(' ').toLowerCase();
+    const match=sceneRules.find(([, ,pattern])=>pattern.test(text));
+    return match?match.slice(0,2):Object.hasOwn(topicScenes,q.topic)?topicScenes[q.topic]:['policy',0];
+  }
+  // English captions for two existing bilingual practice cards.
+  const englishScenes={
+  "practice-4daa3ec104db5311b55eaad0f35caa69": [
+    "Three customers are hurt when one shelf collapses. Their claims arise from one event.",
+    "The occurrence limit applies to one event. The aggregate limit applies across the policy period."
+  ],
+  "practice-efc764618bd669d59886b4f7b18e1cc2": [
+    "A delivery driver dents a parked car while making a delivery.",
+    "An employer may be vicariously liable for an employee’s negligence within the scope of employment."
+  ]
+};
+  function renderQuestionScene(q){
+    if(!q||scenarioById.has(q.id))return null;
+    const [group,index]=selectQuestionScene(q);
+    const sheet=questionSceneSheets[group];
+    const tile=sheet.tiles?.[index]??index;
+    const cellWidth=sheet.width/3,cellHeight=sheet.height/4;
+    const box=[(tile%3)*cellWidth,Math.floor(tile/3)*cellHeight,cellWidth,cellHeight].join(' ');
+    const alt=sceneDescriptions[group][index];
+    const example=englishScenes[q.id]?.[0]||englishText(q.example);
+    const takeaway=englishScenes[q.id]?.[1]||englishText(q.memory)||englishText(q.explanations?.[q.correct])||englishText(q.options?.[q.correct]);
+    const caption=(example?'<p><strong>Example:</strong> '+esc(example)+'</p>':'')+
+      (takeaway?'<p><strong>Remember:</strong> '+esc(takeaway)+'</p>':'');
+    return '<figure class="study-visual" data-question-scene="'+group+'-'+index+'"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="'+box+'" role="img" aria-label="'+esc(alt)+'"><image href="./visual-scene-'+group+'.jpg" width="'+sheet.width+'" height="'+sheet.height+'" preserveAspectRatio="none"/></svg><figcaption>'+caption+'</figcaption></figure>';
+  }
   function renderConcept(concept){
     if(typeof concept!=='string'||!Object.hasOwn(libraryConcepts,concept))return null;
     const params=concept==='coinsurance'?{amount:240000,pct:75,required:180000}:{};
     return figureFor({concept,template:libraryConcepts[concept],params});
   }
-  return Object.freeze({renderVisual,renderConcept});
+  return Object.freeze({renderVisual,renderQuestionScene,renderConcept});
 });

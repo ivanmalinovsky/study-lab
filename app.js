@@ -1,5 +1,5 @@
 
-const APP_VERSION='4.3.3';
+const APP_VERSION='4.3.4';
 const EXAM_LIMIT=150, EXAM_DURATION=195*60000, EXAM_PASS=0.7;
 const seed=[];
 
@@ -217,14 +217,17 @@ function studyVisualAllowed(){
 }
 function studyVisualMarkup(q){
  if(!studyVisualAllowed())return '';
- let figure='',calculator='';
- try{if(typeof StudyLabVisualTemplates!=='undefined')figure=StudyLabVisualTemplates.renderVisual(q)||''}catch(e){}
+ let scene='',figure='',calculator='';
+ try{if(typeof StudyLabVisualTemplates!=='undefined'){
+  scene=StudyLabVisualTemplates.renderQuestionScene?.(q)||'';
+  figure=StudyLabVisualTemplates.renderVisual(q)||'';
+ }}catch(e){}
  try{if(typeof StudyLabVisualCalculators!=='undefined'){
   const id=StudyLabVisualCalculators.select(q);
   if(id)calculator=StudyLabVisualCalculators.render(id)
  }}catch(e){}
- if(!figure&&!calculator)return '';
- const frame=studyVisualFrame(figure);
+ if(!scene&&!figure&&!calculator)return '';
+ const frame=studyVisualFrame(scene)+studyVisualFrame(figure);
  return '<section class="study-visual-section" aria-label="Visual explanation"><h3>Visual Explanation</h3>'+frame+calculator+'</section>';
 }
 function studyVisualFrame(figure){
